@@ -11,6 +11,20 @@ import {
 } from 'lucide-react';
 import './style.css';
 
+const Field = ({ label, value, onChange, placeholder = '', type = 'text', required = false }) => (
+    <label className="field">
+      <span>{label}{required && <b className="required"> *</b>}</span>
+      <input type={type} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} />
+    </label>
+  );
+
+const AuthShell = ({ children }) => (
+    <div className="auth-shell">
+      <div className="auth-brand"><div className="brand-symbol">↗</div><div><strong>CareerNav</strong><small>커리어 길잡이</small></div></div>
+      {children}
+    </div>
+  );
+
 function App() {
   const [screen, setScreen] = useState('splash');
   const [userType, setUserType] = useState('');
@@ -172,12 +186,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
   const toggleSave = id => setSavedJobs(prev =>
     prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]
   );
-  const Field = ({ label, value, onChange, placeholder = '', type = 'text', required = false }) => (
-    <label className="field">
-      <span>{label}{required && <b className="required"> *</b>}</span>
-      <input type={type} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} />
-    </label>
-  );
+  
   const goBack = fallback => <button className="back-button" onClick={() => setScreen(fallback)}><ArrowLeft size={20} /> 뒤로</button>;
 
   const SupportShell = ({ title, children, breadcrumb = 'My Page > 고객센터', backScreen = 'support' }) => (
@@ -232,12 +241,6 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
     </article>
   );
 
-  const AuthShell = ({ children }) => (
-    <div className="auth-shell">
-      <div className="auth-brand"><div className="brand-symbol">↗</div><div><strong>CareerNav</strong><small>커리어 길잡이</small></div></div>
-      {children}
-    </div>
-  );
 
   if (screen === 'splash') return (
     <div className="splash-screen" onClick={() => setScreen('login')}>
