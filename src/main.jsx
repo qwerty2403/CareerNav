@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import {
   Home, Search, Sparkles, FileText, UserRound, Bell, Bookmark,
@@ -33,6 +33,10 @@ function App() {
   const [aiSearchSubmitted, setAiSearchSubmitted] = useState('');
   const [companyQuery, setCompanyQuery] = useState('');
   const [selectedCompany, setSelectedCompany] = useState('');
+  const [mentorManageTab, setMentorManageTab] = useState('신청 관리');
+  const [mentorSchedule, setMentorSchedule] = useState([{day:'월요일',time:'오후 7시',available:true},{day:'수요일',time:'오후 8시',available:true},{day:'토요일',time:'오전 11시',available:false}]);
+  const [mentorRequestList, setMentorRequestList] = useState([{id:1,name:'김민지',purpose:'이력서·자기소개서 피드백',date:'2026-12-02',time:'오후 7시',method:'화상 상담',status:'신청 대기'},{id:2,name:'박준호',purpose:'면접 준비 및 답변 피드백',date:'2026-12-04',time:'오후 8시',method:'채팅',status:'수락'}]);
+  const [adminReviewList, setAdminReviewList] = useState([{id:1,name:'이서연',type:'합격자·현직자',docs:'졸업증명서·성적증명서·재직증명서',status:'검토 대기'},{id:2,name:'정우진',type:'취업준비생',docs:'재학증명서·성적증명서',status:'검토 대기'}]);
   const [interviewRole, setInterviewRole] = useState('서비스 기획');
   const [interviewMode, setInterviewMode] = useState('실전 모의면접');
   const [interviewQuestionIndex, setInterviewQuestionIndex] = useState(0);
@@ -41,13 +45,40 @@ function App() {
   const [interviewFeedback, setInterviewFeedback] = useState(null);
   const [companyJobFocus, setCompanyJobFocus] = useState('');
   const [openCompanyAnswer, setOpenCompanyAnswer] = useState(null);
-  const [mentorApplyOpen, setMentorApplyOpen] = useState(false);
-  const [mentorApplyPurpose, setMentorApplyPurpose] = useState('직무 및 취업 준비 상담');
-  const [mentorApplyMethod, setMentorApplyMethod] = useState('채팅');
-  const [mentorApplyMessage, setMentorApplyMessage] = useState('');
-  const [mentorApplyDate, setMentorApplyDate] = useState('');
-  const [mentorApplyTime, setMentorApplyTime] = useState('오후 7시');
-  const [mentorApplications, setMentorApplications] = useState([]);
+  const [interviewView, setInterviewView] = useState('화상 모의면접');
+  const [interviewCompany, setInterviewCompany] = useState('삼성전자');
+  const [cameraError, setCameraError] = useState('');
+  const [cameraOn, setCameraOn] = useState(false);
+  const candidateVideoRef = useRef(null);
+  const cameraStreamRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (cameraStreamRef.current) cameraStreamRef.current.getTracks().forEach(track => track.stop());
+    };
+  }, []);
+
+  const toggleInterviewCamera = async () => {
+    if (cameraStreamRef.current) {
+      cameraStreamRef.current.getTracks().forEach(track => track.stop());
+      cameraStreamRef.current = null;
+      if (candidateVideoRef.current) candidateVideoRef.current.srcObject = null;
+      setCameraOn(false);
+      setCameraError('');
+      return;
+    }
+    try {
+      if (!navigator.mediaDevices?.getUserMedia) throw new Error('이 브라우저에서는 카메라를 사용할 수 없습니다. HTTPS 환경에서 접속해 주세요.');
+      const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      cameraStreamRef.current = stream;
+      if (candidateVideoRef.current) candidateVideoRef.current.srcObject = stream;
+      setCameraOn(true);
+      setCameraError('');
+    } catch (error) {
+      setCameraOn(false);
+      setCameraError(error?.name === 'NotAllowedError' ? '카메라·마이크 권한을 허용해 주세요.' : (error?.message || '카메라를 시작하지 못했습니다.'));
+    }
+  };
   const [chatView, setChatView] = useState('list');
   const [selectedChatId, setSelectedChatId] = useState(1);
   const [chatCategory, setChatCategory] = useState('전체');
@@ -665,6 +696,8 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
   const tabs = [
     { name: '홈', icon: Home }, { name: '채팅', icon: MessageCircle },
     { name: '커뮤니티', icon: Users }, { name: '이력서', icon: FileText },
+    ...(userType === '합격생 / 현직자' ? [{ name: '멘토 관리', icon: BriefcaseBusiness }] : []),
+    ...(userType === '관리자' ? [{ name: '관리자', icon: ShieldCheck }] : []),
     { name: 'MY', icon: UserRound }
   ];
   const renderMain = () => {
@@ -776,21 +809,6 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         { id: 5, name: '김민수', company: '시중은행', job: '기업금융', match: 74, university: 'H대학교', major: '경영학과', gpa: '3.8 / 4.5', certificates: ['은행FP','신용분석사'], activities: ['금융권 취업 스터디'], career: '은행 관련 직무 프로젝트', story: '무스펙·노인턴에서 시작해 금융 자격증과 직무 준비를 꾸준히 하여 시중은행 기업금융 직무에 합격했습니다.' }
       ];
       const selectedProfile = successfulProfiles.find(profile => profile.id === selectedSuccessId);
-      if (selectedProfile && mentorApplyOpen) return <section className="success-data-page mentor-apply-page">
-        <div className="success-detail-header"><button onClick={() => setMentorApplyOpen(false)}><ArrowLeft size={19}/> 멘토 프로필</button></div>
-        <div className="mentor-apply-card">
-          <div className="mentor-apply-profile"><div className="success-profile-avatar"><UserRound size={27}/></div><div><span>{selectedProfile.company} | {selectedProfile.job}</span><h2>{selectedProfile.name} 멘토</h2><small>내 프로필과 {selectedProfile.match}% 일치</small></div></div>
-          <div className="mentor-apply-heading"><h2>멘토링 신청</h2><p>멘토에게 상담 목적과 궁금한 내용을 전달해 주세요.</p></div>
-          <label className="mentor-form-field"><span>멘토링 주제</span><select value={mentorApplyPurpose} onChange={e => setMentorApplyPurpose(e.target.value)}><option>직무 및 취업 준비 상담</option><option>이력서·자기소개서 피드백</option><option>면접 준비 및 답변 피드백</option><option>자격증·스펙 준비 상담</option><option>현직자 업무 및 커리어 상담</option></select></label>
-          <label className="mentor-form-field"><span>희망 상담 방식</span><div className="mentor-method-options">{['채팅','화상 상담'].map(method => <button type="button" className={mentorApplyMethod===method?'active':''} onClick={() => setMentorApplyMethod(method)} key={method}>{method}</button>)}</div></label>
-          <label className="mentor-form-field"><span>희망 상담 날짜</span><input type="date" value={mentorApplyDate} onChange={e => setMentorApplyDate(e.target.value)}/></label>
-          <label className="mentor-form-field"><span>희망 상담 시간</span><select value={mentorApplyTime} onChange={e => setMentorApplyTime(e.target.value)}>{['오전 10시','오후 1시','오후 3시','오후 7시','오후 8시'].map(time => <option key={time}>{time}</option>)}</select></label>
-          <label className="mentor-form-field"><span>멘토에게 전달할 내용</span><textarea rows="5" value={mentorApplyMessage} onChange={e => setMentorApplyMessage(e.target.value)} placeholder="현재 준비 중인 직무와 궁금한 점을 작성해 주세요."/></label>
-          <div className="mentor-apply-notice"><ShieldCheck size={16}/><span>신청 후 멘토가 확인하면 채팅을 통해 일정을 조율할 수 있어요.</span></div>
-          <button className="primary-button" disabled={!mentorApplyDate || !mentorApplyMessage.trim()} onClick={() => { setMentorApplications(prev => [...prev, { id: Date.now(), mentor: selectedProfile.name, purpose: mentorApplyPurpose, method: mentorApplyMethod, date: mentorApplyDate, time: mentorApplyTime, message: mentorApplyMessage, status: '신청 대기' }]); setMentorApplyOpen(false); alert(`${selectedProfile.name} 멘토에게 신청을 보냈습니다. 현재 시연용으로 신청 내역은 화면 상태에만 저장됩니다.`); }}>멘토링 신청 보내기</button>
-          <p className="mentor-apply-footnote">※ 현재 신청은 시연용으로 브라우저 화면 상태에만 저장되며, 실제 멘토 알림 및 일정 확정은 서버 연동 후 이용할 수 있습니다.</p>
-        </div>
-      </section>;
       if (selectedProfile) return <section className="success-data-page">
         <div className="success-detail-header"><button onClick={() => setSelectedSuccessId(null)}><ArrowLeft size={19}/> 합격자 데이터</button></div>
         <div className="success-detail-card">
@@ -800,7 +818,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
           <div className="success-detail-section"><h3>대외활동</h3><ul>{selectedProfile.activities.map(item => <li key={item}>{item}</li>)}</ul></div>
           <div className="success-detail-section"><h3>경력</h3><p>{selectedProfile.career}</p></div>
           <div className="success-detail-section"><h3>합격 수기</h3><p>{selectedProfile.story}</p></div>
-          <button className="primary-button" onClick={() => { setMentorApplyOpen(true); setMentorApplyMessage(''); setMentorApplyDate(''); }}>멘토링 신청하기</button>
+          <button className="primary-button" onClick={() => alert('멘토링 채팅은 실제 회원 연결 후 이용할 수 있습니다.')}>멘토링 신청하기</button>
         </div>
       </section>;
       return <section className="success-data-page">
@@ -919,7 +937,56 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
           </div>}
         </div>}
         {selectedAiTool === 'AI 면접' && <div className="ai-workspace">
-          <div className="ai-workspace-heading"><button onClick={() => {setSelectedAiTool('');setInterviewFeedback(null);}}><ArrowLeft size={17}/> AI 커리어</button><h2>AI 모의면접</h2><p>직무와 면접 유형을 선택하고 답변을 연습한 뒤 개선 피드백을 받아보세요.</p></div>
+          <div className="ai-workspace-heading"><button onClick={() => {setSelectedAiTool('');setInterviewFeedback(null);if(cameraStreamRef.current){cameraStreamRef.current.getTracks().forEach(track=>track.stop());cameraStreamRef.current=null;setCameraOn(false);}}}><ArrowLeft size={17}/> AI 커리어</button><h2>AI 모의면접</h2><p>스케치 화면을 반영한 화상 모의면접과 기업별 면접 기출 분석을 이용해 보세요.</p></div>
+          <div className="interview-view-tabs">{['화상 모의면접','기업별 기출 분석'].map(view => <button type="button" key={view} className={interviewView===view?'active':''} onClick={() => setInterviewView(view)}>{view}</button>)}</div>
+          {interviewView === '화상 모의면접' && <section className="interview-video-section">
+            <div className="interview-video-toolbar"><div><b>AI 화상 면접실</b><small>카메라와 마이크 권한을 허용하면 실제 영상이 표시됩니다.</small></div><span className={cameraOn?'camera-status on':'camera-status'}>{cameraOn?'● 연결됨':'○ 대기 중'}</span></div>
+            <div className="interview-video-grid">
+              <div className="interview-video-panel ai-interviewer-panel"><div className="video-panel-label">AI 면접관</div><div className="ai-interviewer-avatar"><div className="avatar-face"><i></i><i></i><b></b></div><span>AI INTERVIEWER</span></div><div className="video-caption">안녕하세요. 면접을 시작하겠습니다.</div></div>
+              <div className="interview-video-panel candidate-panel"><div className="video-panel-label">면접 지원자</div><video ref={candidateVideoRef} autoPlay playsInline muted className={cameraOn?'candidate-video visible':'candidate-video'} />{!cameraOn && <div className="camera-placeholder"><UserRound size={38}/><span>카메라를 켜면 모습이 표시됩니다.</span></div>}<div className="video-caption">내 화면</div></div>
+            </div>
+            <div className="interview-video-controls"><button type="button" className={cameraOn?'outline-button':'primary-button'} onClick={toggleInterviewCamera}>{cameraOn?'카메라·마이크 끄기':'카메라·마이크 켜기'}</button><span>면접 연습은 아래 질문 카드에서 이어서 진행할 수 있어요.</span></div>
+            {cameraError && <p className="camera-error" role="alert">{cameraError}</p>}
+          </section>}
+          {interviewView === '기업별 기출 분석' && <section className="company-question-bank">
+            <div className="company-question-heading"><b>기업별 AI 면접 기출 분석</b><p>기업을 선택해 면접 질문 유형과 답변 준비 포인트를 확인하세요.</p></div>
+            <label htmlFor="interview-company-select">기업 선택</label>
+            <select id="interview-company-select" value={interviewCompany} onChange={e=>setInterviewCompany(e.target.value)}><option>삼성전자</option><option>SK하이닉스</option><option>현대자동차</option><option>네이버</option><option>카카오</option><option>국민은행</option></select>
+            <div className="company-question-summary"><b>{interviewCompany}</b><span>기업·직무 분석 기반 연습 질문</span></div>
+            {( {
+              '삼성전자': [
+                {type:'직무 역량',q:'지원 직무와 관련해 가장 깊이 있게 수행한 프로젝트를 설명해 주세요.',tip:'본인의 역할, 사용한 기술·도구, 문제 해결 과정과 결과를 구체적으로 정리하세요.',keywords:['직무 이해','문제 해결','성과']},
+                {type:'상황 대처',q:'제한된 시간 안에 예상하지 못한 품질 문제가 발생하면 어떻게 대응하겠습니까?',tip:'문제 범위 파악 → 원인 분석 → 우선 조치 → 재발 방지 순서로 답변하세요.',keywords:['품질','분석','재발 방지']},
+                {type:'인성·경험',q:'팀원과 의견이 달랐던 상황에서 어떻게 합의점을 찾았나요?',tip:'상대 의견을 확인한 뒤 데이터와 공동 목표를 기준으로 조율한 사례를 준비하세요.',keywords:['협업','소통','조율']}
+              ],
+              'SK하이닉스': [
+                {type:'직무 역량',q:'반도체 산업의 변화가 지원 직무에 미치는 영향을 설명해 주세요.',tip:'산업 변화와 직무의 연결점을 짚고 본인이 기여할 수 있는 부분을 덧붙이세요.',keywords:['산업 이해','직무 전문성','기여']},
+                {type:'문제 해결',q:'공정 또는 업무 데이터에서 이상 징후를 발견하면 어떤 순서로 확인하겠습니까?',tip:'데이터 검증, 원인 후보 도출, 현장 확인, 개선 효과 측정으로 구조화하세요.',keywords:['데이터 분석','공정 개선','검증']},
+                {type:'인성·경험',q:'실패를 경험한 뒤 개선한 사례를 말해 주세요.',tip:'실패 자체보다 원인을 어떻게 받아들이고 행동을 바꿨는지 설명하세요.',keywords:['실패 경험','학습','개선']}
+              ],
+              '현대자동차': [
+                {type:'직무 역량',q:'모빌리티 산업의 변화 속에서 지원 직무가 준비해야 할 역량은 무엇이라고 생각하나요?',tip:'산업 트렌드를 나열하기보다 지원 직무와 연결해 설명하세요.',keywords:['모빌리티','미래 역량','직무 이해']},
+                {type:'상황 대처',q:'고객 요구와 개발·생산 일정이 충돌할 때 어떻게 조율하겠습니까?',tip:'고객 영향, 안전·품질, 일정 리스크를 기준으로 우선순위를 제시하세요.',keywords:['고객 관점','우선순위','협업']},
+                {type:'인성·경험',q:'새로운 환경이나 도구를 빠르게 익혀 성과를 낸 경험이 있나요?',tip:'학습 방법과 실제 적용 결과를 함께 말해 주세요.',keywords:['학습 민첩성','적응','성과']}
+              ],
+              '네이버': [
+                {type:'직무 역량',q:'사용자 경험을 개선하기 위해 데이터를 활용한다면 어떤 지표를 보겠습니까?',tip:'사용자 여정에 맞는 핵심 지표를 고르고 지표 선택 이유를 설명하세요.',keywords:['사용자 중심','데이터','제품 개선']},
+                {type:'문제 해결',q:'서비스 지표가 갑자기 하락했을 때 원인을 어떻게 분석하겠습니까?',tip:'측정 오류 여부부터 확인하고 구간·사용자군별로 원인을 좁혀 가세요.',keywords:['가설 수립','지표 분석','실험']},
+                {type:'인성·경험',q:'불확실한 상황에서 스스로 목표를 정하고 실행한 경험을 말해 주세요.',tip:'목표 설정 기준과 실행 중 수정한 내용을 포함하세요.',keywords:['주도성','실행력','학습']}
+              ],
+              '카카오': [
+                {type:'직무 역량',q:'사용자 관점에서 기존 서비스를 개선한다면 어떤 문제부터 해결하겠습니까?',tip:'문제의 빈도와 영향도를 기준으로 우선순위를 설명하세요.',keywords:['사용자 경험','문제 정의','우선순위']},
+                {type:'상황 대처',q:'빠른 출시와 완성도 높은 품질 사이에서 어떻게 판단하겠습니까?',tip:'핵심 기능, 사용자 영향, 위험 수준을 기준으로 판단 근거를 제시하세요.',keywords:['제품 판단','품질','실행']},
+                {type:'인성·경험',q:'다양한 배경의 팀원과 협업해 결과를 만든 경험을 말해 주세요.',tip:'역할 분담과 커뮤니케이션 방식을 구체적으로 설명하세요.',keywords:['협업','소통','성과']}
+              ],
+              '국민은행': [
+                {type:'직무 역량',q:'디지털 금융 환경에서 은행 서비스가 강화해야 할 경쟁력은 무엇이라고 생각하나요?',tip:'고객 신뢰, 편의성, 보안 중 핵심 관점을 정해 근거를 제시하세요.',keywords:['디지털 금융','고객 신뢰','보안']},
+                {type:'상황 대처',q:'고객 편의와 금융 규정 준수가 충돌하는 상황에서 어떻게 대응하겠습니까?',tip:'규정과 소비자 보호를 우선하면서 대안을 찾는 과정을 설명하세요.',keywords:['준법','소비자 보호','대안']},
+                {type:'인성·경험',q:'고객의 불편을 듣고 문제를 해결한 경험을 말해 주세요.',tip:'고객의 요구를 정확히 파악하고 해결 결과를 설명하세요.',keywords:['고객 중심','경청','문제 해결']}
+              ]
+            }[interviewCompany] || []).map((item,index)=><article className="company-question-item" key={`${interviewCompany}-${index}`}><div className="company-question-item-top"><span>{item.type}</span><b>Q{index+1}</b></div><h4>{item.q}</h4><p><b>답변 준비 포인트</b> {item.tip}</p><div className="ai-suggestion-chips">{item.keywords.map(word=><span key={word}>{word}</span>)}</div></article>)}
+            <small className="company-question-disclaimer">※ 위 문항은 공개된 실제 기출문제라고 단정할 수 없는 기업·직무 분석 기반 연습용 예상 질문입니다. 공식 기출 자료가 확인되면 출처와 기준일을 별도로 표시해야 합니다.</small>
+          </section>}
           <div className="interview-setup-card">
             <label>지원 직무</label>
             <select value={interviewRole} onChange={e => {setInterviewRole(e.target.value);setInterviewQuestionIndex(0);setInterviewFeedback(null);}}>
@@ -1003,6 +1070,16 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         </div>}
       </section>;
     }
+    if (activeTab === '멘토 관리') return <section className="mentor-management-page">
+      <div className="page-heading"><span className="eyebrow">MENTOR CENTER</span><h1>멘토 관리</h1><p>멘토링 신청과 일정, 프로필을 관리하세요.</p></div>
+      <div className="mentor-manage-tabs">{['신청 관리','일정 관리','프로필 관리','멘토링 이력'].map(x=><button key={x} className={mentorManageTab===x?'active':''} onClick={()=>setMentorManageTab(x)}>{x}</button>)}</div>
+      {mentorManageTab==='신청 관리' && <><div className="stats-grid"><div><small>전체 신청</small><b>{mentorRequestList.length}건</b></div><div><small>대기 중</small><b>{mentorRequestList.filter(x=>x.status==='신청 대기').length}건</b></div></div>{mentorRequestList.map(item=><article className="mentor-request-card" key={item.id}><div><b>{item.name} 님</b><span className="mentor-request-status">{item.status}</span></div><p>{item.purpose}</p><small>{item.date} · {item.time} · {item.method}</small>{item.status==='신청 대기'&&<div className="mentor-request-actions"><button onClick={()=>setMentorRequestList(prev=>prev.map(x=>x.id===item.id?{...x,status:'수락'}:x))}>수락</button><button onClick={()=>setMentorRequestList(prev=>prev.map(x=>x.id===item.id?{...x,status:'거절'}:x))}>거절</button></div>}</article>)}</>}
+      {mentorManageTab==='일정 관리' && <><p className="muted">멘토링 가능한 시간을 설정하세요.</p>{mentorSchedule.map((slot,i)=><label className="mentor-schedule-row" key={slot.day}><span><b>{slot.day}</b><small>{slot.time}</small></span><input type="checkbox" checked={slot.available} onChange={e=>setMentorSchedule(prev=>prev.map((x,j)=>j===i?{...x,available:e.target.checked}:x))}/><em>{slot.available?'예약 가능':'예약 불가'}</em></label>)}</>}
+      {mentorManageTab==='프로필 관리' && <div className="mentor-profile-manage"><label>현재 근무 기업 및 부서<input defaultValue={form.currentCompany} placeholder="기업명 / 부서명"/></label><label>합격 기업과 부서<input defaultValue={form.previousCompany} placeholder="합격 기업 / 부서"/></label><label>주요 경력 및 멘토 소개<textarea rows="4" defaultValue={form.experience} placeholder="멘토 소개를 작성해 주세요."/></label><button className="primary-button" onClick={()=>alert('프로필 수정 내용은 시연 화면에만 반영됩니다. 실제 저장은 Supabase 연결이 필요합니다.')}>프로필 저장</button></div>}
+      {mentorManageTab==='멘토링 이력' && <div className="empty-card"><CheckCircle2 size={28}/><b>완료된 멘토링 이력</b><p>완료된 멘토링 내역이 여기에 표시됩니다.</p></div>}
+      <p className="tiny muted">※ 현재 멘토 관리 화면은 시연용 상태 데이터입니다. 실제 신청 공유·일정 예약·저장은 Supabase 연동이 필요합니다.</p>
+    </section>;
+    if (activeTab === '관리자') return <section className="admin-dashboard-page"><div className="page-heading"><span className="eyebrow">ADMIN CENTER</span><h1>관리자 대시보드</h1><p>회원 유형 및 증빙서류 승인 현황을 관리합니다.</p></div><div className="stats-grid"><div><small>검토 대기</small><b>{adminReviewList.filter(x=>x.status==='검토 대기').length}건</b></div><div><small>전체 신청</small><b>{adminReviewList.length}건</b></div></div>{adminReviewList.map(item=><article className="mentor-request-card" key={item.id}><div><b>{item.name} 님</b><span className="mentor-request-status">{item.status}</span></div><p>{item.type}</p><small>제출 서류: {item.docs}</small><div className="mentor-request-actions"><button onClick={()=>setAdminReviewList(prev=>prev.map(x=>x.id===item.id?{...x,status:'승인'}:x))}>승인</button><button onClick={()=>setAdminReviewList(prev=>prev.map(x=>x.id===item.id?{...x,status:'보완 요청'}:x))}>보완 요청</button></div></article>)}<p className="tiny muted">※ 이 관리자 화면은 프런트엔드 시연용입니다. 실제 관리자 권한 및 서류 열람은 서버 측 인증과 Supabase RLS로 보호해야 합니다.</p></section>;
     if (activeTab === '비용관리') return <><div className="page-heading"><h1>취업 준비 비용관리</h1><p>이번 달 지출 내역을 관리하세요.</p></div><div className="stats-grid"><div><small>이번 달 지출</small><b>145,000원</b></div><div><small>지출 항목</small><b>4개</b></div></div><button className="outline-button full">+ 지출 내역 추가</button></>;
     if (activeTab === 'MY') return <><div className="page-heading"><h1>My Page</h1></div><div className="profile-card"><UserRound/><div><b>{form.name || '회원'}님</b><small>{form.university} {form.major}</small></div></div>{['구독 현황','지원 현황','최근 본 공고'].map(x => <button className="feature-row" key={x} onClick={() => x === '구독 현황' ? setScreen('subscription-status') : x === '지원 현황' ? setScreen('application-status') : setScreen('recent-jobs')}>{x}<ChevronRight/></button>)}
       <button className="feature-row" onClick={() => setScreen('member-info')}>회원정보관리<ChevronRight/></button>

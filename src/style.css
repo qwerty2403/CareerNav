@@ -1539,3 +1539,37 @@ button {
 .mentor-apply-card>.primary-button{width:100%;margin-top:5px}
 .mentor-apply-card>.primary-button:disabled{opacity:.45;cursor:not-allowed}
 .mentor-apply-footnote{margin:10px 0 0;color:#9299a8;font-size:9px;line-height:1.5}
+
+ /* CareerNav AI interview additions - append to existing style.css */
+.interview-view-tabs{display:flex;gap:8px;margin:18px 0 14px;border-bottom:1px solid #e8eaf0}
+.interview-view-tabs button{flex:1;padding:13px 8px;border:0;border-bottom:3px solid transparent;background:transparent;color:#747b8a;font-weight:700;cursor:pointer}
+.interview-view-tabs button.active{color:#315ee8;border-color:#315ee8}
+.interview-video-section,.company-question-bank{padding:18px;margin:14px 0 20px;background:#fff;border:1px solid #e8eaf0;border-radius:18px}
+.interview-video-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.interview-video-toolbar>div{display:grid;gap:4px}.interview-video-toolbar small,.interview-video-controls span{font-size:12px;color:#7b8290}
+.camera-status{font-size:12px;color:#858b98;background:#f1f2f5;padding:6px 9px;border-radius:20px;white-space:nowrap}.camera-status.on{color:#16824c;background:#e8f7ef}
+.interview-video-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.interview-video-panel{position:relative;min-height:190px;aspect-ratio:4/3;overflow:hidden;border-radius:14px;background:#20283a;color:#fff}
+.video-panel-label{position:absolute;z-index:2;top:10px;left:10px;padding:5px 8px;border-radius:7px;background:#111827b8;font-size:11px}
+.ai-interviewer-avatar{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(145deg,#eaf0ff,#cbd8f5);color:#35415b}.avatar-face{width:76px;height:88px;border-radius:44% 44% 40% 40%;background:#f4cdb6;position:relative;box-shadow:inset 0 8px #34415d}.avatar-face i{position:absolute;top:43px;width:6px;height:6px;border-radius:50%;background:#30394c}.avatar-face i:first-child{left:22px}.avatar-face i:nth-child(2){right:22px}.avatar-face b{position:absolute;left:31px;top:61px;width:14px;height:5px;border-bottom:2px solid #9d5f58;border-radius:50%}.ai-interviewer-avatar span{font-size:10px;letter-spacing:2px;font-weight:700}.candidate-panel{background:#e8ebf1}.candidate-video{display:none;width:100%;height:100%;object-fit:cover}.candidate-video.visible{display:block}.camera-placeholder{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:#697386;font-size:12px}.video-caption{position:absolute;bottom:0;left:0;right:0;padding:8px 10px;background:#101827b8;color:white;font-size:11px}.interview-video-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}.camera-error{margin:10px 0 0;color:#c13c3c;font-size:12px}
+.company-question-heading p{margin:6px 0 14px;color:#778091;font-size:13px}.company-question-bank>label{display:block;margin-bottom:7px;font-size:12px;font-weight:700}.company-question-bank>select{width:100%;padding:12px;border:1px solid #dfe3eb;border-radius:10px;background:#fff}.company-question-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:15px 0 10px}.company-question-summary span{font-size:11px;color:#7b8290}.company-question-item{padding:14px 0;border-top:1px solid #edf0f4}.company-question-item-top{display:flex;justify-content:space-between;align-items:center}.company-question-item-top span{font-size:11px;color:#315ee8;background:#edf2ff;padding:5px 8px;border-radius:20px}.company-question-item-top b{font-size:12px;color:#8b92a0}.company-question-item h4{margin:10px 0;font-size:14px;line-height:1.55}.company-question-item p{margin:0 0 10px;font-size:12px;line-height:1.6;color:#626b7b}.company-question-disclaimer{display:block;margin-top:12px;color:#8a909c;font-size:11px;line-height:1.5}
+@media(max-width:520px){.interview-video-grid{grid-template-columns:1fr}.interview-video-panel{min-height:210px}.interview-video-controls{align-items:flex-start;flex-direction:column}}
+
+
+/* CareerNav mentor/admin dashboard additions */
+.mentor-management-page,.admin-dashboard-page{display:flex;flex-direction:column;gap:16px}
+.mentor-manage-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.mentor-manage-tabs button{white-space:nowrap;border:1px solid var(--border,#e5e7eb);background:#fff;border-radius:999px;padding:10px 14px;color:#555}
+.mentor-manage-tabs button.active{background:#242424;color:#fff;border-color:#242424}
+.mentor-request-card{background:#fff;border:1px solid #e8e8e8;border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 3px 12px rgba(0,0,0,.03)}
+.mentor-request-card>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mentor-request-card p{margin:10px 0 6px;color:#333}
+.mentor-request-card small{color:#777}
+.mentor-request-status{font-size:12px;background:#f1f3f5;border-radius:999px;padding:5px 9px;color:#555}
+.mentor-request-actions{display:flex;gap:8px;margin-top:14px}
+.mentor-request-actions button{border:1px solid #ddd;border-radius:9px;background:#fff;padding:8px 14px;cursor:pointer}
+.mentor-request-actions button:first-child{background:#202020;color:#fff;border-color:#202020}
+.mentor-schedule-row{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:14px;border:1px solid #eee;border-radius:12px;margin:8px 0}
+.mentor-schedule-row span{display:flex;flex-direction:column;gap:4px}.mentor-schedule-row small{color:#777}.mentor-schedule-row em{font-style:normal;font-size:12px;color:#666}
+.mentor-profile-manage{display:flex;flex-direction:column;gap:14px}.mentor-profile-manage label{display:flex;flex-direction:column;gap:7px;font-weight:600}.mentor-profile-manage input,.mentor-profile-manage textarea{border:1px solid #ddd;border-radius:10px;padding:12px;font:inherit}
+@media(max-width:520px){.mentor-manage-tabs button{padding:9px 11px;font-size:13px}.mentor-request-card{padding:13px}}
