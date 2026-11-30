@@ -3,8 +3,6 @@
 
 
 
-
-
 import React, { useEffect, useRef, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import {
@@ -1175,7 +1173,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       </section>;
     }
     if (activeTab === '비용관리') return <><div className="page-heading"><h1>취업 준비 비용관리</h1><p>이번 달 지출 내역을 관리하세요.</p></div><div className="stats-grid"><div><small>이번 달 지출</small><b>145,000원</b></div><div><small>지출 항목</small><b>4개</b></div></div><button className="outline-button full">+ 지출 내역 추가</button></>;
-    if (activeTab === 'MY') return <><div className="page-heading"><h1>마이페이지</h1></div><button className="profile-card my-profile-link" onClick={() => { setMemberInfoReturn('home'); setScreen('member-info'); }}><UserRound/><div><b>내 정보</b></div><ChevronRight/></button>{['구독 현황','지원 현황','최근 본 공고'].map(x => <button className="feature-row" key={x} onClick={() => x === '구독 현황' ? setScreen('subscription-status') : x === '지원 현황' ? setScreen('application-status') : setScreen('recent-jobs')}>{x}<ChevronRight/></button>)}
+    if (activeTab === 'MY') return <><div className="page-heading"><h1>마이페이지</h1></div><button className="profile-card my-profile-link" onClick={() => { setMemberInfoReturn('home'); setScreen('member-info'); }}><UserRound/><div><b>내 정보</b><small>{form.name || '회원'} · {userType === '합격생 / 현직자' ? '합격자·현직자' : '취업준비생'}</small></div><ChevronRight/></button>{['구독 현황','지원 현황','최근 본 공고'].map(x => <button className="feature-row" key={x} onClick={() => x === '구독 현황' ? setScreen('subscription-status') : x === '지원 현황' ? setScreen('application-status') : setScreen('recent-jobs')}>{x}<ChevronRight/></button>)}
       <button className="feature-row" onClick={() => setScreen('settings')}>설정<ChevronRight/></button>
       <button className="feature-row" onClick={() => setScreen('support')}>고객센터<ChevronRight/></button>
       <div className="my-account-actions">
