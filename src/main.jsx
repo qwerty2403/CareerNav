@@ -3,6 +3,10 @@
 
 
 
+
+
+
+
 import React, { useEffect, useRef, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import {
@@ -293,9 +297,10 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       <Field label="아이디" value={form.id} onChange={v => update('id', v)} placeholder="아이디를 입력하세요" />
       <Field label="비밀번호" value={form.password} onChange={v => update('password', v)} placeholder="비밀번호를 입력하세요" type="password" />
       <label className="remember"><input type="checkbox" /> 아이디 저장</label>
-      <button className="primary-button" onClick={() => setScreen('home')}>로그인</button>
-      <button className="admin-demo-button" onClick={() => { setUserType('관리자'); setActiveTab('관리자'); setAdminSection('대시보드'); setScreen('home'); }}>관리자 모드로 체험하기 <ShieldCheck size={16} /></button>
-      <p className="admin-demo-caption">시연 전용 버튼 · 실제 관리자 인증 기능이 아닙니다.</p>
+      <button className="primary-button" onClick={() => { setUserType('취업준비생'); setActiveTab('홈'); setScreen('home'); }}>로그인</button>
+      <button className="outline-button full" onClick={() => { setUserType('합격생 / 현직자'); setActiveTab('홈'); setScreen('home'); }}>현직자로 로그인</button>
+      <button className="admin-demo-button" onClick={() => { setUserType('관리자'); setActiveTab('관리자'); setAdminSection('대시보드'); setScreen('home'); }}>관리자 로그인 <ShieldCheck size={16} /></button>
+      <p className="admin-demo-caption">관리자 전용 화면으로 로그인합니다.</p>
       <div className="social-title">소셜 로그인</div>
       <div className="social-row"><button onClick={() => setScreen('home')}>카카오</button><button onClick={() => setScreen('home')}>Google</button><button onClick={() => setScreen('home')}>Naver</button><button onClick={() => setScreen('home')}>Apple</button></div>
       <div className="auth-links">
@@ -335,14 +340,14 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
     </AuthShell>
   );
 
-  if (screen === 'student-survey') return (
+  if (screen === 'student-survey' || screen === 'resume-edit') return (
     <AuthShell>
       <div className="survey-screen">
-        <div className="survey-topline">{goBack('role')}<span>취업준비생 설문조사</span><small>1 / 2</small></div>
+        <div className="survey-topline">{goBack(screen === 'resume-edit' ? 'home' : 'role')}<span>{screen === 'resume-edit' ? '내 이력서 수정' : '취업준비생 설문조사'}</span><small>{screen === 'resume-edit' ? '내 정보' : '1 / 2'}</small></div>
         <div className="survey-progress"><span style={{width:'50%'}}/></div>
-        <h1>취업준비생 설문조사</h1>
-        <p className="muted">맞춤형 커리어 진단을 위해 아래 정보를 입력해 주세요.</p>
-        <label className="field"><span>이력서 첨부 <small>(선택)</small></span><input type="file" accept=".pdf,.doc,.docx"/></label>
+        <h1>{screen === 'resume-edit' ? '내 이력서 수정' : '취업준비생 설문조사'}</h1>
+        <p className="muted">{screen === 'resume-edit' ? '회원가입 때 작성한 내 이력서 정보만 수정할 수 있어요.' : '맞춤형 커리어 진단을 위해 아래 정보를 입력해 주세요.'}</p>
+        {screen !== 'resume-edit' && <label className="field"><span>이력서 첨부 <small>(선택)</small></span><input type="file" accept=".pdf,.doc,.docx"/></label>}
         <Field label="대학교 / 학교" value={form.university} onChange={v => update('university', v)} placeholder="학교명을 입력해 주세요." required />
         <Field label="학과" value={form.major} onChange={v => update('major', v)} placeholder="학과명을 입력해 주세요." required />
         <Field label="학년" value={form.grade} onChange={v => update('grade', v)} placeholder="예: 2학년" required />
@@ -355,8 +360,8 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         <Field label="자기소개 및 지원동기" value={form.motivation} onChange={v => update('motivation', v)} placeholder="나를 소개하고 지원동기를 작성해 주세요." />
         <Field label="직무를 통해 이루고 싶은 비전" value={form.goal} onChange={v => update('goal', v)} placeholder="직무를 통해 이루고 싶은 목표" />
         <Field label="본인의 강점 및 약점 극복 방법" value={form.strength} onChange={v => update('strength', v)} placeholder="강점과 약점, 극복 방법을 작성해 주세요." />
-        <button className="primary-button" onClick={() => setScreen('plan')}>설문 완료하고 다음으로</button>
-        <button className="text-button" onClick={() => setScreen('plan')}>나중에 작성하기</button>
+        <button className="primary-button" onClick={() => setScreen(screen === 'resume-edit' ? 'home' : 'plan')}>{screen === 'resume-edit' ? '이력서 수정 완료' : '설문 완료하고 다음으로'}</button>
+        {screen !== 'resume-edit' && <button className="text-button" onClick={() => setScreen('plan')}>나중에 작성하기</button>}
       </div>
     </AuthShell>
   );
@@ -734,13 +739,14 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
     </SupportShell>
   );
 
-  const tabs = [
-    { name: '홈', icon: Home }, { name: '채팅', icon: MessageCircle },
-    { name: '커뮤니티', icon: Users }, { name: '이력서', icon: FileText },
-    ...(userType === '합격생 / 현직자' ? [{ name: '멘토 관리', icon: BriefcaseBusiness }] : []),
-    ...(userType === '관리자' ? [{ name: '관리자', icon: ShieldCheck }] : []),
-    { name: 'MY', icon: UserRound }
-  ];
+  const tabs = userType === '관리자'
+    ? [{ name: '관리자', icon: ShieldCheck }]
+    : [
+        { name: '홈', icon: Home }, { name: '채팅', icon: MessageCircle },
+        { name: '커뮤니티', icon: Users }, { name: '이력서', icon: FileText },
+        ...(userType === '합격생 / 현직자' ? [{ name: '멘토 관리', icon: BriefcaseBusiness }] : []),
+        { name: 'MY', icon: UserRound }
+      ];
   const renderMain = () => {
     if (activeTab === '관리자' && userType !== '관리자') return <div className="empty-card"><ShieldCheck/><b>관리자 전용 메뉴입니다.</b><p>관리자 권한이 있는 계정만 이용할 수 있습니다.</p></div>;
     if (activeTab === '채용공고') return (
@@ -1123,7 +1129,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
     </section>;
     if (activeTab === '관리자') {
       if (userType !== '관리자') return <section className="admin-dashboard-page"><h1>접근 권한이 없습니다.</h1><p>관리자 계정으로 로그인해 주세요.</p></section>;
-      const adminMenu = ['대시보드','회원 관리','합격자 DB','직무 스펙 DB','고객센터·신고','광고·정산'];
+      const adminMenu = ['대시보드','회원 관리','합격자 DB','직무 스펙 DB','커뮤니티 관리','고객센터·신고','광고·정산'];
       const filteredAdminMembers = adminMembers.filter(m => (adminMemberFilter === '전체' || m.type === adminMemberFilter) && `${m.name} ${m.email}`.toLowerCase().includes(adminMemberSearch.toLowerCase()));
       return <section className="admin-dashboard-page">
         <div className="admin-header"><div><span className="eyebrow">CAREERNAV ADMIN</span><h1>관리자 페이지</h1><p>안녕하세요, 관리자님. 오늘의 서비스 운영 현황입니다.</p></div><span className="admin-secure-label"><ShieldCheck size={15}/> ADMIN ONLY</span></div>
@@ -1132,6 +1138,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         {adminSection==='회원 관리' && <><div className="admin-section-heading"><h2>회원 관리</h2><small>회원 검색 및 유형별 조회</small></div><input className="admin-search" value={adminMemberSearch} onChange={e=>setAdminMemberSearch(e.target.value)} placeholder="이름 또는 이메일 검색"/><div className="admin-filter-tabs">{['전체','취업준비생','합격생 / 현직자'].map(x=><button className={adminMemberFilter===x?'active':''} key={x} onClick={()=>setAdminMemberFilter(x)}>{x}</button>)}</div>{filteredAdminMembers.map(m=><article className="admin-list-card" key={m.id}><div><b>{m.name}</b><small>{m.email}</small><span>{m.type}</span></div><label>상태<select value={m.status} onChange={e=>setAdminMembers(prev=>prev.map(x=>x.id===m.id?{...x,status:e.target.value}:x))}><option>정상</option><option>이용 제한</option></select></label></article>)}<h3 className="admin-subheading">멘토·회원 인증 승인</h3>{adminReviewList.map(item=><article className="admin-list-card" key={item.id}><div><b>{item.name}</b><small>{item.type}</small><span>제출 서류: {item.docs}</span></div><div className="admin-actions"><b>{item.status}</b><button onClick={()=>setAdminReviewList(prev=>prev.map(x=>x.id===item.id?{...x,status:'승인'}:x))}>승인</button><button onClick={()=>setAdminReviewList(prev=>prev.map(x=>x.id===item.id?{...x,status:'보완 요청'}:x))}>보완 요청</button></div></article>)}</>}
         {adminSection==='합격자 DB' && <><div className="admin-section-heading"><h2>합격자 데이터베이스</h2><small>합격자 스펙 및 후기 검토</small></div><div className="admin-stats-grid"><article><small>등록 합격자</small><b>{adminMembers.filter(x=>x.type==='합격생 / 현직자').length}명</b></article><article><small>검토 대기 자료</small><b>{adminReviewList.filter(x=>x.status==='검토 대기').length}건</b></article></div><div className="admin-panel"><h3>합격자 스펙 항목</h3><p>학력 · 전공 · 학점 · 자격증 · 대외활동 · 인턴 및 실무 경험 · 합격 기업 및 직무</p><p className="admin-help">합격자 데이터의 공개 여부와 개인정보 동의 여부를 확인한 후 서비스에 반영하세요.</p></div></>}
         {adminSection==='직무 스펙 DB' && <><div className="admin-section-heading"><h2>직무 스펙 데이터 관리</h2><small>직무별 필수·우대 조건 관리</small></div><label className="admin-field">직무 분야<select><option>사업관리</option><option>경영·회계사무</option><option>금융·보험</option><option>IT·데이터</option><option>마케팅·홍보</option></select></label><label className="admin-field">세부 직무<input defaultValue="서비스 기획"/></label><label className="admin-field">필수 자격 및 역량<textarea rows="3" defaultValue="직무 관련 기초 지식, 문서 작성 및 데이터 분석 능력"/></label><label className="admin-field">우대 자격 및 경험<textarea rows="3" defaultValue="관련 자격증, 인턴 경험, 프로젝트 수행 경험"/></label><button className="primary-button" onClick={()=>alert('시연 화면입니다. 실제 DB 저장은 Supabase 연동이 필요합니다.')}>직무 스펙 저장</button></>}
+        {adminSection==='커뮤니티 관리' && <><div className="admin-section-heading"><h2>커뮤니티 게시글·댓글 관리</h2><small>비방, 모욕, 혐오 표현 등 운영정책 위반 콘텐츠를 즉시 조치합니다.</small></div><div className="admin-panel"><h3>게시글 관리</h3>{communityPosts.length===0 && <p className="admin-help">관리할 게시글이 없습니다.</p>}{communityPosts.map(post=><article className="admin-list-card" key={post.id}><div><b>{post.title}</b><small>{post.author} · {post.category} · {post.date}</small><span>{post.content}</span></div><div className="admin-actions"><button onClick={()=>{setCommunityPosts(prev=>prev.filter(x=>x.id!==post.id));setCommunityComments(prev=>{const next={...prev};delete next[post.id];return next;});if(selectedCommunityPostId===post.id)setSelectedCommunityPostId(null);}}>게시글 삭제</button><button className="danger-button" onClick={()=>{setAdminMembers(prev=>prev.map(m=>m.name===post.author?{...m,status:'이용 제한'}:m));setCommunityPosts(prev=>prev.filter(x=>x.id!==post.id));}}>작성자 제재</button></div></article>)}</div><div className="admin-panel"><h3>댓글 관리</h3>{Object.entries(communityComments).flatMap(([postId, comments])=>comments.map(comment=>({...comment,postId:Number(postId)}))).length===0 && <p className="admin-help">관리할 댓글이 없습니다.</p>}{Object.entries(communityComments).flatMap(([postId, comments])=>comments.map(comment=>({...comment,postId:Number(postId)}))).map(comment=><article className="admin-list-card" key={`${comment.postId}-${comment.id}`}><div><b>{comment.text}</b><small>{comment.author} · 게시글 #{comment.postId} · {comment.date}</small></div><div className="admin-actions"><button onClick={()=>setCommunityComments(prev=>({...prev,[comment.postId]:(prev[comment.postId]||[]).filter(x=>x.id!==comment.id)}))}>댓글 삭제</button><button className="danger-button" onClick={()=>{setAdminMembers(prev=>prev.map(m=>m.name===comment.author?{...m,status:'이용 제한'}:m));setCommunityComments(prev=>({...prev,[comment.postId]:(prev[comment.postId]||[]).filter(x=>x.id!==comment.id)}));}}>작성자 제재</button></div></article>)}</div><p className="tiny muted">※ 시연용 즉시 조치 기능입니다. 실제 서비스에서는 서버 권한 검증, 신고 이력 저장, 이의제기 절차 및 Supabase RLS가 필요합니다.</p></>}
         {adminSection==='고객센터·신고' && <><div className="admin-section-heading"><h2>고객센터 및 신고 관리</h2><small>문의 답변과 게시물 신고 확인</small></div><h3 className="admin-subheading">고객 문의</h3>{adminInquiries.map(x=><article className="admin-list-card" key={x.id}><div><b>{x.title}</b><small>{x.writer} · {x.date}</small><span>{x.status}</span></div><button onClick={()=>setAdminInquiries(prev=>prev.map(y=>y.id===x.id?{...y,status:'답변 완료'}:y))}>답변 완료</button></article>)}<h3 className="admin-subheading">신고 접수</h3>{adminReports.map(x=><article className="admin-list-card" key={x.id}><div><b>{x.title}</b><small>{x.writer} · {x.date}</small><span>{x.status}</span></div><button onClick={()=>setAdminReports(prev=>prev.map(y=>y.id===x.id?{...y,status:'처리 완료'}:y))}>처리 완료</button></article>)}</>}
         {adminSection==='광고·정산' && <><div className="admin-section-heading"><h2>광고 및 정산 관리</h2><small>배너 운영과 결제 현황</small></div><div className="admin-stats-grid"><article><small>이번 달 결제액</small><b>₩1,250,000</b></article><article><small>정산 예정</small><b>₩860,000</b></article></div><div className="admin-panel"><h3>메인 배너 관리</h3><label className="admin-field">배너 문구<input value={adminAdTitle} onChange={e=>setAdminAdTitle(e.target.value)}/></label><label className="admin-field">캠페인 기간<input value={adminAdPeriod} onChange={e=>setAdminAdPeriod(e.target.value)}/></label><button className="primary-button" onClick={()=>alert('배너 설정은 시연 화면에만 반영됩니다.')}>배너 설정 저장</button></div><div className="admin-panel"><h3>정산 내역</h3><div className="admin-task-row"><span>멘토링 결제</span><b>₩560,000</b></div><div className="admin-task-row"><span>프리미엄 구독</span><b>₩690,000</b></div><button className="outline-button full" onClick={()=>alert('실제 결제·정산 시스템 연결이 필요합니다.')}>정산 처리</button></div></>}
         <p className="tiny muted">※ 관리자 화면은 현재 시연용 데이터입니다. 실제 관리자 계정 인증, 회원정보 열람, 저장 및 결제 처리는 Supabase Auth·RLS와 서버 권한 검증을 연결해야 합니다.</p>
@@ -1156,7 +1163,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
           </div>
         </div>
       </div>}</>;
-    if (activeTab === '이력서') return <><div className="page-heading"><h1>이력서</h1><p>나의 학력, 자격증, 경험을 관리하세요.</p></div><div className="empty-card"><FileText/><b>이력서 정보를 등록해 주세요.</b><p>{form.university} {form.major}</p><button onClick={() => setScreen('student-survey')}>이력서 수정</button></div></>;
+    if (activeTab === '이력서') return <><div className="page-heading"><h1>내 이력서</h1><p>회원가입 때 작성한 나의 이력서를 확인하고 수정할 수 있어요.</p></div><div className="empty-card resume-owner-card"><FileText/><b>{form.name || '내 이력서'}</b><p>{form.university || '학교 정보 없음'} · {form.major || '학과 정보 없음'}</p><p>학년: {form.grade || '-'} · 학점: {form.gpa || '-'}</p><p>자격증: {form.certificates || '-'}</p><p>대외활동: {form.activities || '-'}</p><p>희망 직무: {form.desiredJob || '-'}</p><p>희망 기업: {form.desiredCompany || '-'}</p><button onClick={() => setScreen('resume-edit')}>내 이력서 수정</button></div></>;
     if (activeTab === '커뮤니티') {
       const filteredPosts = communityPosts.filter(post => {
         const categoryMatch = communityCategory === '전체' ||
@@ -1363,10 +1370,10 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
 
   return (
     <div className="app">
-      <header className="top-header"><button className="brand" onClick={() => setActiveTab('홈')}><span className="brand-symbol small-symbol">↗</span><span>CareerNav<small>커리어 길잡이</small></span></button><button className="notification" onClick={() => alert('새로운 알림이 없습니다.')}><Bell size={21}/></button></header>
-      <nav className="category-nav">{['필수 스펙','합격자 데이터','AI','비용관리','채용공고'].map(x => <button className={activeTab===x?'active':''} key={x} onClick={() => setActiveTab(x)}>{x}</button>)}</nav>
-      <main className="main-content">{renderMain()}</main>
-      <nav className="bottom-nav">{tabs.map(({name,icon:Icon}) => <button className={activeTab===name?'active':''} key={name} onClick={() => setActiveTab(name)}><Icon size={20}/><span>{name}</span></button>)}</nav>
+      <header className="top-header"><button className="brand" onClick={() => userType==='관리자' ? setActiveTab('관리자') : setActiveTab('홈')}><span className="brand-symbol small-symbol">↗</span><span>CareerNav<small>{userType==='관리자'?'ADMIN':'커리어 길잡이'}</small></span></button>{userType==='관리자' ? <button className="admin-logout-button" onClick={()=>{setUserType('');setActiveTab('홈');setScreen('login');}}>관리자 로그아웃</button> : <button className="notification" onClick={() => alert('새로운 알림이 없습니다.')}><Bell size={21}/></button>}</header>
+      {userType !== '관리자' && <nav className="category-nav">{['필수 스펙','합격자 데이터','AI','비용관리','채용공고'].map(x => <button className={activeTab===x?'active':''} key={x} onClick={() => setActiveTab(x)}>{x}</button>)}</nav>}
+      <main className={`main-content ${userType==='관리자'?'admin-only-content':''}`}>{renderMain()}</main>
+      <nav className={`bottom-nav ${userType==='관리자'?'admin-only-nav':''}`}>{tabs.map(({name,icon:Icon}) => <button className={activeTab===name?'active':''} key={name} onClick={() => setActiveTab(name)}><Icon size={20}/><span>{name}</span></button>)}</nav>
     </div>
   );
 }

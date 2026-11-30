@@ -3,6 +3,10 @@
 
 
 
+
+
+
+
 * {
   box-sizing: border-box;
 }
@@ -1652,6 +1656,16 @@ button {
   font-size: 11px;
   text-align: center;
 }
+
+/* 관리자 전용 화면 및 커뮤니티 즉시 제재 */
+.admin-only-content { padding-top: 22px; }
+.admin-only-nav { justify-content: center; }
+.admin-only-nav button { max-width: 180px; }
+.admin-logout-button { border: 1px solid #d9deea; background: #fff; color: #35415b; border-radius: 10px; padding: 9px 12px; font-size: 12px; font-weight: 700; }
+.admin-actions .danger-button { background: #fff0f0; color: #c03939; border-color: #f1c4c4; }
+.admin-actions button { white-space: nowrap; }
+.admin-panel .admin-list-card { align-items: flex-start; }
+@media (max-width: 380px) { .admin-actions { flex-wrap: wrap; } .admin-logout-button { padding: 8px; font-size: 11px; } }
 
 
 
