@@ -6,7 +6,6 @@
 
 
 
-
 * {
   box-sizing: border-box;
 }
@@ -1666,6 +1665,26 @@ button {
 .admin-actions button { white-space: nowrap; }
 .admin-panel .admin-list-card { align-items: flex-start; }
 @media (max-width: 380px) { .admin-actions { flex-wrap: wrap; } .admin-logout-button { padding: 8px; font-size: 11px; } }
+
+/* 마이페이지 프로필 진입 및 이력서 전체 보기 */
+.my-profile-link {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  border: 0;
+  font: inherit;
+}
+.my-profile-link > svg:last-child { margin-left: auto; color: #9298a4; }
+.resume-entry-card { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 30px 22px; text-align: center; }
+.resume-entry-card > svg { color: #5268d8; }
+.resume-entry-card p { margin: 0; color: #777f8e; font-size: 13px; }
+.resume-entry-card .primary-button { width: 100%; margin-top: 8px; }
+.resume-full-view { display: grid; gap: 14px; margin: 20px 0; }
+.resume-full-view section { padding: 18px; border: 1px solid #e8eaf0; border-radius: 14px; background: #fff; }
+.resume-full-view h3 { margin: 0 0 14px; font-size: 15px; }
+.resume-full-view p { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; margin: 9px 0; font-size: 13px; line-height: 1.55; }
+.resume-full-view p b { color: #737b89; }
+.resume-full-view p span { white-space: pre-wrap; overflow-wrap: anywhere; color: #252a34; }
 
 
 

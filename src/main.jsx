@@ -6,7 +6,6 @@
 
 
 
-
 import React, { useEffect, useRef, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import {
@@ -64,6 +63,7 @@ function App() {
   const [adminAdPeriod, setAdminAdPeriod] = useState('2026.12.01 ~ 2026.12.31');
   const [savedJobs, setSavedJobs] = useState([]);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [memberInfoReturn, setMemberInfoReturn] = useState('settings');
   const [applicationFilter, setApplicationFilter] = useState('전체');
   const [recentViewedJobs, setRecentViewedJobs] = useState([
     { id: 2, company: '(주) SK 하이닉스', title: '반도체 신입 채용', location: '경기', type: '신입', deadline: 'D-20', viewedAt: '2026. 11. 25' },
@@ -437,16 +437,28 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
   if (screen === 'settings') return (
     <AuthShell>
       <div className="screen-heading">{goBack('login')}<h1>설정</h1><p className="muted">CareerNav 이용 환경을 관리하세요.</p></div>
-      <button className="feature-row" onClick={() => setScreen('member-info')}>회원정보관리<ChevronRight /></button>
+      <button className="feature-row" onClick={() => { setMemberInfoReturn('settings'); setScreen('member-info'); }}>내 정보<ChevronRight /></button>
       <button className="feature-row" onClick={() => alert('알림 설정은 다음 개발 단계에서 연결합니다.')}>알림 설정<ChevronRight /></button>
       <button className="feature-row" onClick={() => alert('개인정보 처리 설정은 다음 개발 단계에서 연결합니다.')}>개인정보 처리<ChevronRight /></button>
       <button className="feature-row" onClick={() => alert('고객센터 기능은 다음 개발 단계에서 연결합니다.')}>고객센터<ChevronRight /></button>
     </AuthShell>
   );
 
+  if (screen === 'resume-view') return (
+    <AuthShell>
+      <div className="screen-heading">{goBack('home')}<h1>나의 이력서</h1><p className="muted">회원가입 때 작성한 이력서입니다.</p></div>
+      <div className="resume-full-view">
+        <section><h3>기본 학력</h3><p><b>학교</b><span>{form.university || '-'}</span></p><p><b>학과</b><span>{form.major || '-'}</span></p><p><b>학년</b><span>{form.grade || '-'}</span></p><p><b>학점</b><span>{form.gpa || '-'}</span></p></section>
+        <section><h3>역량 및 경험</h3><p><b>자격증</b><span>{form.certificates || '-'}</span></p><p><b>대외활동</b><span>{form.activities || '-'}</span></p><p><b>봉사활동</b><span>{form.volunteering || '-'}</span></p></section>
+        <section><h3>희망 진로</h3><p><b>희망 직무</b><span>{form.desiredJob || '-'}</span></p><p><b>희망 기업</b><span>{form.desiredCompany || '-'}</span></p><p><b>지원 동기</b><span>{form.motivation || '-'}</span></p><p><b>커리어 목표</b><span>{form.goal || '-'}</span></p><p><b>강점</b><span>{form.strength || '-'}</span></p></section>
+      </div>
+      <button className="primary-button" onClick={() => setScreen('resume-edit')}>이력서 수정</button>
+    </AuthShell>
+  );
+
   if (screen === 'member-info') return (
     <AuthShell>
-      <div className="screen-heading">{goBack('settings')}<h1>회원정보관리</h1><p className="muted">내 회원정보를 확인하고 수정할 수 있습니다.</p></div>
+      <div className="screen-heading">{goBack(memberInfoReturn)}<h1>내 정보</h1><p className="muted">내 계정 정보를 확인하고 수정할 수 있습니다.</p></div>
       <Field label="아이디" value={form.id} onChange={v => update('id', v)} placeholder="아이디" />
       <Field label="이름" value={form.name} onChange={v => update('name', v)} placeholder="이름" />
       <Field label="휴대폰 번호" value={form.phone} onChange={v => update('phone', v)} placeholder="010-0000-0000" />
@@ -1145,8 +1157,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       </section>;
     }
     if (activeTab === '비용관리') return <><div className="page-heading"><h1>취업 준비 비용관리</h1><p>이번 달 지출 내역을 관리하세요.</p></div><div className="stats-grid"><div><small>이번 달 지출</small><b>145,000원</b></div><div><small>지출 항목</small><b>4개</b></div></div><button className="outline-button full">+ 지출 내역 추가</button></>;
-    if (activeTab === 'MY') return <><div className="page-heading"><h1>My Page</h1></div><div className="profile-card"><UserRound/><div><b>{form.name || '회원'}님</b><small>{form.university} {form.major}</small></div></div>{['구독 현황','지원 현황','최근 본 공고'].map(x => <button className="feature-row" key={x} onClick={() => x === '구독 현황' ? setScreen('subscription-status') : x === '지원 현황' ? setScreen('application-status') : setScreen('recent-jobs')}>{x}<ChevronRight/></button>)}
-      <button className="feature-row" onClick={() => setScreen('member-info')}>회원정보관리<ChevronRight/></button>
+    if (activeTab === 'MY') return <><div className="page-heading"><h1>마이페이지</h1></div><button className="profile-card my-profile-link" onClick={() => { setMemberInfoReturn('home'); setScreen('member-info'); }}><UserRound/><div><b>내 정보</b><small>{form.name || '회원'} · {userType === '합격생 / 현직자' ? '합격자·현직자' : '취업준비생'}</small></div><ChevronRight/></button>{['구독 현황','지원 현황','최근 본 공고'].map(x => <button className="feature-row" key={x} onClick={() => x === '구독 현황' ? setScreen('subscription-status') : x === '지원 현황' ? setScreen('application-status') : setScreen('recent-jobs')}>{x}<ChevronRight/></button>)}
       <button className="feature-row" onClick={() => setScreen('settings')}>설정<ChevronRight/></button>
       <button className="feature-row" onClick={() => setScreen('support')}>고객센터<ChevronRight/></button>
       <div className="my-account-actions">
@@ -1163,7 +1174,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
           </div>
         </div>
       </div>}</>;
-    if (activeTab === '이력서') return <><div className="page-heading"><h1>내 이력서</h1><p>회원가입 때 작성한 나의 이력서를 확인하고 수정할 수 있어요.</p></div><div className="empty-card resume-owner-card"><FileText/><b>{form.name || '내 이력서'}</b><p>{form.university || '학교 정보 없음'} · {form.major || '학과 정보 없음'}</p><p>학년: {form.grade || '-'} · 학점: {form.gpa || '-'}</p><p>자격증: {form.certificates || '-'}</p><p>대외활동: {form.activities || '-'}</p><p>희망 직무: {form.desiredJob || '-'}</p><p>희망 기업: {form.desiredCompany || '-'}</p><button onClick={() => setScreen('resume-edit')}>내 이력서 수정</button></div></>;
+    if (activeTab === '이력서') return <><div className="page-heading"><h1>이력서</h1><p>회원가입 때 작성한 나의 이력서를 확인하고 필요한 내용을 수정할 수 있어요.</p></div><div className="empty-card resume-owner-card resume-entry-card"><FileText size={34}/><b>나의 이력서 보기</b><p>작성한 이력서 전체 내용을 확인하고 수정할 수 있습니다.</p><button className="primary-button" onClick={() => setScreen('resume-view')}>나의 이력서 보기</button></div></>;
     if (activeTab === '커뮤니티') {
       const filteredPosts = communityPosts.filter(post => {
         const categoryMatch = communityCategory === '전체' ||
@@ -1186,7 +1197,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         }
         setCommunityPosts(prev => [{
           id: Date.now(), category: newPostCategory, title: newPostTitle.trim(),
-          author: form.name || '회원', role: '취업 준비생', date: '방금 전',
+          author: form.name || '회원', role: userType === '합격생 / 현직자' ? '합격자·현직자' : '취업준비생', date: '방금 전',
           views: 0, comments: 0, likes: 0, content: newPostContent.trim(),
           mine: true, liked: false, saved: false, commented: false
         }, ...prev]);
@@ -1202,7 +1213,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       const postComments = selectedCommunityPost ? (communityComments[selectedCommunityPost.id] || []) : [];
       const submitCommunityComment = () => {
         if (!communityCommentDraft.trim() || !selectedCommunityPost) return;
-        const comment = { id: Date.now(), author: form.name || '회원', role: '취업 준비생', text: communityCommentDraft.trim(), date: '방금 전', mine: true, likes: 0 };
+        const comment = { id: Date.now(), author: form.name || '회원', role: userType === '합격생 / 현직자' ? '합격자·현직자' : '취업준비생', text: communityCommentDraft.trim(), date: '방금 전', mine: true, likes: 0 };
         setCommunityComments(prev => ({ ...prev, [selectedCommunityPost.id]: [...(prev[selectedCommunityPost.id] || []), comment] }));
         setCommunityPosts(prev => prev.map(post => post.id === selectedCommunityPost.id ? { ...post, comments: post.comments + 1, commented: true } : post));
         setCommunityCommentDraft('');
@@ -1246,7 +1257,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       return <>
         <section className="community-page">
           <div className="community-heading">
-            <div><span className="eyebrow">CAREERNAV COMMUNITY</span><h1>커뮤니티</h1><p>취업 준비 경험과 정보를 나눠보세요.</p></div>
+            <div><span className="eyebrow">CAREERNAV COMMUNITY</span><h1>커뮤니티</h1><p>{userType === '합격생 / 현직자' ? '합격 경험과 실무 노하우를 나누고 후배들의 질문에 답해 보세요.' : '취업 준비 경험과 정보를 나눠보세요.'}</p></div>
             <div className="community-avatar"><UserRound size={23}/></div>
           </div>
           <div className="community-profile-strip">
@@ -1293,7 +1304,8 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
     if (activeTab === '채팅') {
       const selectedRoom = chatRooms.find(room => room.id === selectedChatId) || chatRooms[0];
       const visibleRooms = chatRooms.filter(room => {
-        const matchSearch = !chatSearch || `${room.name} ${room.role} ${room.preview}`.toLowerCase().includes(chatSearch.toLowerCase());
+        const roomRoleLabel = userType === '합격생 / 현직자' ? '멘토링 상대' : room.role;
+        const matchSearch = !chatSearch || `${room.name} ${roomRoleLabel} ${room.preview}`.toLowerCase().includes(chatSearch.toLowerCase());
         const matchCategory = chatCategory === '전체' || (chatCategory === '즐겨찾기' && room.favorite) || (chatCategory === '안 읽음' && room.unread > 0);
         return matchSearch && matchCategory;
       });
@@ -1317,7 +1329,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
           <button onClick={() => alert('채팅방 설정 메뉴입니다.')}><MoreVertical size={19}/></button>
         </div>
         {selectedRoom.studentProfile && <div className="chat-student-profile">
-          <div className="chat-student-profile-heading"><div><span className="eyebrow">MENTORING REQUEST</span><b>상담 신청자 프로필</b></div><span className="chat-profile-badge">취업준비생</span></div>
+          <div className="chat-student-profile-heading"><div><span className="eyebrow">MENTORING REQUEST</span><b>{userType === '합격생 / 현직자' ? '멘토링 상대 프로필' : '상담 신청자 프로필'}</b></div><span className="chat-profile-badge">{userType === '합격생 / 현직자' ? '취업준비생' : '합격자·현직자'}</span></div>
           <div className="chat-student-profile-main"><div className="chat-student-avatar"><UserRound size={22}/></div><div><b>{selectedRoom.studentProfile.name}</b><small>{selectedRoom.studentProfile.school} · {selectedRoom.studentProfile.grade}</small></div></div>
           <div className="chat-student-profile-grid"><div><small>학점</small><b>{selectedRoom.studentProfile.gpa}</b></div><div><small>희망 직무</small><b>{selectedRoom.studentProfile.target}</b></div></div>
           <p><b>보유 역량</b> {selectedRoom.studentProfile.strengths}</p>
@@ -1337,14 +1349,14 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         </div>
       </section>;
       return <section className="chat-page">
-        <div className="chat-list-heading"><div><span className="eyebrow">CAREERNAV MESSAGE</span><h1>채팅</h1><p>합격생·현직자 멘토와 나눈 상담 내용을 확인하세요.</p></div><button className="chat-notice-button" onClick={() => alert('새로운 알림이 없습니다.')}><Bell size={20}/></button></div>
+        <div className="chat-list-heading"><div><span className="eyebrow">CAREERNAV MESSAGE</span><h1>채팅</h1><p>{userType === '합격생 / 현직자' ? '취업준비생과 나눈 멘토링 상담 내용을 확인하세요.' : '합격생·현직자 멘토와 나눈 상담 내용을 확인하세요.'}</p></div><button className="chat-notice-button" onClick={() => alert('새로운 알림이 없습니다.')}><Bell size={20}/></button></div>
         <div className="chat-search"><Search size={18}/><input placeholder="이름 또는 직무로 검색" value={chatSearch} onChange={e => setChatSearch(e.target.value)}/><button onClick={() => setChatSearch('')}>초기화</button></div>
         <div className="chat-category-tabs">{['전체','즐겨찾기','안 읽음'].map(item => <button key={item} className={chatCategory===item?'active':''} onClick={() => setChatCategory(item)}>{item}</button>)}</div>
         <div className="chat-list-section-title">대화 목록 <span>{visibleRooms.length}</span></div>
         <div className="chat-room-list">
           {visibleRooms.map(room => <button className="chat-room-item" key={room.id} onClick={() => openRoom(room)}>
             <div className="chat-contact-avatar"><UserRound size={22}/></div>
-            <div className="chat-room-summary"><div className="chat-room-name-row"><b>{room.name}</b><span>{room.time}</span></div><small>{room.role}</small><p>{room.preview}</p></div>
+            <div className="chat-room-summary"><div className="chat-room-name-row"><b>{room.name}</b><span>{room.time}</span></div><small>{userType === '합격생 / 현직자' ? '멘토링 상대' : room.role}</small><p>{room.preview}</p></div>
             <div className="chat-room-trailing">{room.favorite && <Heart size={15} fill="#e66b80" color="#e66b80"/>}{room.unread>0 && <i>{room.unread}</i>}</div>
           </button>)}
           {!visibleRooms.length && <div className="empty-card">대화가 없습니다.</div>}
