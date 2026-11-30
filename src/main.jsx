@@ -3,6 +3,8 @@
 
 
 
+
+
 import React, { useEffect, useRef, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import {
@@ -222,6 +224,22 @@ function App() {
   });
 
 const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
+  const prepareMentorDemoProfile = () => setForm(prev => ({
+    ...prev,
+    name: prev.name || '이서연', university: prev.university || '한국대학교',
+    major: prev.major || '산업경영공학과', grade: prev.grade || '졸업', gpa: prev.gpa || '4.1 / 4.5',
+    certificates: prev.certificates || 'SQLD, 컴퓨터활용능력 1급, 정보처리기사',
+    activities: prev.activities || 'AI 서비스 기획 프로젝트, 데이터 분석 공모전, 대학생 서포터즈',
+    volunteering: prev.volunteering || '지역사회 교육 봉사활동',
+    desiredJob: prev.desiredJob || '서비스 기획 / 데이터 분석', desiredCompany: prev.desiredCompany || 'IT·플랫폼 기업',
+    motivation: prev.motivation || '데이터를 바탕으로 사용자 문제를 발견하고 더 나은 서비스를 만드는 일에 관심이 있습니다.',
+    goal: prev.goal || '사용자 중심의 서비스를 기획하고 데이터 기반 의사결정을 이끄는 기획자로 성장하고 싶습니다.',
+    strength: prev.strength || '협업과 문제 해결 능력이 강점이며, 프로젝트 회고와 꾸준한 학습으로 부족한 점을 보완하고 있습니다.',
+    salary: prev.salary || '301~350만원', currentCompany: prev.currentCompany || '네이버 · 서비스기획팀',
+    previousCompany: prev.previousCompany || '네이버 · 서비스기획 직무 합격',
+    experience: prev.experience || '서비스 기획 및 데이터 분석 업무를 담당하고 있습니다. 사용자 데이터 분석, 서비스 개선 과제 도출, 유관 부서 협업을 경험했습니다.',
+    mentoring: prev.mentoring || '예'
+  }));
   const jobs = [
     { id: 1, company: '(주) 삼성전자', title: '마케팅 신입 채용', location: '서울', type: '신입', deadline: 'D-3' },
     { id: 2, company: '(주) SK 하이닉스', title: '반도체 신입 채용', location: '경기', type: '신입', deadline: 'D-20' },
@@ -314,7 +332,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       <Field label="비밀번호" value={form.password} onChange={v => update('password', v)} placeholder="비밀번호를 입력하세요" type="password" />
       <label className="remember"><input type="checkbox" /> 아이디 저장</label>
       <button className="primary-button" onClick={() => { setUserType('취업준비생'); setActiveTab('홈'); setScreen('home'); }}>로그인</button>
-      <button className="outline-button full" onClick={() => { setUserType('합격생 / 현직자'); setActiveTab('홈'); setScreen('home'); }}>현직자로 로그인</button>
+      <button className="outline-button full" onClick={() => { setUserType('합격생 / 현직자'); prepareMentorDemoProfile(); setActiveTab('홈'); setScreen('home'); }}>현직자로 로그인</button>
       <button className="admin-demo-button" onClick={() => { setUserType('관리자'); setActiveTab('관리자'); setAdminSection('대시보드'); setScreen('home'); }}>관리자 로그인 <ShieldCheck size={16} /></button>
       <p className="admin-demo-caption">관리자 전용 화면으로 로그인합니다.</p>
       <div className="social-title">소셜 로그인</div>
@@ -351,7 +369,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
     <AuthShell>
       {goBack('signup')}<h1>어떤 서비스가 필요하신가요?</h1><p className="muted">맞춤형 서비스를 위해 현재 상태를 선택해 주세요.</p>
       <button className={`role-card ${userType === '취업준비생' ? 'selected' : ''}`} onClick={() => setUserType('취업준비생')}><GraduationCap size={36}/><b>취업준비생</b><small>맞춤 커리어 로드맵 및 스펙 진단</small></button>
-      <button className={`role-card ${userType === '합격생 / 현직자' ? 'selected' : ''}`} onClick={() => setUserType('합격생 / 현직자')}><BriefcaseBusiness size={36}/><b>합격생 / 현직자</b><small>합격 수기 공유 및 선배 멘토링</small></button>
+      <button className={`role-card ${userType === '합격생 / 현직자' ? 'selected' : ''}`} onClick={() => { setUserType('합격생 / 현직자'); prepareMentorDemoProfile(); }}><BriefcaseBusiness size={36}/><b>합격생 / 현직자</b><small>합격 수기 공유 및 선배 멘토링</small></button>
       <button className="primary-button" disabled={!userType} onClick={() => setScreen(userType === '취업준비생' ? 'student-survey' : 'mentor-survey')}>다음</button>
     </AuthShell>
   );
@@ -376,6 +394,12 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         <Field label="자기소개 및 지원동기" value={form.motivation} onChange={v => update('motivation', v)} placeholder="나를 소개하고 지원동기를 작성해 주세요." />
         <Field label="직무를 통해 이루고 싶은 비전" value={form.goal} onChange={v => update('goal', v)} placeholder="직무를 통해 이루고 싶은 목표" />
         <Field label="본인의 강점 및 약점 극복 방법" value={form.strength} onChange={v => update('strength', v)} placeholder="강점과 약점, 극복 방법을 작성해 주세요." />
+        {userType === '합격생 / 현직자' && <>
+          <Field label="현재 재직 중인 기업 및 부서" value={form.currentCompany} onChange={v => update('currentCompany', v)} placeholder="기업명 / 부서명" required />
+          <Field label="합격 기업 및 직무" value={form.previousCompany} onChange={v => update('previousCompany', v)} placeholder="합격 기업 / 직무" />
+          <Field label="연봉 (세후)" value={form.salary} onChange={v => update('salary', v)} placeholder="연봉 구간" />
+          <Field label="주요 경력 및 실무 경험" value={form.experience} onChange={v => update('experience', v)} placeholder="담당 업무와 주요 성과" />
+        </>}
         <button className="primary-button" onClick={() => setScreen(screen === 'resume-edit' ? 'home' : 'plan')}>{screen === 'resume-edit' ? '이력서 수정 완료' : '설문 완료하고 다음으로'}</button>
         {screen !== 'resume-edit' && <button className="text-button" onClick={() => setScreen('plan')}>나중에 작성하기</button>}
       </div>
@@ -467,6 +491,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         <section><h3>기본 학력</h3><p><b>학교</b><span>{form.university || '-'}</span></p><p><b>학과</b><span>{form.major || '-'}</span></p><p><b>학년</b><span>{form.grade || '-'}</span></p><p><b>학점</b><span>{form.gpa || '-'}</span></p></section>
         <section><h3>역량 및 경험</h3><p><b>자격증</b><span>{form.certificates || '-'}</span></p><p><b>대외활동</b><span>{form.activities || '-'}</span></p><p><b>봉사활동</b><span>{form.volunteering || '-'}</span></p></section>
         <section><h3>희망 진로</h3><p><b>희망 직무</b><span>{form.desiredJob || '-'}</span></p><p><b>희망 기업</b><span>{form.desiredCompany || '-'}</span></p><p><b>지원 동기</b><span>{form.motivation || '-'}</span></p><p><b>커리어 목표</b><span>{form.goal || '-'}</span></p><p><b>강점</b><span>{form.strength || '-'}</span></p></section>
+        {userType === '합격생 / 현직자' && <section><h3>재직 및 실무 경력</h3><p><b>재직 기업 및 부서</b><span>{form.currentCompany || '-'}</span></p><p><b>합격 기업 및 직무</b><span>{form.previousCompany || '-'}</span></p><p><b>연봉 (세후)</b><span>{form.salary || '-'}</span></p><p><b>주요 경력 및 실무 경험</b><span>{form.experience || '-'}</span></p></section>}
       </div>
       <button className="primary-button" onClick={() => setScreen('resume-edit')}>이력서 수정</button>
     </AuthShell>
@@ -1173,7 +1198,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       </section>;
     }
     if (activeTab === '비용관리') return <><div className="page-heading"><h1>취업 준비 비용관리</h1><p>이번 달 지출 내역을 관리하세요.</p></div><div className="stats-grid"><div><small>이번 달 지출</small><b>145,000원</b></div><div><small>지출 항목</small><b>4개</b></div></div><button className="outline-button full">+ 지출 내역 추가</button></>;
-    if (activeTab === 'MY') return <><div className="page-heading"><h1>마이페이지</h1></div><button className="profile-card my-profile-link" onClick={() => { setMemberInfoReturn('home'); setScreen('member-info'); }}><UserRound/><div><b>내 정보</b><small>{form.name || '회원'} · {userType === '합격생 / 현직자' ? '합격자·현직자' : '취업준비생'}</small></div><ChevronRight/></button>{['구독 현황','지원 현황','최근 본 공고'].map(x => <button className="feature-row" key={x} onClick={() => x === '구독 현황' ? setScreen('subscription-status') : x === '지원 현황' ? setScreen('application-status') : setScreen('recent-jobs')}>{x}<ChevronRight/></button>)}
+    if (activeTab === 'MY') return <><div className="page-heading"><h1>마이페이지</h1></div><button className="profile-card my-profile-link" onClick={() => { setMemberInfoReturn('home'); setScreen('member-info'); }}><UserRound/><div><b>내 정보</b></div><ChevronRight/></button>{['구독 현황','지원 현황','최근 본 공고'].map(x => <button className="feature-row" key={x} onClick={() => x === '구독 현황' ? setScreen('subscription-status') : x === '지원 현황' ? setScreen('application-status') : setScreen('recent-jobs')}>{x}<ChevronRight/></button>)}
       <button className="feature-row" onClick={() => setScreen('settings')}>설정<ChevronRight/></button>
       <button className="feature-row" onClick={() => setScreen('support')}>고객센터<ChevronRight/></button>
       <div className="my-account-actions">
@@ -1213,7 +1238,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         }
         setCommunityPosts(prev => [{
           id: Date.now(), category: newPostCategory, title: newPostTitle.trim(),
-          author: form.name || '회원', role: userType === '합격생 / 현직자' ? `${form.currentCompany || form.previousCompany || '합격자·현직자'} · ${form.desiredJob || '멘토'}` : `${form.university || '취업준비생'} · ${form.major || '구직 중'}`, date: '방금 전',
+          author: form.name || '회원', role: userType === '합격생 / 현직자' ? `재직 중인 기업: ${form.currentCompany || '재직 기업 미등록'} · ${form.desiredJob || '직무 미등록'}` : `${form.university || '취업준비생'} · ${form.major || '전공 미등록'}`, date: '방금 전',
           views: 0, comments: 0, likes: 0, content: newPostContent.trim(),
           mine: true, liked: false, saved: false, commented: false
         }, ...prev]);
@@ -1229,7 +1254,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       const postComments = selectedCommunityPost ? (communityComments[selectedCommunityPost.id] || []) : [];
       const submitCommunityComment = () => {
         if (!communityCommentDraft.trim() || !selectedCommunityPost) return;
-        const comment = { id: Date.now(), author: form.name || '회원', role: userType === '합격생 / 현직자' ? `${form.currentCompany || form.previousCompany || '합격자·현직자'} · ${form.desiredJob || '멘토'}` : `${form.university || '취업준비생'} · ${form.major || '구직 중'}`, text: communityCommentDraft.trim(), date: '방금 전', mine: true, likes: 0 };
+        const comment = { id: Date.now(), author: form.name || '회원', role: userType === '합격생 / 현직자' ? `재직 중인 기업: ${form.currentCompany || '재직 기업 미등록'} · ${form.desiredJob || '직무 미등록'}` : `${form.university || '취업준비생'} · ${form.major || '전공 미등록'}`, text: communityCommentDraft.trim(), date: '방금 전', mine: true, likes: 0 };
         setCommunityComments(prev => ({ ...prev, [selectedCommunityPost.id]: [...(prev[selectedCommunityPost.id] || []), comment] }));
         setCommunityPosts(prev => prev.map(post => post.id === selectedCommunityPost.id ? { ...post, comments: post.comments + 1, commented: true } : post));
         setCommunityCommentDraft('');
@@ -1277,7 +1302,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
             <div className="community-avatar"><UserRound size={23}/></div>
           </div>
           <div className="community-profile-strip">
-            <div><b>{form.name || '홍길동'}</b><small>{userType === '합격생 / 현직자' ? `${form.currentCompany || form.previousCompany || '합격 기업 미등록'} · ${form.experience || '현직자 프로필'}` : `${form.university || '학교 미등록'} ${form.major || '전공 미등록'} · 취업준비생`}</small></div>
+            <div><b>{form.name || '이서연'}</b><small>{userType === '합격생 / 현직자' ? `재직 중인 기업 · ${form.currentCompany || '미등록'}${form.desiredJob ? ` · ${form.desiredJob}` : ''}` : `${form.university || '학교 미등록'} ${form.major || '전공 미등록'} · 취업준비생`}</small></div>
             <div className="community-profile-stats"><span><b>{communityPosts.filter(post => post.mine).length}</b> 작성글</span><span><b>28</b> 방문</span></div>
           </div>
           <div className="community-activity-tabs">
