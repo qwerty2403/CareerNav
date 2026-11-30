@@ -5,7 +5,6 @@
 
 
 
-
 import React, { useEffect, useRef, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import {
@@ -143,6 +142,25 @@ function App() {
     ]},
     { id: 4, name: '최유진', role: '보험사 | 상품개발·계리 멘토', studentProfile: { name: '정다은', school: '수도권 대학 수학과', grade: '4학년', gpa: '3.9 / 4.5', target: '보험사 상품개발·계리', strengths: '통계 프로젝트 · 보험 관련 자격 공부', question: '계리·상품개발 직무에 필요한 전공 역량과 자격증' }, preview: '통계 역량을 보여주는 게 중요해요.', time: '11.22', unread: 0, favorite: false, messages: [
       { id: 1, from: 'them', text: '통계 관련 프로젝트나 분석 경험을 구체적으로 정리해 보세요.', time: '11.22' }
+    ]}
+  ]);
+  const [mentorChatRooms, setMentorChatRooms] = useState([
+    { id: 1, name: '김하은', role: '취업준비생 | 금융공기업 일반행정', studentProfile: { name: '김하은', school: '수도권 4년제 경영학과', grade: '졸업예정', gpa: '3.8 / 4.5', target: '금융공기업 일반행정', strengths: '컴퓨터활용능력 1급 · 금융 서포터즈', question: '공공기관 인턴 경험과 NCS 준비 방향' }, preview: '인턴 경험을 면접에서 어떻게 설명하면 좋을까요?', time: '오후 2:41', unread: 2, favorite: true, messages: [
+      { id: 1, from: 'them', text: '안녕하세요! 금융공기업 일반행정 직무를 준비하고 있습니다. 인턴 경험을 면접에서 어떻게 설명하면 좋을까요?', time: '오후 2:30' },
+      { id: 2, from: 'me', text: '단순 업무 나열보다 맡은 역할과 개선한 점, 결과를 구체적으로 정리해 보세요.', time: '오후 2:35' },
+      { id: 3, from: 'them', text: '감사합니다! 제 경험을 직무 역량과 연결해서 정리해 볼게요.', time: '오후 2:41' }
+    ]},
+    { id: 2, name: '박도현', role: '취업준비생 | 증권사 리서치·IB', studentProfile: { name: '박도현', school: '서울 소재 대학 경제학과', grade: '4학년', gpa: '4.1 / 4.5', target: '증권사 리서치·기업분석', strengths: '투자 동아리 · SQLD · 기업분석 프로젝트', question: '기업분석 포트폴리오 구성과 산업 리서치 방법' }, preview: '기업분석 포트폴리오 구성에 조언을 구하고 싶어요.', time: '어제', unread: 0, favorite: false, messages: [
+      { id: 1, from: 'them', text: '기업분석 포트폴리오를 만들고 있는데 어떤 항목을 중심으로 구성해야 할지 궁금합니다.', time: '어제' },
+      { id: 2, from: 'me', text: '관심 산업의 시장 규모, 주요 기업 실적, 경쟁 구도와 본인의 투자·분석 의견을 논리적으로 연결해 보세요.', time: '어제' }
+    ]},
+    { id: 3, name: '이수민', role: '취업준비생 | IT·금융 데이터 분석', studentProfile: { name: '이수민', school: '전문대 산업경영공학과', grade: '졸업예정', gpa: '4.2 / 4.5', target: 'IT·금융 데이터 분석', strengths: 'ADsP · Python 분석 프로젝트 · 엑셀', question: '전문대 출신으로 데이터 직무 포트폴리오를 준비하는 방법' }, preview: '데이터 분석 프로젝트를 포트폴리오로 정리하고 싶어요.', time: '11.24', unread: 0, favorite: true, messages: [
+      { id: 1, from: 'them', text: '전문대 산업경영공학과 재학생입니다. 데이터 분석 프로젝트를 포트폴리오로 정리할 때 어떤 점을 강조하면 좋을까요?', time: '11.24' },
+      { id: 2, from: 'me', text: '분석 목적, 데이터 전처리, 사용한 도구, 분석 결과와 실제 제안까지 흐름이 보이도록 정리하면 좋아요.', time: '11.24' }
+    ]},
+    { id: 4, name: '정다은', role: '취업준비생 | 보험사 상품개발·계리', studentProfile: { name: '정다은', school: '수도권 대학 수학과', grade: '4학년', gpa: '3.9 / 4.5', target: '보험사 상품개발·계리', strengths: '통계 프로젝트 · 보험 관련 자격 공부', question: '계리·상품개발 직무에 필요한 전공 역량과 자격증' }, preview: '계리 직무 준비에 필요한 역량이 궁금합니다.', time: '11.22', unread: 0, favorite: false, messages: [
+      { id: 1, from: 'them', text: '보험사 상품개발·계리 직무를 준비 중입니다. 전공 외에 어떤 역량을 더 갖추면 좋을까요?', time: '11.22' },
+      { id: 2, from: 'me', text: '통계 기반 문제 해결력과 보험 상품 구조에 대한 이해를 함께 쌓고, 프로젝트로 보여주는 것을 추천해요.', time: '11.22' }
     ]}
   ]);
   const [communityCategory, setCommunityCategory] = useState('전체');
@@ -1157,7 +1175,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       </section>;
     }
     if (activeTab === '비용관리') return <><div className="page-heading"><h1>취업 준비 비용관리</h1><p>이번 달 지출 내역을 관리하세요.</p></div><div className="stats-grid"><div><small>이번 달 지출</small><b>145,000원</b></div><div><small>지출 항목</small><b>4개</b></div></div><button className="outline-button full">+ 지출 내역 추가</button></>;
-    if (activeTab === 'MY') return <><div className="page-heading"><h1>마이페이지</h1></div><button className="profile-card my-profile-link" onClick={() => { setMemberInfoReturn('home'); setScreen('member-info'); }}><UserRound/><div><b>내 정보</b><small>{form.name || '회원'} · {userType === '합격생 / 현직자' ? '합격자·현직자' : '취업준비생'}</small></div><ChevronRight/></button>{['구독 현황','지원 현황','최근 본 공고'].map(x => <button className="feature-row" key={x} onClick={() => x === '구독 현황' ? setScreen('subscription-status') : x === '지원 현황' ? setScreen('application-status') : setScreen('recent-jobs')}>{x}<ChevronRight/></button>)}
+    if (activeTab === 'MY') return <><div className="page-heading"><h1>마이페이지</h1></div><button className="profile-card my-profile-link" onClick={() => { setMemberInfoReturn('home'); setScreen('member-info'); }}><UserRound/><div><b>내 정보</b></div><ChevronRight/></button>{['구독 현황','지원 현황','최근 본 공고'].map(x => <button className="feature-row" key={x} onClick={() => x === '구독 현황' ? setScreen('subscription-status') : x === '지원 현황' ? setScreen('application-status') : setScreen('recent-jobs')}>{x}<ChevronRight/></button>)}
       <button className="feature-row" onClick={() => setScreen('settings')}>설정<ChevronRight/></button>
       <button className="feature-row" onClick={() => setScreen('support')}>고객센터<ChevronRight/></button>
       <div className="my-account-actions">
@@ -1197,7 +1215,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         }
         setCommunityPosts(prev => [{
           id: Date.now(), category: newPostCategory, title: newPostTitle.trim(),
-          author: form.name || '회원', role: userType === '합격생 / 현직자' ? '합격자·현직자' : '취업준비생', date: '방금 전',
+          author: form.name || '회원', role: userType === '합격생 / 현직자' ? `${form.currentCompany || form.previousCompany || '합격자·현직자'} · ${form.desiredJob || '멘토'}` : `${form.university || '취업준비생'} · ${form.major || '구직 중'}`, date: '방금 전',
           views: 0, comments: 0, likes: 0, content: newPostContent.trim(),
           mine: true, liked: false, saved: false, commented: false
         }, ...prev]);
@@ -1213,7 +1231,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       const postComments = selectedCommunityPost ? (communityComments[selectedCommunityPost.id] || []) : [];
       const submitCommunityComment = () => {
         if (!communityCommentDraft.trim() || !selectedCommunityPost) return;
-        const comment = { id: Date.now(), author: form.name || '회원', role: userType === '합격생 / 현직자' ? '합격자·현직자' : '취업준비생', text: communityCommentDraft.trim(), date: '방금 전', mine: true, likes: 0 };
+        const comment = { id: Date.now(), author: form.name || '회원', role: userType === '합격생 / 현직자' ? `${form.currentCompany || form.previousCompany || '합격자·현직자'} · ${form.desiredJob || '멘토'}` : `${form.university || '취업준비생'} · ${form.major || '구직 중'}`, text: communityCommentDraft.trim(), date: '방금 전', mine: true, likes: 0 };
         setCommunityComments(prev => ({ ...prev, [selectedCommunityPost.id]: [...(prev[selectedCommunityPost.id] || []), comment] }));
         setCommunityPosts(prev => prev.map(post => post.id === selectedCommunityPost.id ? { ...post, comments: post.comments + 1, commented: true } : post));
         setCommunityCommentDraft('');
@@ -1261,7 +1279,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
             <div className="community-avatar"><UserRound size={23}/></div>
           </div>
           <div className="community-profile-strip">
-            <div><b>{form.name || '홍길동'}</b><small>커리어 준비생</small></div>
+            <div><b>{form.name || '홍길동'}</b><small>{userType === '합격생 / 현직자' ? `${form.currentCompany || form.previousCompany || '합격 기업 미등록'} · ${form.experience || '현직자 프로필'}` : `${form.university || '학교 미등록'} ${form.major || '전공 미등록'} · 취업준비생`}</small></div>
             <div className="community-profile-stats"><span><b>{communityPosts.filter(post => post.mine).length}</b> 작성글</span><span><b>28</b> 방문</span></div>
           </div>
           <div className="community-activity-tabs">
@@ -1302,9 +1320,10 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       </>;
     }
     if (activeTab === '채팅') {
-      const selectedRoom = chatRooms.find(room => room.id === selectedChatId) || chatRooms[0];
-      const visibleRooms = chatRooms.filter(room => {
-        const roomRoleLabel = userType === '합격생 / 현직자' ? '멘토링 상대' : room.role;
+      const activeChatRooms = userType === '합격생 / 현직자' ? mentorChatRooms : chatRooms;
+      const selectedRoom = activeChatRooms.find(room => room.id === selectedChatId) || activeChatRooms[0];
+      const visibleRooms = activeChatRooms.filter(room => {
+        const roomRoleLabel = room.role;
         const matchSearch = !chatSearch || `${room.name} ${roomRoleLabel} ${room.preview}`.toLowerCase().includes(chatSearch.toLowerCase());
         const matchCategory = chatCategory === '전체' || (chatCategory === '즐겨찾기' && room.favorite) || (chatCategory === '안 읽음' && room.unread > 0);
         return matchSearch && matchCategory;
@@ -1312,14 +1331,17 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       const openRoom = room => {
         setSelectedChatId(room.id);
         setChatView('room');
-        setChatRooms(prev => prev.map(item => item.id === room.id ? {...item, unread: 0} : item));
+        const updateRooms = userType === '합격생 / 현직자' ? setMentorChatRooms : setChatRooms;
+        updateRooms(prev => prev.map(item => item.id === room.id ? {...item, unread: 0} : item));
       };
       const sendChatMessage = () => {
         if (!chatDraft.trim() || !selectedRoom) return;
         const message = { id: Date.now(), from: 'me', text: chatDraft.trim(), time: new Date().toLocaleTimeString('ko-KR', {hour:'2-digit',minute:'2-digit'}) };
-        setChatRooms(prev => prev.map(room => room.id === selectedRoom.id ? {...room, preview: message.text, time: '방금 전', messages: [...room.messages, message]} : room));
+        const updateRooms = userType === '합격생 / 현직자' ? setMentorChatRooms : setChatRooms;
+        updateRooms(prev => prev.map(room => room.id === selectedRoom.id ? {...room, preview: message.text, time: '방금 전', messages: [...room.messages, message]} : room));
         setChatDraft('');
       };
+      const contactProfile = userType === '합격생 / 현직자' ? selectedRoom?.studentProfile : (selectedRoom ? { name: selectedRoom.name, school: selectedRoom.role, grade: '현직 멘토', gpa: '프로필 인증', target: selectedRoom.role, strengths: '실무 경험 · 직무 전문성 · 취업 준비 노하우', question: '이력서·자기소개서·면접 및 직무 상담' } : null);
       if (chatView === 'room' && selectedRoom) return <section className="chat-page chat-room-page">
         <div className="chat-room-header">
           <button className="chat-back-button" onClick={() => setChatView('list')}><ArrowLeft size={20}/></button>
@@ -1328,12 +1350,12 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
           <button onClick={() => alert('전화 기능은 실제 통신 서비스 연결 후 이용할 수 있습니다.')}><Phone size={18}/></button>
           <button onClick={() => alert('채팅방 설정 메뉴입니다.')}><MoreVertical size={19}/></button>
         </div>
-        {selectedRoom.studentProfile && <div className="chat-student-profile">
-          <div className="chat-student-profile-heading"><div><span className="eyebrow">MENTORING REQUEST</span><b>{userType === '합격생 / 현직자' ? '멘토링 상대 프로필' : '상담 신청자 프로필'}</b></div><span className="chat-profile-badge">{userType === '합격생 / 현직자' ? '취업준비생' : '합격자·현직자'}</span></div>
-          <div className="chat-student-profile-main"><div className="chat-student-avatar"><UserRound size={22}/></div><div><b>{selectedRoom.studentProfile.name}</b><small>{selectedRoom.studentProfile.school} · {selectedRoom.studentProfile.grade}</small></div></div>
-          <div className="chat-student-profile-grid"><div><small>학점</small><b>{selectedRoom.studentProfile.gpa}</b></div><div><small>희망 직무</small><b>{selectedRoom.studentProfile.target}</b></div></div>
-          <p><b>보유 역량</b> {selectedRoom.studentProfile.strengths}</p>
-          <p><b>상담 요청</b> {selectedRoom.studentProfile.question}</p>
+        {contactProfile && <div className="chat-student-profile">
+          <div className="chat-student-profile-heading"><div><span className="eyebrow">MENTORING REQUEST</span><b>{userType === '합격생 / 현직자' ? '상담 신청자 프로필' : '멘토 프로필'}</b></div><span className="chat-profile-badge">{userType === '합격생 / 현직자' ? '취업준비생' : '합격자·현직자 멘토'}</span></div>
+          <div className="chat-student-profile-main"><div className="chat-student-avatar"><UserRound size={22}/></div><div><b>{contactProfile.name}</b><small>{contactProfile.school} · {contactProfile.grade}</small></div></div>
+          <div className="chat-student-profile-grid"><div><small>학점</small><b>{contactProfile.gpa}</b></div><div><small>희망 직무</small><b>{contactProfile.target}</b></div></div>
+          <p><b>보유 역량</b> {contactProfile.strengths}</p>
+          <p><b>상담 요청</b> {contactProfile.question}</p>
         </div>}
         <div className="chat-date-divider"><span>오늘</span></div>
         <div className="chat-message-list">
@@ -1349,14 +1371,14 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         </div>
       </section>;
       return <section className="chat-page">
-        <div className="chat-list-heading"><div><span className="eyebrow">CAREERNAV MESSAGE</span><h1>채팅</h1><p>{userType === '합격생 / 현직자' ? '취업준비생과 나눈 멘토링 상담 내용을 확인하세요.' : '합격생·현직자 멘토와 나눈 상담 내용을 확인하세요.'}</p></div><button className="chat-notice-button" onClick={() => alert('새로운 알림이 없습니다.')}><Bell size={20}/></button></div>
+        <div className="chat-list-heading"><div><span className="eyebrow">CAREERNAV MESSAGE</span><h1>채팅</h1><p>{userType === '합격생 / 현직자' ? '취업준비생의 질문에 답하고 멘토링 상담을 이어가세요.' : '합격자·현직자 멘토에게 취업 고민을 상담해 보세요.'}</p></div><button className="chat-notice-button" onClick={() => alert('새로운 알림이 없습니다.')}><Bell size={20}/></button></div>
         <div className="chat-search"><Search size={18}/><input placeholder="이름 또는 직무로 검색" value={chatSearch} onChange={e => setChatSearch(e.target.value)}/><button onClick={() => setChatSearch('')}>초기화</button></div>
         <div className="chat-category-tabs">{['전체','즐겨찾기','안 읽음'].map(item => <button key={item} className={chatCategory===item?'active':''} onClick={() => setChatCategory(item)}>{item}</button>)}</div>
         <div className="chat-list-section-title">대화 목록 <span>{visibleRooms.length}</span></div>
         <div className="chat-room-list">
           {visibleRooms.map(room => <button className="chat-room-item" key={room.id} onClick={() => openRoom(room)}>
             <div className="chat-contact-avatar"><UserRound size={22}/></div>
-            <div className="chat-room-summary"><div className="chat-room-name-row"><b>{room.name}</b><span>{room.time}</span></div><small>{userType === '합격생 / 현직자' ? '멘토링 상대' : room.role}</small><p>{room.preview}</p></div>
+            <div className="chat-room-summary"><div className="chat-room-name-row"><b>{room.name}</b><span>{room.time}</span></div><small>{room.role}</small><p>{room.preview}</p></div>
             <div className="chat-room-trailing">{room.favorite && <Heart size={15} fill="#e66b80" color="#e66b80"/>}{room.unread>0 && <i>{room.unread}</i>}</div>
           </button>)}
           {!visibleRooms.length && <div className="empty-card">대화가 없습니다.</div>}
