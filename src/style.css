@@ -3,7 +3,6 @@
 
 
 
-
 * {
   box-sizing: border-box;
 }
@@ -1630,6 +1629,29 @@ button {
 .promo-ad-resume{background:linear-gradient(120deg,#fff7ef,#fff1e5);border-color:#f3e5d7}.promo-ad-resume .promo-ad-art{background:#ffe5cf;color:#b77745}.promo-ad-resume .promo-ad-copy>b{color:#69452e}.promo-ad-resume .promo-ad-copy>button{background:#9b6238}
 .promo-ad-course{background:linear-gradient(120deg,#effaf7,#e8f6f1);border-color:#dcefe8}.promo-ad-course .promo-ad-art{background:#d6eee5;color:#39866b}.promo-ad-course .promo-ad-copy>b{color:#285c4b}.promo-ad-course .promo-ad-copy>button{background:#327b63}
 @media(max-width:380px){.promo-ad{padding:14px 12px}.promo-ad-art{width:50px;height:50px}.promo-ad-copy>b{font-size:13px}}
+
+
+/* 관리자 모드 시연용 로그인 버튼 */
+.admin-demo-button {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid #4d62c9;
+  border-radius: 12px;
+  background: #f3f5ff;
+  color: #3549a8;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.admin-demo-button:active { background: #e8ecff; }
+.admin-demo-caption {
+  margin: -8px 0 2px;
+  color: #9297a8;
+  font-size: 11px;
+  text-align: center;
+}
 
 
 

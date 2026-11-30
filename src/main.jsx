@@ -3,8 +3,6 @@
 
 
 
-
-
 import React, { useEffect, useRef, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import {
@@ -296,6 +294,8 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       <Field label="비밀번호" value={form.password} onChange={v => update('password', v)} placeholder="비밀번호를 입력하세요" type="password" />
       <label className="remember"><input type="checkbox" /> 아이디 저장</label>
       <button className="primary-button" onClick={() => setScreen('home')}>로그인</button>
+      <button className="admin-demo-button" onClick={() => { setUserType('관리자'); setActiveTab('관리자'); setAdminSection('대시보드'); setScreen('home'); }}>관리자 모드로 체험하기 <ShieldCheck size={16} /></button>
+      <p className="admin-demo-caption">시연 전용 버튼 · 실제 관리자 인증 기능이 아닙니다.</p>
       <div className="social-title">소셜 로그인</div>
       <div className="social-row"><button onClick={() => setScreen('home')}>카카오</button><button onClick={() => setScreen('home')}>Google</button><button onClick={() => setScreen('home')}>Naver</button><button onClick={() => setScreen('home')}>Apple</button></div>
       <div className="auth-links">
