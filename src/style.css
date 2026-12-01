@@ -6,7 +6,6 @@
 
 
 
-
 * {
   box-sizing: border-box;
 }
@@ -1746,6 +1745,41 @@ button {
 .promo-ad-device{background:linear-gradient(120deg,#f3f5f8,#e9edf2);border-color:#dce1e8}.promo-ad-device .promo-ad-art{background:#dce3eb;color:#50647d}.promo-ad-device .promo-ad-copy>b{color:#334457}.promo-ad-device .promo-ad-copy>button{background:#40566f}
 .promo-ad-language{background:linear-gradient(120deg,#fff8e9,#fff1d7);border-color:#f1e5c8}.promo-ad-language .promo-ad-art{background:#ffe7b4;color:#a87924}.promo-ad-language .promo-ad-copy>b{color:#6f5222}.promo-ad-language .promo-ad-copy>button{background:#9a7025}
 .promo-ad-photo{background:linear-gradient(120deg,#fff0f3,#fce7ed);border-color:#f3dce3}.promo-ad-photo .promo-ad-art{background:#f7d7e0;color:#a44f6d}.promo-ad-photo .promo-ad-copy>b{color:#704052}.promo-ad-photo .promo-ad-copy>button{background:#9c526d}
+
+
+/* CareerNav job detail and admin candidate preview additions */
+.job-detail-full { padding: 20px; }
+.job-detail-full h2 { margin: 10px 0 14px; font-size: 22px; line-height: 1.4; }
+.job-detail-full h3 { margin: 22px 0 9px; font-size: 15px; }
+.job-detail-full p, .job-detail-full li { color: #596273; font-size: 13px; line-height: 1.75; }
+.job-detail-full ul { padding-left: 20px; margin: 0; }
+.job-detail-facts { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 14px; margin: 16px 0; border-radius: 12px; background: #f5f7fb; font-size: 13px; }
+.job-detail-facts span { display: flex; justify-content: space-between; gap: 12px; }
+.job-detail-full .primary-button:disabled { opacity: .65; cursor: default; }
+.candidate-profile-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; }
+.candidate-profile-row > div:first-child { flex: 1 1 180px; }
+.candidate-detail-panel { flex: 1 0 100%; padding: 14px; margin-top: 8px; border-radius: 12px; background: #f5f7fb; color: #465064; font-size: 13px; line-height: 1.7; }
+.candidate-detail-panel p { margin: 0 0 12px; }
+.candidate-detail-panel p:last-child { margin-bottom: 0; }
+.candidate-detail-panel .admin-actions { display: flex; gap: 8px; margin-top: 12px; }
+
+
+/* 현직자 필수 증빙서류 업로드 및 승인 대기 */
+.verification-upload-section{display:flex;flex-direction:column;gap:12px;margin:20px 0;padding:17px;border:1px solid #e1e6f4;border-radius:15px;background:#f8f9ff}
+.verification-upload-section h2{margin:0;color:#28345f;font-size:17px}
+.verification-upload-section>p{margin:0;color:#6f7789;font-size:12px;line-height:1.65}
+.verification-file-field{padding:12px;border:1px solid #e6e9f1;border-radius:11px;background:#fff}
+.verification-file-field input[type=file]{width:100%;margin-top:7px;font-size:12px}
+.verification-file-field small{display:block;margin-top:7px;color:#6474b4;font-size:11px;overflow-wrap:anywhere}
+.verification-required-note{padding:12px;border-radius:10px;background:#fff4e8;color:#95602c!important;font-size:12px!important;line-height:1.65}
+.verification-pending-screen{display:flex;flex-direction:column;gap:16px;text-align:center;padding:24px 4px}
+.verification-pending-icon{width:70px;height:70px;margin:0 auto;display:grid;place-items:center;border-radius:50%;background:#edf1ff;color:#4b61c7}
+.verification-pending-screen h1{margin:0;font-size:23px;color:#252c43}
+.verification-pending-screen>p{margin:0;color:#687083;font-size:13px;line-height:1.7}
+.verification-status-card{display:flex;justify-content:space-between;align-items:center;padding:16px;border:1px solid #e4e8f2;border-radius:12px;background:#f8f9fc;font-size:13px}
+.verification-status-card span{color:#737b8c}.verification-status-card b{color:#bd7a2b}
+.verification-pending-screen .verification-required-note{text-align:left}
+.verification-login-link{width:100%;margin-top:12px;padding:12px;border:1px solid #dce2f5;border-radius:10px;background:#f7f8ff;color:#4258b5;font-weight:700}
 
 
 

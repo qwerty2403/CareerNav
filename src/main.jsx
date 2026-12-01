@@ -6,7 +6,6 @@
 
 
 
-
 import React, { useEffect, useRef, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import {
@@ -65,6 +64,11 @@ function App() {
   const [adminAdTitle, setAdminAdTitle] = useState('CareerNav 프리미엄 멘토링');
   const [adminAdPeriod, setAdminAdPeriod] = useState('2026.12.01 ~ 2026.12.31');
   const [savedJobs, setSavedJobs] = useState([]);
+  const [selectedJob, setSelectedJob] = useState(null);
+  const [appliedJobs, setAppliedJobs] = useState([]);
+  const [openedReviewId, setOpenedReviewId] = useState(null);
+  const [mentorVerificationStatus, setMentorVerificationStatus] = useState('미제출');
+  const [verificationFiles, setVerificationFiles] = useState({employment:null, graduation:null, transcript:null});
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [memberInfoReturn, setMemberInfoReturn] = useState('settings');
   const [applicationFilter, setApplicationFilter] = useState('전체');
@@ -88,8 +92,14 @@ function App() {
   const [mentorHistory] = useState([{id:1,name:'정다은',date:'2026-11-22',topic:'서비스 기획 포트폴리오 피드백',method:'화상 상담',rating:'5.0',memo:'사용자 문제 정의와 KPI 설정 방향을 함께 점검했습니다.'},{id:2,name:'이수민',date:'2026-11-18',topic:'데이터 분석 직무 준비 상담',method:'채팅',rating:'4.9',memo:'프로젝트 분석 과정과 결과를 포트폴리오로 정리하는 방법을 안내했습니다.'},{id:3,name:'김하은',date:'2026-11-10',topic:'IT 기업 면접 및 자기소개서',method:'화상 상담',rating:'5.0',memo:'직무 경험을 구조화하고 면접 답변을 구체화했습니다.'}]);
   const [costItems, setCostItems] = useState([{id:1,category:'자격증 응시료',detail:'SQLD 시험 접수',date:'2026.11.04',amount:50000},{id:2,category:'교재 구입',detail:'서비스 기획·데이터 분석 도서 2권',date:'2026.11.08',amount:32000},{id:3,category:'온라인 강의',detail:'SQL 실무 강의 수강권',date:'2026.11.15',amount:53000},{id:4,category:'교통비',detail:'취업 박람회 및 면접 이동',date:'2026.11.21',amount:10000}]);
   const [costDraft, setCostDraft] = useState({category:'교재 구입',detail:'',date:'2026-12-01',amount:''});
+  const professionalCostItems = [{id:11,category:'직무 교육·세미나',detail:'프로덕트 매니지먼트 컨퍼런스 참가비',date:'2026.11.06',amount:120000},{id:12,category:'업무용 소프트웨어',detail:'Figma Professional 월 구독',date:'2026.11.10',amount:24000},{id:13,category:'도서·자료 구입',detail:'서비스 기획 및 데이터 분석 전문서적',date:'2026.11.14',amount:46000},{id:14,category:'업무 장비',detail:'무선 키보드 및 업무용 액세서리',date:'2026.11.19',amount:89000},{id:15,category:'자기계발',detail:'SQL 심화 온라인 강의',date:'2026.11.23',amount:79000}];
   const [showCostForm, setShowCostForm] = useState(false);
   const [adminReviewList, setAdminReviewList] = useState([{id:1,name:'이서연',type:'합격자·현직자',docs:'졸업증명서·성적증명서·재직증명서',status:'검토 대기'},{id:2,name:'정우진',type:'취업준비생',docs:'재학증명서·성적증명서',status:'검토 대기'},{id:3,name:'박서연',type:'합격생 / 현직자',docs:'졸업증명서·재직증명서',status:'승인'},{id:4,name:'김도윤',type:'합격생 / 현직자',docs:'졸업증명서·합격증',status:'승인'},{id:5,name:'최유나',type:'합격생 / 현직자',docs:'졸업증명서·재직증명서',status:'승인'},{id:6,name:'한지민',type:'합격생 / 현직자',docs:'졸업증명서·경력증명서',status:'승인'},{id:7,name:'오민재',type:'합격생 / 현직자',docs:'졸업증명서·합격증',status:'승인'},{id:8,name:'윤서진',type:'합격생 / 현직자',docs:'졸업증명서·재직증명서',status:'검토 대기'},{id:9,name:'장현우',type:'합격생 / 현직자',docs:'졸업증명서·합격증',status:'승인'},{id:10,name:'배수빈',type:'합격생 / 현직자',docs:'졸업증명서·재직증명서',status:'승인'}]);
+  const adminSuccessProfiles = [
+    {id:101,name:'박서연',company:'네이버',role:'서비스 기획',school:'성균관대학교',major:'경영학과',gpa:'4.12 / 4.5',certs:'SQLD, ADsP, 컴퓨터활용능력 1급',activities:'IT 서비스 기획 동아리 운영, 데이터 분석 공모전 우수상',experience:'플랫폼 서비스 기획 인턴 6개월, 사용자 리서치 및 기능 개선 프로젝트',skills:'SQL, Excel, Figma, GA4',story:'사용자 행동 데이터를 분석해 검색 기능 개선안을 제안하고 A/B 테스트 결과를 바탕으로 전환율 개선 프로젝트를 수행했습니다.'},
+    {id:102,name:'김도윤',company:'카카오',role:'데이터 분석',school:'중앙대학교',major:'응용통계학과',gpa:'3.98 / 4.5',certs:'ADsP, SQLD, 빅데이터분석기사',activities:'공공데이터 분석 프로젝트, 데이터톤 본선 진출',experience:'데이터 분석 인턴 4개월, 대시보드 구축 및 지표 모니터링',skills:'Python, SQL, Tableau, Excel',story:'서비스 퍼널 분석으로 이탈 구간을 발견하고 데이터 시각화 대시보드를 구축한 경험을 직무 포트폴리오로 정리했습니다.'},
+    {id:103,name:'최유나',company:'토스',role:'Product Operations',school:'이화여자대학교',major:'산업공학과',gpa:'4.20 / 4.5',certs:'SQLD, 정보처리기사',activities:'창업학회, 프로덕트 개선 해커톤 대상',experience:'핀테크 스타트업 운영 인턴 5개월, VOC 분석 및 운영 프로세스 개선',skills:'SQL, Notion, Jira, Figma',story:'고객 문의 유형을 분류해 반복 이슈를 줄이고 운영 프로세스를 개선한 경험을 정량적 성과와 함께 제시했습니다.'}
+  ];
   const [interviewRole, setInterviewRole] = useState('서비스 기획');
   const [interviewMode, setInterviewMode] = useState('실전 모의면접');
   const [interviewQuestionIndex, setInterviewQuestionIndex] = useState(0);
@@ -233,6 +243,7 @@ function App() {
   });
 
 const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
+  const updateVerificationFile = (key, file) => setVerificationFiles(prev => ({...prev, [key]: file || null}));
   const prepareMentorDemoProfile = () => setForm(prev => ({
     ...prev,
     name: prev.name || '이서연', university: prev.university || '한국대학교',
@@ -263,7 +274,17 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
     { id: 11, company: '한국관광공사', title: '일반직 신입 채용', location: '강원', type: '신입', deadline: 'D-16' },
     { id: 12, company: '(주) LG CNS', title: 'DX 서비스 기획 신입', location: '서울', type: '신입', deadline: 'D-11' }
   ];
-  const experiencedJobs = jobs.map((job,i)=>({...job,type:'경력직',title:['서비스 기획 경력 채용','데이터 분석 경력직','프로덕트 매니저 경력 채용','플랫폼 서비스 기획 경력직','사업 전략·기획 경력직','IT 프로젝트 매니저 경력직','Product Operations 경력직','서비스 운영 기획 경력직','디지털 전략 경력직','커머스 기획 경력직','데이터 기반 사업기획 경력직','DX 서비스 기획 경력직'][i] || job.title,deadline:['D-5','D-8','D-12','D-9','D-14','D-6','D-11','D-4','D-18','D-7','D-10','D-15'][i]}));
+  const experiencedJobs = jobs.map((job,i)=>({
+    ...job, type:'경력직',
+    title:['서비스 기획 경력 채용','데이터 분석 경력직','프로덕트 매니저 경력 채용','플랫폼 서비스 기획 경력직','사업 전략·기획 경력직','IT 프로젝트 매니저 경력직','Product Operations 경력직','서비스 운영 기획 경력직','디지털 전략 경력직','커머스 기획 경력직','데이터 기반 사업기획 경력직','DX 서비스 기획 경력직'][i] || job.title,
+    deadline:['D-5','D-8','D-12','D-9','D-14','D-6','D-11','D-4','D-18','D-7','D-10','D-15'][i],
+    career:['3년 이상','2년 이상','5년 이상','3년 이상','4년 이상','3년 이상','2년 이상','3년 이상','5년 이상','3년 이상','4년 이상','3년 이상'][i],
+    salary:['협의','4,500~6,000만원','5,500~7,500만원','협의','5,000~7,000만원','4,500~6,500만원','4,000~5,800만원','4,200~6,000만원','6,000~8,000만원','4,500~6,500만원','5,000~7,000만원','4,500~6,500만원'][i],
+    description:`${job.company}에서 서비스 전략 수립과 제품 개선을 주도할 경력직 인재를 모집합니다. 사용자 문제를 정의하고 데이터 기반 개선안을 도출하며, 유관 부서와 협업해 서비스 성과를 높이는 역할입니다.`,
+    responsibilities:['서비스 이용 데이터 및 시장 동향 분석','사용자 요구사항 정의 및 개선 과제 발굴','기능 정책·화면 흐름·요구사항 문서화','개발·디자인·운영 조직과 프로젝트 협업'],
+    qualifications:['관련 직무 경력 및 프로젝트 수행 경험','데이터 기반 문제 해결 및 문서화 역량','유관 부서와 원활한 커뮤니케이션 능력'],
+    preferred:['IT 플랫폼 또는 커머스 서비스 경험','SQL·Excel 등 데이터 분석 도구 활용 경험','서비스 출시 및 개선 프로젝트 경험']
+  }));
   const jobsForMode = userType === '합격생 / 현직자' ? experiencedJobs : jobs;
   const filteredJobs = jobsForMode.filter(job => `${job.company} ${job.title} ${job.location}`.toLowerCase().includes(search.toLowerCase()));
   const toggleSave = id => setSavedJobs(prev =>
@@ -311,6 +332,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
     <article className="job-card">
       <div className="company-logo"><Building2 size={23} /></div>
       <button className="job-info job-info-button" onClick={() => {
+        setSelectedJob(job);
         setRecentViewedJobs(prev => [{ ...job, viewedAt: '방금 전' }, ...prev.filter(item => item.id !== job.id)]);
         setScreen('job-detail');
       }}>
@@ -341,7 +363,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       <Field label="비밀번호" value={form.password} onChange={v => update('password', v)} placeholder="비밀번호를 입력하세요" type="password" />
       <label className="remember"><input type="checkbox" /> 아이디 저장</label>
       <button className="primary-button" onClick={() => { setUserType('취업준비생'); setActiveTab('홈'); setScreen('home'); }}>로그인</button>
-      <button className="outline-button full" onClick={() => { setUserType('합격생 / 현직자'); prepareMentorDemoProfile(); setActiveTab('홈'); setScreen('home'); }}>현직자로 로그인</button>
+      <button className="outline-button full" onClick={() => { setUserType('합격생 / 현직자'); prepareMentorDemoProfile(); if (mentorVerificationStatus !== '승인') { setScreen(mentorVerificationStatus === '미제출' ? 'role' : 'verification-pending'); } else { setActiveTab('홈'); setScreen('home'); } }}>현직자로 로그인</button>
       <button className="admin-demo-button" onClick={() => { setUserType('관리자'); setActiveTab('관리자'); setAdminSection('대시보드'); setScreen('home'); }}>관리자 로그인 <ShieldCheck size={16} /></button>
       <p className="admin-demo-caption">관리자 전용 화면으로 로그인합니다.</p>
       <div className="social-title">소셜 로그인</div>
@@ -351,6 +373,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         <button onClick={() => alert('아이디 찾기는 다음 단계에서 연결합니다.')}>아이디 찾기</button>
         <button onClick={() => alert('비밀번호 찾기는 다음 단계에서 연결합니다.')}>비밀번호 찾기</button>
       </div>
+      {userType === '합격생 / 현직자' && mentorVerificationStatus !== '미제출' && <button className="verification-login-link" onClick={() => setScreen('verification-pending')}>현직자 인증 심사 현황 확인</button>}
     </AuthShell>
   );
 
@@ -367,8 +390,10 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       <label className="check-line"><input type="checkbox" required /> 개인정보 수집 및 이용 동의 (필수)</label>
       <label className="check-line"><input type="checkbox" /> 마케팅 수신 동의 (선택)</label>
       <button className="primary-button" onClick={() => {
-        if (!form.id || !form.name || !form.phone || !form.email || !form.password) return alert('필수 항목을 입력해 주세요.');
+        if (!form.id || !form.name || !form.phone || !form.birth || !form.email || !form.password || !form.passwordConfirm) return alert('아이디, 이름, 전화번호, 생년월일, 이메일, 비밀번호를 모두 입력해 주세요.');
         if (form.password !== form.passwordConfirm) return alert('비밀번호가 일치하지 않습니다.');
+        setMentorVerificationStatus('미제출');
+        setVerificationFiles({employment:null,graduation:null,transcript:null});
         setScreen('role');
       }}>회원가입</button>
     </AuthShell>
@@ -433,8 +458,36 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         <Field label="대외활동" value={form.activities} onChange={v => update('activities', v)} placeholder="대외활동 및 프로젝트 경험" />
         <Field label="봉사활동" value={form.volunteering} onChange={v => update('volunteering', v)} placeholder="봉사활동 경험 (없으면 없음)" />
         <label className="field"><span>멘토링에 참여하시겠습니까? *</span><select value={form.mentoring} onChange={e => update('mentoring', e.target.value)}><option>예</option><option>아니요</option></select></label>
-        <label className="field"><span>이력서 첨부 <small>(선택)</small></span><input type="file" accept=".pdf,.doc,.docx"/></label>
-        <button className="primary-button" onClick={() => setScreen('plan')}>설문 완료하고 다음으로</button>
+        <div className="verification-upload-section">
+          <h2>현직자 인증 서류 제출</h2>
+          <p>현직자 모드는 정확한 합격·재직 정보 확인을 위해 아래 서류 3종을 모두 제출해야 합니다.</p>
+          <label className="field verification-file-field"><span>재직증명서 <b className="required">* 필수</b></span><input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e=>updateVerificationFile('employment',e.target.files?.[0])} required/><small>{verificationFiles.employment?.name || 'PDF 또는 이미지 파일을 첨부해 주세요.'}</small></label>
+          <label className="field verification-file-field"><span>졸업증명서 <b className="required">* 필수</b></span><input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e=>updateVerificationFile('graduation',e.target.files?.[0])} required/><small>{verificationFiles.graduation?.name || 'PDF 또는 이미지 파일을 첨부해 주세요.'}</small></label>
+          <label className="field verification-file-field"><span>성적증명서 <b className="required">* 필수</b></span><input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e=>updateVerificationFile('transcript',e.target.files?.[0])} required/><small>{verificationFiles.transcript?.name || 'PDF 또는 이미지 파일을 첨부해 주세요.'}</small></label>
+          <p className="verification-required-note">※ 재직증명서, 졸업증명서, 성적증명서 제출 및 관리자 승인 완료 후 현직자 서비스를 이용할 수 있습니다.</p>
+        </div>
+        <button className="primary-button" onClick={() => {
+          if (!form.university || !form.major || !form.gpa || !form.salary || !form.currentCompany || !form.previousCompany) return alert('학교, 학과, 학점, 연봉, 현재 근무 기업 및 합격 기업 정보를 입력해 주세요.');
+          if (!verificationFiles.employment || !verificationFiles.graduation || !verificationFiles.transcript) return alert('재직증명서, 졸업증명서, 성적증명서 3종을 모두 첨부해 주세요.');
+          const docs = `재직증명서(${verificationFiles.employment.name}) · 졸업증명서(${verificationFiles.graduation.name}) · 성적증명서(${verificationFiles.transcript.name})`;
+          setAdminReviewList(prev=>[{id:Date.now(),name:form.name || '신규 현직자',type:'합격생 / 현직자',docs,status:'검토 대기',files:{employment:verificationFiles.employment.name,graduation:verificationFiles.graduation.name,transcript:verificationFiles.transcript.name}},...prev]);
+          setMentorVerificationStatus('검토 대기');
+          setScreen('verification-pending');
+        }}>인증 서류 제출 및 승인 요청</button>
+      </div>
+    </AuthShell>
+  );
+
+  if (screen === 'verification-pending') return (
+    <AuthShell>
+      <div className="verification-pending-screen">
+        <div className="verification-pending-icon"><ShieldCheck size={34}/></div>
+        <h1>현직자 인증 심사 중입니다</h1>
+        <p>제출한 재직증명서, 졸업증명서, 성적증명서를 관리자가 확인하고 있습니다.</p>
+        <div className="verification-status-card"><span>현재 승인 상태</span><b>{mentorVerificationStatus}</b></div>
+        <p className="verification-required-note">승인 완료 후 현직자 서비스 이용 및 커뮤니티·멘토링 활동이 가능합니다. 승인 전에는 서비스를 이용할 수 없습니다.</p>
+        {mentorVerificationStatus === '승인' ? <button className="primary-button" onClick={()=>setScreen('plan')}>승인 완료 · 다음 단계로</button> : <button className="outline-button full" onClick={()=>{const matched=adminReviewList.find(x=>x.name===form.name);if(matched?.status==='승인'){setMentorVerificationStatus('승인');alert('현직자 인증이 승인되었습니다. 다음 단계로 이동할 수 있습니다.');}else alert('아직 심사 중입니다. 관리자 승인 후 다시 확인해 주세요.');}}>승인 상태 확인</button>}
+        <button className="text-button" onClick={()=>setScreen('login')}>로그인 화면으로</button>
       </div>
     </AuthShell>
   );
@@ -564,23 +617,27 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
           <div className="recent-job-top"><span>{job.company}</span><small>{job.viewedAt}</small></div>
           <h3>{job.title}</h3>
           <div className="job-meta"><span><MapPin size={12}/> {job.location}</span><span>{job.type}</span><b>{job.deadline}</b></div>
-          <button className="recent-job-open" onClick={() => alert(`${job.company} · ${job.title}\n공고 상세 화면은 다음 단계에서 연결합니다.`)}>공고 자세히 보기 <ChevronRight size={16}/></button>
+          <button className="recent-job-open" onClick={() => {setSelectedJob(job);setScreen('job-detail');}}>공고 자세히 보기 <ChevronRight size={16}/></button>
         </article>
       )) : <div className="empty-card">최근 본 공고가 없습니다.</div>}
     </SupportShell>
   );
 
   if (screen === 'job-detail') {
-    const currentJob = recentViewedJobs[0];
+    const currentJob = selectedJob || recentViewedJobs[0];
+    const isApplied = currentJob && appliedJobs.includes(currentJob.id);
     return (
       <SupportShell title="채용공고 상세" breadcrumb="채용공고 > 상세" backScreen="home">
-        <article className="recent-job-card">
-          <span className="company-name">{currentJob?.company}</span>
-          <h2>{currentJob?.title}</h2>
-          <div className="job-meta"><span><MapPin size={12}/> {currentJob?.location}</span><span>{currentJob?.type}</span><b>{currentJob?.deadline}</b></div>
-          <p className="muted">채용 분야와 지원 조건을 확인하고 지원을 준비해 보세요.</p>
-          <button className="primary-button" onClick={() => alert('지원 기능은 다음 단계에서 연결합니다.')}>지원하기</button>
-        </article>
+        {currentJob ? <article className="recent-job-card job-detail-full">
+          <span className="company-name">{currentJob.company}</span><h2>{currentJob.title}</h2>
+          <div className="job-meta"><span><MapPin size={12}/> {currentJob.location}</span><span>{currentJob.type}</span><b>{currentJob.deadline}</b></div>
+          <div className="job-detail-facts"><span>경력 요건 <b>{currentJob.career || '신입 지원 가능'}</b></span><span>예상 연봉 <b>{currentJob.salary || '회사 내규에 따름'}</b></span><span>고용 형태 <b>정규직</b></span></div>
+          <h3>포지션 소개</h3><p>{currentJob.description || `${currentJob.company}에서 ${currentJob.title} 직무를 담당할 인재를 모집합니다. 관련 업무 경험과 직무 역량을 바탕으로 서비스 및 사업 성과 개선에 기여할 분을 찾습니다.`}</p>
+          <h3>주요 업무</h3><ul>{(currentJob.responsibilities || ['담당 서비스 및 프로젝트 운영','데이터 분석과 개선 과제 도출','유관 부서 협업 및 성과 관리']).map((x,i)=><li key={i}>{x}</li>)}</ul>
+          <h3>자격 요건</h3><ul>{(currentJob.qualifications || ['관련 분야 업무 경험','문제 해결 및 커뮤니케이션 역량']).map((x,i)=><li key={i}>{x}</li>)}</ul>
+          <h3>우대 사항</h3><ul>{(currentJob.preferred || ['관련 프로젝트 수행 경험','데이터 분석 도구 활용 경험']).map((x,i)=><li key={i}>{x}</li>)}</ul>
+          <button className="primary-button" disabled={isApplied} onClick={()=>{setAppliedJobs(prev=>prev.includes(currentJob.id)?prev:[...prev,currentJob.id]);alert('지원이 접수되었습니다. 지원 현황에서 확인할 수 있습니다.');}}>{isApplied?'지원 완료':'지원하기'}</button>
+        </article> : <div className="empty-card">공고 정보를 찾을 수 없습니다.</div>}
       </SupportShell>
     );
   }
@@ -1197,8 +1254,8 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         <div className="admin-header"><div><span className="eyebrow">CAREERNAV ADMIN</span><h1>관리자 페이지</h1><p>안녕하세요, 관리자님. 오늘의 서비스 운영 현황입니다.</p></div><span className="admin-secure-label"><ShieldCheck size={15}/> ADMIN ONLY</span></div>
         <div className="admin-menu-tabs">{adminMenu.map(x=><button key={x} className={adminSection===x?'active':''} onClick={()=>setAdminSection(x)}>{x}</button>)}</div>
         {adminSection==='대시보드' && <><div className="admin-section-heading"><h2>운영 현황</h2><small>서비스 운영 현황 · 시연용 회원 데이터</small></div><div className="admin-stats-grid"><article><small>전체 회원</small><b>{adminMembers.length.toLocaleString()}명</b><span>등록 회원</span></article><article><small>취업준비생</small><b>{adminMembers.filter(x=>x.type==='취업준비생').length}명</b><span>회원 유형</span></article><article><small>합격생·현직자</small><b>{adminMembers.filter(x=>x.type==='합격생 / 현직자').length}명</b><span>회원 유형</span></article><article><small>멘토 승인 대기</small><b>{adminReviewList.filter(x=>x.status==='검토 대기').length}건</b><span>증빙서류 검토</span></article></div><div className="admin-panel"><h3>오늘 확인할 업무</h3><div className="admin-task-row"><span>멘토 승인 대기</span><b>{adminReviewList.filter(x=>x.status==='검토 대기').length}건</b><button onClick={()=>setAdminSection('회원 관리')}>확인</button></div><div className="admin-task-row"><span>미답변 고객 문의</span><b>{adminInquiries.filter(x=>x.status==='답변 대기').length}건</b><button onClick={()=>setAdminSection('고객센터·신고')}>확인</button></div><div className="admin-task-row"><span>신고 확인 대기</span><b>{adminReports.filter(x=>x.status==='확인 대기').length}건</b><button onClick={()=>setAdminSection('고객센터·신고')}>확인</button></div></div></>}
-        {adminSection==='회원 관리' && <><div className="admin-section-heading"><h2>회원 관리</h2><small>회원 검색 및 유형별 조회</small></div><input className="admin-search" value={adminMemberSearch} onChange={e=>setAdminMemberSearch(e.target.value)} placeholder="이름 또는 이메일 검색"/><div className="admin-filter-tabs">{['전체','취업준비생','합격생 / 현직자'].map(x=><button className={adminMemberFilter===x?'active':''} key={x} onClick={()=>setAdminMemberFilter(x)}>{x}</button>)}</div>{filteredAdminMembers.map(m=><article className="admin-list-card" key={m.id}><div><b>{m.name}</b><small>{m.email}</small><span>{m.type}</span></div><label>상태<select value={m.status} onChange={e=>setAdminMembers(prev=>prev.map(x=>x.id===m.id?{...x,status:e.target.value}:x))}><option>정상</option><option>이용 제한</option></select></label></article>)}<h3 className="admin-subheading">멘토·회원 인증 승인</h3>{adminReviewList.map(item=><article className="admin-list-card" key={item.id}><div><b>{item.name}</b><small>{item.type}</small><span>제출 서류: {item.docs}</span></div><div className="admin-actions"><b>{item.status}</b><button onClick={()=>setAdminReviewList(prev=>prev.map(x=>x.id===item.id?{...x,status:'승인'}:x))}>승인</button><button onClick={()=>setAdminReviewList(prev=>prev.map(x=>x.id===item.id?{...x,status:'보완 요청'}:x))}>보완 요청</button></div></article>)}</>}
-        {adminSection==='합격자 DB' && <><div className="admin-section-heading"><h2>합격자 데이터베이스</h2><small>합격자 스펙 및 후기 검토</small></div><div className="admin-stats-grid"><article><small>등록 합격자</small><b>{adminMembers.filter(x=>x.type==='합격생 / 현직자').length}명</b></article><article><small>검토 대기 자료</small><b>{adminReviewList.filter(x=>x.status==='검토 대기').length}건</b></article></div><div className="admin-panel"><h3>합격자 스펙 항목</h3><p>학력 · 전공 · 학점 · 자격증 · 대외활동 · 인턴 및 실무 경험 · 합격 기업 및 직무</p><p className="admin-help">합격자 데이터의 공개 여부와 개인정보 동의 여부를 확인한 후 서비스에 반영하세요.</p></div></>}
+        {adminSection==='회원 관리' && <><div className="admin-section-heading"><h2>회원 관리</h2><small>회원 검색 및 유형별 조회</small></div><input className="admin-search" value={adminMemberSearch} onChange={e=>setAdminMemberSearch(e.target.value)} placeholder="이름 또는 이메일 검색"/><div className="admin-filter-tabs">{['전체','취업준비생','합격생 / 현직자'].map(x=><button className={adminMemberFilter===x?'active':''} key={x} onClick={()=>setAdminMemberFilter(x)}>{x}</button>)}</div>{filteredAdminMembers.map(m=><article className="admin-list-card" key={m.id}><div><b>{m.name}</b><small>{m.email}</small><span>{m.type}</span></div><label>상태<select value={m.status} onChange={e=>setAdminMembers(prev=>prev.map(x=>x.id===m.id?{...x,status:e.target.value}:x))}><option>정상</option><option>이용 제한</option></select></label></article>)}<h3 className="admin-subheading">멘토·회원 인증 승인</h3>{adminReviewList.map(item=><article className="admin-list-card" key={item.id}><div><b>{item.name}</b><small>{item.type}</small><span>제출 서류: {item.docs}</span></div><div className="admin-actions"><b>{item.status}</b><button onClick={()=>{setAdminReviewList(prev=>prev.map(x=>x.id===item.id?{...x,status:'승인'}:x));if(item.name===form.name)setMentorVerificationStatus('승인');}}>승인</button><button onClick={()=>setAdminReviewList(prev=>prev.map(x=>x.id===item.id?{...x,status:'보완 요청'}:x))}>보완 요청</button></div></article>)}</>}
+        {adminSection==='합격자 DB' && <><div className="admin-section-heading"><h2>합격자 데이터베이스</h2><small>등록 합격자 스펙과 제출 증빙자료를 확인합니다.</small></div><div className="admin-stats-grid"><article><small>등록 합격자</small><b>{adminSuccessProfiles.length}명</b></article><article><small>검토 대기 자료</small><b>{adminReviewList.filter(x=>x.status==='검토 대기').length}건</b></article></div><div className="admin-panel"><h3>등록 합격자 스펙</h3>{adminSuccessProfiles.map(profile=><article className="admin-list-card candidate-profile-row" key={profile.id}><div><b>{profile.name} · {profile.company} {profile.role}</b><small>{profile.school} {profile.major} · 학점 {profile.gpa}</small><span>자격증: {profile.certs}</span></div><button onClick={()=>setOpenedReviewId(openedReviewId===profile.id?null:profile.id)}>스펙 상세 보기</button>{openedReviewId===profile.id&&<div className="candidate-detail-panel"><p><b>대외활동</b><br/>{profile.activities}</p><p><b>인턴·실무 경험</b><br/>{profile.experience}</p><p><b>활용 도구</b><br/>{profile.skills}</p><p><b>합격 및 프로젝트 후기</b><br/>{profile.story}</p></div>}</article>)}</div><div className="admin-panel"><h3>검토 대기 자료</h3>{adminReviewList.filter(x=>x.status==='검토 대기').map(item=><article className="admin-list-card" key={item.id}><div><b>{item.name}</b><small>{item.type} · {item.docs}</small><span>{item.status}</span></div><button onClick={()=>setOpenedReviewId(openedReviewId===`review-${item.id}`?null:`review-${item.id}`)}>제출 자료 보기</button>{openedReviewId===`review-${item.id}`&&<div className="candidate-detail-panel"><p><b>제출자</b> {item.name}</p><p><b>제출 서류</b> {item.docs}</p><p><b>검토 항목</b> 본인 확인, 학력·경력 정보, 합격 또는 재직 사실</p><p><b>자료 미리보기</b> 시연용 증빙자료 정보입니다. 실제 파일 업로드 및 열람은 서버 저장소 연동이 필요합니다.</p><div className="admin-actions"><button onClick={()=>{setAdminReviewList(prev=>prev.map(x=>x.id===item.id?{...x,status:'승인'}:x));if(item.name===form.name)setMentorVerificationStatus('승인');}}>승인</button><button onClick={()=>setAdminReviewList(prev=>prev.map(x=>x.id===item.id?{...x,status:'보완 요청'}:x))}>보완 요청</button></div></div>}</article>)}</div></>}
         {adminSection==='직무 스펙 DB' && <><div className="admin-section-heading"><h2>직무 스펙 데이터 관리</h2><small>직무별 필수·우대 조건 관리</small></div><label className="admin-field">직무 분야<select><option>사업관리</option><option>경영·회계사무</option><option>금융·보험</option><option>IT·데이터</option><option>마케팅·홍보</option></select></label><label className="admin-field">세부 직무<input defaultValue="서비스 기획"/></label><label className="admin-field">필수 자격 및 역량<textarea rows="3" defaultValue="직무 관련 기초 지식, 문서 작성 및 데이터 분석 능력"/></label><label className="admin-field">우대 자격 및 경험<textarea rows="3" defaultValue="관련 자격증, 인턴 경험, 프로젝트 수행 경험"/></label><button className="primary-button" onClick={()=>alert('시연 화면입니다. 실제 DB 저장은 Supabase 연동이 필요합니다.')}>직무 스펙 저장</button></>}
         {adminSection==='커뮤니티 관리' && <><div className="admin-section-heading"><h2>커뮤니티 게시글·댓글 관리</h2><small>비방, 모욕, 혐오 표현 등 운영정책 위반 콘텐츠를 즉시 조치합니다.</small></div><div className="admin-panel"><h3>게시글 관리</h3>{communityPosts.length===0 && <p className="admin-help">관리할 게시글이 없습니다.</p>}{communityPosts.map(post=><article className="admin-list-card" key={post.id}><div><b>{post.title}</b><small>{post.author} · {post.category} · {post.date}</small><span>{post.content}</span></div><div className="admin-actions"><button onClick={()=>{setCommunityPosts(prev=>prev.filter(x=>x.id!==post.id));setCommunityComments(prev=>{const next={...prev};delete next[post.id];return next;});if(selectedCommunityPostId===post.id)setSelectedCommunityPostId(null);}}>게시글 삭제</button><button className="danger-button" onClick={()=>{setAdminMembers(prev=>prev.map(m=>m.name===post.author?{...m,status:'이용 제한'}:m));setCommunityPosts(prev=>prev.filter(x=>x.id!==post.id));}}>작성자 제재</button></div></article>)}</div><div className="admin-panel"><h3>댓글 관리</h3>{Object.entries(communityComments).flatMap(([postId, comments])=>comments.map(comment=>({...comment,postId:Number(postId)}))).length===0 && <p className="admin-help">관리할 댓글이 없습니다.</p>}{Object.entries(communityComments).flatMap(([postId, comments])=>comments.map(comment=>({...comment,postId:Number(postId)}))).map(comment=><article className="admin-list-card" key={`${comment.postId}-${comment.id}`}><div><b>{comment.text}</b><small>{comment.author} · 게시글 #{comment.postId} · {comment.date}</small></div><div className="admin-actions"><button onClick={()=>setCommunityComments(prev=>({...prev,[comment.postId]:(prev[comment.postId]||[]).filter(x=>x.id!==comment.id)}))}>댓글 삭제</button><button className="danger-button" onClick={()=>{setAdminMembers(prev=>prev.map(m=>m.name===comment.author?{...m,status:'이용 제한'}:m));setCommunityComments(prev=>({...prev,[comment.postId]:(prev[comment.postId]||[]).filter(x=>x.id!==comment.id)}));}}>작성자 제재</button></div></article>)}</div><p className="tiny muted">※ 시연용 즉시 조치 기능입니다. 실제 서비스에서는 서버 권한 검증, 신고 이력 저장, 이의제기 절차 및 Supabase RLS가 필요합니다.</p></>}
         {adminSection==='고객센터·신고' && <><div className="admin-section-heading"><h2>고객센터 및 신고 관리</h2><small>문의 답변과 게시물 신고 확인</small></div><h3 className="admin-subheading">고객 문의</h3>{adminInquiries.map(x=><article className="admin-list-card" key={x.id}><div><b>{x.title}</b><small>{x.writer} · {x.date}</small><span>{x.status}</span></div><button onClick={()=>setAdminInquiries(prev=>prev.map(y=>y.id===x.id?{...y,status:'답변 완료'}:y))}>답변 완료</button></article>)}<h3 className="admin-subheading">신고 접수</h3>{adminReports.map(x=><article className="admin-list-card" key={x.id}><div><b>{x.title}</b><small>{x.writer} · {x.date}</small><span>{x.status}</span></div><button onClick={()=>setAdminReports(prev=>prev.map(y=>y.id===x.id?{...y,status:'처리 완료'}:y))}>처리 완료</button></article>)}</>}
@@ -1206,7 +1263,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         <p className="tiny muted">※ 관리자 화면은 현재 시연용 데이터입니다. 실제 관리자 계정 인증, 회원정보 열람, 저장 및 결제 처리는 Supabase Auth·RLS와 서버 권한 검증을 연결해야 합니다.</p>
       </section>;
     }
-    if (activeTab === '비용관리') return <section className="cost-management-page"><div className="page-heading"><h1>취업 준비 비용관리</h1><p>이번 달 어떤 항목에 얼마를 사용했는지 확인하세요.</p></div><div className="stats-grid"><div><small>등록 지출 합계</small><b>{costItems.reduce((sum,x)=>sum+x.amount,0).toLocaleString()}원</b></div><div><small>지출 항목</small><b>{costItems.length}개</b></div></div><div className="cost-breakdown-list">{costItems.map(item=><article className="cost-item-card" key={item.id}><div><b>{item.category}</b><small>{item.detail}</small><time>{item.date}</time></div><strong>{item.amount.toLocaleString()}원</strong></article>)}</div><button className="outline-button full" onClick={()=>setShowCostForm(!showCostForm)}>+ 지출 내역 추가</button>{showCostForm&&<div className="cost-entry-form"><label>지출 항목<select value={costDraft.category} onChange={e=>setCostDraft(prev=>({...prev,category:e.target.value}))}><option>자격증 응시료</option><option>교재 구입</option><option>온라인 강의</option><option>교통비</option><option>취업 박람회</option><option>기타</option></select></label><label>상세 내용<input value={costDraft.detail} onChange={e=>setCostDraft(prev=>({...prev,detail:e.target.value}))} placeholder="무엇을 결제했나요?"/></label><label>날짜<input type="date" value={costDraft.date} onChange={e=>setCostDraft(prev=>({...prev,date:e.target.value}))}/></label><label>금액<input type="number" min="0" value={costDraft.amount} onChange={e=>setCostDraft(prev=>({...prev,amount:e.target.value}))} placeholder="금액"/></label><button className="primary-button" onClick={()=>{if(!costDraft.detail.trim()||Number(costDraft.amount)<=0){alert('상세 내용과 금액을 입력해 주세요.');return;}setCostItems(prev=>[...prev,{...costDraft,id:Date.now(),amount:Number(costDraft.amount)}]);setCostDraft({category:'교재 구입',detail:'',date:'2026-12-01',amount:''});setShowCostForm(false);}}>지출 등록</button></div>}</section>;
+    if (activeTab === '비용관리') { const displayedCostItems = userType === '합격생 / 현직자' ? professionalCostItems : costItems; return <section className="cost-management-page"><div className="page-heading"><h1>{userType === '합격생 / 현직자' ? '직장인 비용관리' : '취업 준비 비용관리'}</h1><p>{userType === '합격생 / 현직자' ? '업무와 커리어 성장에 사용한 비용을 관리하세요.' : '이번 달 어떤 항목에 얼마를 사용했는지 확인하세요.'}</p></div><div className="stats-grid"><div><small>등록 지출 합계</small><b>{displayedCostItems.reduce((sum,x)=>sum+x.amount,0).toLocaleString()}원</b></div><div><small>지출 항목</small><b>{displayedCostItems.length}개</b></div></div><div className="cost-breakdown-list">{displayedCostItems.map(item=><article className="cost-item-card" key={item.id}><div><b>{item.category}</b><small>{item.detail}</small><time>{item.date}</time></div><strong>{item.amount.toLocaleString()}원</strong></article>)}</div><button className="outline-button full" onClick={()=>setShowCostForm(!showCostForm)}>+ 지출 내역 추가</button>{showCostForm&&<div className="cost-entry-form"><label>지출 항목<select value={costDraft.category} onChange={e=>setCostDraft(prev=>({...prev,category:e.target.value}))}>{(userType === '합격생 / 현직자' ? ['업무 장비','직무 교육·세미나','업무용 소프트웨어','도서·자료 구입','업무 교통비','식대·회식','자기계발','기타'] : ['자격증 응시료','교재 구입','온라인 강의','교통비','취업 박람회','기타']).map(x=><option key={x}>{x}</option>)}</select></label><label>상세 내용<input value={costDraft.detail} onChange={e=>setCostDraft(prev=>({...prev,detail:e.target.value}))} placeholder="무엇을 결제했나요?"/></label><label>날짜<input type="date" value={costDraft.date} onChange={e=>setCostDraft(prev=>({...prev,date:e.target.value}))}/></label><label>금액<input type="number" min="0" value={costDraft.amount} onChange={e=>setCostDraft(prev=>({...prev,amount:e.target.value}))} placeholder="금액"/></label><button className="primary-button" onClick={()=>{if(!costDraft.detail.trim()||Number(costDraft.amount)<=0){alert('상세 내용과 금액을 입력해 주세요.');return;}setCostItems(prev=>[...prev,{...costDraft,id:Date.now(),amount:Number(costDraft.amount)}]);setCostDraft({category:'교재 구입',detail:'',date:'2026-12-01',amount:''});setShowCostForm(false);}}>지출 등록</button></div>}</section>; }
     if (activeTab === 'MY') return <><div className="page-heading"><h1>마이페이지</h1></div><button className="profile-card my-profile-link" onClick={() => { setMemberInfoReturn('home'); setScreen('member-info'); }}><UserRound/><div><b>내 정보</b></div><ChevronRight/></button>{['구독 현황','지원 현황','최근 본 공고'].map(x => <button className="feature-row" key={x} onClick={() => x === '구독 현황' ? setScreen('subscription-status') : x === '지원 현황' ? setScreen('application-status') : setScreen('recent-jobs')}>{x}<ChevronRight/></button>)}
       <button className="feature-row" onClick={() => setScreen('settings')}>설정<ChevronRight/></button>
       <button className="feature-row" onClick={() => setScreen('support')}>고객센터<ChevronRight/></button>
@@ -1424,10 +1481,10 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         <div className="quick-grid">{['필수 스펙','합격자 데이터','AI','비용관리','채용공고'].map(x => <button key={x} onClick={() => setActiveTab(x)}>{x}</button>)}</div>
         <PromoAd variant="course" onNavigate={setActiveTab}/>
         <PromoAd variant="photo" onNavigate={setActiveTab}/>
-        <SectionTitle title="요즘 주목받는 공고" onClick={() => setActiveTab('채용공고')}/>
-        <div className="job-list">{jobs.slice(0,2).map(job => <JobCard key={job.id} job={job}/>)}</div>
-        <SectionTitle title="인기 JOB"/>
-        <JobCard job={jobs[2]}/>
+        <SectionTitle title={userType === '합격생 / 현직자' ? "추천 경력직 공고" : "요즘 주목받는 공고"} onClick={() => setActiveTab('채용공고')}/>
+        <div className="job-list">{jobsForMode.slice(0,2).map(job => <JobCard key={job.id} job={job}/>)}</div>
+        <SectionTitle title={userType === '합격생 / 현직자' ? "경력직 인기 공고" : "인기 JOB"}/>
+        <JobCard job={jobsForMode[2]}/>
       </>
     );
   };
