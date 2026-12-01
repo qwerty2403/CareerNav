@@ -6,6 +6,7 @@
 
 
 
+
 * {
   box-sizing: border-box;
 }
@@ -1685,6 +1686,66 @@ button {
 .resume-full-view p { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; margin: 9px 0; font-size: 13px; line-height: 1.55; }
 .resume-full-view p b { color: #737b89; }
 .resume-full-view p span { white-space: pre-wrap; overflow-wrap: anywhere; color: #252a34; }
+
+/* 비용 내역 상세 */
+.cost-management-page,.mentor-management-page{display:flex;flex-direction:column;gap:14px}
+.cost-breakdown-list{display:flex;flex-direction:column;gap:9px}
+.cost-item-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid #e9ebf2;border-radius:13px;background:#fff}
+.cost-item-card>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cost-item-card b{font-size:13px;color:#30354a}
+.cost-item-card small,.cost-item-card time{font-size:11px;color:#858ba0}
+.cost-item-card strong{font-size:14px;color:#293875;white-space:nowrap}
+.cost-entry-form{display:flex;flex-direction:column;gap:11px;padding:15px;border:1px solid #e6e9f2;border-radius:14px;background:#f9faff}
+.cost-entry-form label,.mentor-profile-manage label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;color:#444a5d}
+.cost-entry-form input,.cost-entry-form select,.mentor-profile-manage input,.mentor-profile-manage textarea{width:100%;padding:11px 12px;border:1px solid #e0e3ed;border-radius:9px;background:#fff;font:inherit;font-size:13px;color:#30354a}
+/* 멘토링 신청자 프로필 */
+.mentee-profile-toggle{margin-top:11px;display:flex;align-items:center;justify-content:center;gap:6px}
+.mentee-profile-panel{margin-top:11px;padding:14px;border-radius:13px;background:#f4f6ff;border:1px solid #e2e7ff}
+.mentee-profile-title{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.mentee-profile-title b{font-size:13px;color:#303b76}
+.mentee-profile-title span{font-size:10px;color:#858ba0}
+.mentee-profile-panel dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.mentee-profile-panel dl>div{padding:9px;background:#fff;border-radius:9px;min-width:0}
+.mentee-profile-panel dt{font-size:10px;color:#858ba0;margin-bottom:4px}
+.mentee-profile-panel dd{margin:0;font-size:11px;line-height:1.45;color:#363b50;overflow-wrap:anywhere}
+.mentee-profile-panel>p{font-size:11px;line-height:1.6;color:#555d72;margin:11px 0 0}
+/* 멘토링 달력 */
+.mentor-calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mentor-calendar-head h2{font-size:20px;margin:4px 0 0;color:#272d43}
+.calendar-event-count{font-size:11px;color:#5263b5;background:#eef1ff;padding:7px 10px;border-radius:20px}
+.mentor-calendar{border:1px solid #e8eaf2;border-radius:14px;padding:11px;background:#fff}
+.mentor-calendar-weekdays,.mentor-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mentor-calendar-weekdays{margin-bottom:7px}
+.mentor-calendar-weekdays b{text-align:center;font-size:10px;color:#858ba0;padding:5px 0}
+.mentor-calendar-day{min-height:52px;padding:5px 3px;border-radius:8px;background:#fafbfe;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+.mentor-calendar-day>span{font-size:10px;color:#5c6275}
+.mentor-calendar-day.is-empty{background:transparent}
+.mentor-calendar-day.has-event{background:#eef1ff;outline:1px solid #dce2ff}
+.mentor-calendar-day.has-event>span{font-weight:800;color:#4053ae}
+.mentor-calendar-day small{font-size:8px;line-height:1.25;color:#4053ae;overflow-wrap:anywhere}
+.mentor-calendar-events{display:flex;flex-direction:column;gap:8px}
+.mentor-calendar-events h3{font-size:14px;margin:2px 0}
+.mentor-calendar-event{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border:1px solid #eaecf3;border-radius:11px}
+.mentor-calendar-event>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.mentor-calendar-event b{font-size:11px;color:#34394d}
+.mentor-calendar-event small{font-size:10px;color:#81879a}
+.mentor-calendar-event>span{font-size:10px;white-space:nowrap;padding:5px 7px;border-radius:20px}
+.mentor-calendar-event .available{color:#287653;background:#e9f7ef}.mentor-calendar-event .unavailable{color:#9b6337;background:#fff3e7}
+/* 멘토 프로필과 이력 */
+.mentor-profile-hint{font-size:11px;line-height:1.55;color:#777e92;background:#f5f6fa;padding:11px;border-radius:10px}
+.mentor-history-list{display:flex;flex-direction:column;gap:10px}
+.mentor-history-card{padding:14px;border:1px solid #e8eaf2;border-radius:13px;background:#fff}
+.mentor-history-top{display:flex;justify-content:space-between;gap:8px;margin-bottom:9px}
+.mentor-history-top b{font-size:13px}.mentor-history-top span,.mentor-history-card small{font-size:10px;color:#858ba0}
+.mentor-history-card strong{display:block;font-size:12px;color:#34394d;margin-bottom:5px}
+.mentor-history-card p{font-size:11px;line-height:1.55;color:#666d80;margin:9px 0 0}
+/* 현직자 인증 배지 */
+.verified-mentor-badge{display:inline-flex;align-items:center;gap:3px;margin-left:5px;padding:3px 7px;border-radius:20px;background:#e9f2ff;color:#2473d4;font-size:10px;font-weight:800;vertical-align:middle;white-space:nowrap}
+.verified-mentor-badge svg{stroke-width:3}
+/* 외부 제휴 광고 시안 */
+.promo-ad-device{background:linear-gradient(120deg,#f3f5f8,#e9edf2);border-color:#dce1e8}.promo-ad-device .promo-ad-art{background:#dce3eb;color:#50647d}.promo-ad-device .promo-ad-copy>b{color:#334457}.promo-ad-device .promo-ad-copy>button{background:#40566f}
+.promo-ad-language{background:linear-gradient(120deg,#fff8e9,#fff1d7);border-color:#f1e5c8}.promo-ad-language .promo-ad-art{background:#ffe7b4;color:#a87924}.promo-ad-language .promo-ad-copy>b{color:#6f5222}.promo-ad-language .promo-ad-copy>button{background:#9a7025}
+.promo-ad-photo{background:linear-gradient(120deg,#fff0f3,#fce7ed);border-color:#f3dce3}.promo-ad-photo .promo-ad-art{background:#f7d7e0;color:#a44f6d}.promo-ad-photo .promo-ad-copy>b{color:#704052}.promo-ad-photo .promo-ad-copy>button{background:#9c526d}
 
 
 
