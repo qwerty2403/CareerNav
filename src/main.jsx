@@ -3,9 +3,6 @@
 
 
 
-
-
-
 import React, { useEffect, useRef, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import {
@@ -211,10 +208,16 @@ function App() {
   const [newPostContent, setNewPostContent] = useState('');
   const [newPostCategory, setNewPostCategory] = useState('취업 Q&A');
   const [communityPosts, setCommunityPosts] = useState([
-    { id: 1, category: '합격 팁', title: '네이버 서비스 기획 직무 면접에서 중요하게 본 점', author: '이서연', role: '현직자 · 네이버 서비스기획팀', date: '3일 전', views: 128, comments: 12, likes: 7, content: '서비스 기획 면접에서는 예쁜 화면보다 어떤 사용자 문제를 발견했고, 어떤 데이터를 근거로 해결안을 선택했는지 설명하는 것이 중요했습니다. 문제 정의 → 가설 → 지표 → 개선안 → 기대 효과 순서로 프로젝트를 정리해 보세요.', mine: false, liked: false, saved: false, commented: false },
-    { id: 2, category: '합격 팁', title: '데이터 분석 프로젝트를 포트폴리오로 만드는 방법', author: '박서연', role: '현직자 · IT 플랫폼 데이터팀', date: '5일 전', views: 300, comments: 20, likes: 18, content: '분석 도구를 나열하기보다 분석 목적, 데이터 수집·전처리, 핵심 지표, 발견한 인사이트, 실행 가능한 제안까지 연결해 보여주세요.', mine: false, liked: false, saved: true, commented: true },
-    { id: 3, category: '합격 팁', title: '기획 포트폴리오에 꼭 담아야 할 5가지', author: '최유나', role: '현직자 · 플랫폼 서비스기획', date: '4시간 전', views: 135, comments: 9, likes: 5, content: '프로젝트 배경, 타깃 사용자, 문제 정의, 본인의 기여도, 결과와 회고를 구체적으로 적어야 합니다. 팀 프로젝트라면 본인이 직접 결정하고 실행한 부분을 분리해서 설명하세요.', mine: true, liked: false, saved: false, commented: true },
-    { id: 4, category: '직장생활', title: '서비스 기획자가 개발·디자인 조직과 협업하는 방법', author: '정다은', role: '현직자 · IT 서비스 운영', date: '어제', views: 180, comments: 16, likes: 11, content: '기획 의도와 사용자 문제, 우선순위를 먼저 공유하고 요구사항을 명확하게 문서화하면 협업 과정의 오해를 줄일 수 있습니다.', mine: false, liked: true, saved: false, commented: false }
+    { id: 101, audience: '취준생', category: '취업 Q&A', title: '서비스 기획 포트폴리오, 첫 프로젝트는 어떻게 시작하셨나요?', author: '기획꿈나무', role: '산업경영공학과 · 3학년', date: '20분 전', views: 46, comments: 8, likes: 12, content: '서비스 기획 직무를 준비하고 있는데 아직 실무 경험이 없어서 포트폴리오를 어떻게 시작해야 할지 고민입니다. 기존 서비스를 분석해 개선안을 만드는 방식도 괜찮을까요? 준비하셨던 분들의 조언 부탁드려요!', mine: false, liked: false, saved: false, commented: false },
+    { id: 102, audience: '취준생', category: '스펙·자격증', title: 'SQLD와 ADsP 중 어떤 자격증을 먼저 준비하는 게 좋을까요?', author: '데이터취준생', role: '통계학과 · 졸업예정', date: '1시간 전', views: 82, comments: 14, likes: 9, content: '데이터 분석 직무를 목표로 하고 있습니다. SQL은 기초 문법을 공부한 상태인데 두 자격증의 난이도와 실무 활용도를 비교해 주실 수 있을까요?', mine: false, liked: false, saved: false, commented: false },
+    { id: 103, audience: '취준생', category: '대외활동', title: '기획 직무에 도움이 되는 대외활동이나 공모전 추천해 주세요!', author: '차근차근취업', role: '경영학과 · 2학년', date: '2시간 전', views: 67, comments: 6, likes: 7, content: '기획·마케팅 분야에 관심이 생겨 관련 경험을 쌓고 싶어요. 단순 서포터즈보다 직접 기획하고 결과물을 만들어 볼 수 있는 활동을 찾고 있습니다.', mine: false, liked: false, saved: false, commented: false },
+    { id: 104, audience: '취준생', category: '취업 Q&A', title: '첫 인턴 지원인데 자기소개서 경험 문항이 막막해요', author: '인턴도전중', role: '대학교 4학년', date: '3시간 전', views: 103, comments: 11, likes: 15, content: '직무 관련 인턴 경험은 없고 팀 프로젝트와 교내 활동만 있습니다. 이런 경험도 직무 역량으로 연결해서 작성할 수 있을까요? 실제 작성 팁이 궁금합니다.', mine: false, liked: false, saved: false, commented: false },
+    { id: 105, audience: '취준생', category: '합격 후기', title: '중견기업 서류 합격했어요! 준비 과정 공유합니다', author: '오늘은합격', role: '취업준비생 · 경영학과', date: '어제', views: 214, comments: 19, likes: 31, content: '직무 경험을 중심으로 프로젝트에서 맡은 역할과 수치로 설명할 수 있는 결과를 정리했어요. 기업별 사업보고서와 채용 공고를 읽고 지원동기를 구체화한 것도 도움이 됐습니다. 궁금한 점은 댓글로 남겨 주세요!', mine: false, liked: false, saved: false, commented: false },
+    { id: 106, audience: '취준생', category: '일상', title: '취업 준비하면서 하루 공부 루틴 어떻게 관리하세요?', author: '꾸준히한걸음', role: '취업준비생', date: '어제', views: 91, comments: 17, likes: 10, content: '자격증 공부와 포트폴리오, 채용 공고 확인을 병행하다 보니 하루가 금방 지나가네요. 다들 주간 계획표나 스터디를 활용하시나요?', mine: false, liked: false, saved: false, commented: false },
+    { id: 1, audience: '현직자', category: '합격 팁', title: '네이버 서비스 기획 직무 면접에서 중요하게 본 점', author: '이서연', role: '현직자 · 네이버 서비스기획팀', date: '3일 전', views: 128, comments: 12, likes: 7, content: '서비스 기획 면접에서는 예쁜 화면보다 어떤 사용자 문제를 발견했고, 어떤 데이터를 근거로 해결안을 선택했는지 설명하는 것이 중요했습니다. 문제 정의 → 가설 → 지표 → 개선안 → 기대 효과 순서로 프로젝트를 정리해 보세요.', mine: false, liked: false, saved: false, commented: false },
+    { id: 2, audience: '현직자', category: '합격 팁', title: '데이터 분석 프로젝트를 포트폴리오로 만드는 방법', author: '박서연', role: '현직자 · IT 플랫폼 데이터팀', date: '5일 전', views: 300, comments: 20, likes: 18, content: '분석 도구를 나열하기보다 분석 목적, 데이터 수집·전처리, 핵심 지표, 발견한 인사이트, 실행 가능한 제안까지 연결해 보여주세요.', mine: false, liked: false, saved: true, commented: true },
+    { id: 3, audience: '현직자', category: '합격 팁', title: '기획 포트폴리오에 꼭 담아야 할 5가지', author: '최유나', role: '현직자 · 플랫폼 서비스기획', date: '4시간 전', views: 135, comments: 9, likes: 5, content: '프로젝트 배경, 타깃 사용자, 문제 정의, 본인의 기여도, 결과와 회고를 구체적으로 적어야 합니다. 팀 프로젝트라면 본인이 직접 결정하고 실행한 부분을 분리해서 설명하세요.', mine: true, liked: false, saved: false, commented: true },
+    { id: 4, audience: '현직자', category: '직장생활', title: '서비스 기획자가 개발·디자인 조직과 협업하는 방법', author: '정다은', role: '현직자 · IT 서비스 운영', date: '어제', views: 180, comments: 16, likes: 11, content: '기획 의도와 사용자 문제, 우선순위를 먼저 공유하고 요구사항을 명확하게 문서화하면 협업 과정의 오해를 줄일 수 있습니다.', mine: false, liked: true, saved: false, commented: false }
   ]);
   const [noticeCategory, setNoticeCategory] = useState('전체');
   const [inquiryType, setInquiryType] = useState('');
@@ -1306,6 +1309,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
     if (activeTab === '이력서') return <><div className="page-heading"><h1>이력서</h1><p>회원가입 때 작성한 나의 이력서를 확인하고 필요한 내용을 수정할 수 있어요.</p></div><div className="empty-card resume-owner-card resume-entry-card"><FileText size={34}/><b>나의 이력서 보기</b><p>작성한 이력서 전체 내용을 확인하고 수정할 수 있습니다.</p><button className="primary-button" onClick={() => setScreen('resume-view')}>나의 이력서 보기</button></div></>;
     if (activeTab === '커뮤니티') {
       const filteredPosts = communityPosts.filter(post => {
+        const audienceMatch = post.audience === (userType === '합격생 / 현직자' ? '현직자' : '취준생');
         const categoryMatch = communityCategory === '전체' ||
           (communityCategory === '취업' && ['취업 Q&A', '합격 후기'].includes(post.category)) ||
           post.category === communityCategory;
@@ -1316,7 +1320,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
           (communityActivity === '스크랩' && post.saved);
         const query = communitySearch.trim().toLowerCase();
         const searchMatch = !query || `${post.title} ${post.content} ${post.author}`.toLowerCase().includes(query);
-        return categoryMatch && activityMatch && searchMatch;
+        return audienceMatch && categoryMatch && activityMatch && searchMatch;
       });
 
       const submitPost = () => {
@@ -1328,6 +1332,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
           id: Date.now(), category: newPostCategory, title: newPostTitle.trim(),
           author: form.name || '회원', role: userType === '합격생 / 현직자' ? `재직 중인 기업: ${form.currentCompany || '재직 기업 미등록'} · ${form.desiredJob || '직무 미등록'}` : `${form.university || '취업준비생'} · ${form.major || '전공 미등록'}`, date: '방금 전',
           views: 0, comments: 0, likes: 0, content: newPostContent.trim(),
+          audience: userType === '합격생 / 현직자' ? '현직자' : '취준생',
           mine: true, liked: false, saved: false, commented: false
         }, ...prev]);
         setNewPostTitle('');
@@ -1406,7 +1411,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
           </div>
           <div className="community-post-heading"><div><h2>게시글</h2><span>{filteredPosts.length}개의 글</span></div><button className="community-write-button" onClick={() => setShowPostEditor(true)}><Plus size={16}/> 글쓰기</button></div>
           <div className="community-category-tabs">
-            {(userType === '합격생 / 현직자' ? ['전체','합격 팁','직장생활','커리어'] : ['전체','취업','직장생활','일상']).map(item => <button key={item} className={communityCategory === item ? 'active' : ''} onClick={() => setCommunityCategory(item)}>{item}</button>)}
+            {(userType === '합격생 / 현직자' ? ['전체','합격 팁','직장생활','커리어'] : ['전체','취업 Q&A','합격 후기','스펙·자격증','대외활동','일상']).map(item => <button key={item} className={communityCategory === item ? 'active' : ''} onClick={() => setCommunityCategory(item)}>{item}</button>)}
           </div>
           <div className="community-sort-row"><span>최신순</span><button onClick={() => setCommunityPosts(prev => [...prev].sort((a,b) => b.likes-a.likes))}>인기순</button></div>
           <div className="community-post-list">
