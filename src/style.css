@@ -4,6 +4,9 @@
 
 
 
+
+
+
 * {
   box-sizing: border-box;
 }
@@ -1858,6 +1861,16 @@ button {
   cursor:pointer;
 }
 .experienced-login-button:active{background:#f3f5ff}
+
+/* 상세 멘티 프로필 */
+.mentee-profile-section{margin-top:14px}
+.mentee-profile-section h4{font-size:12px;font-weight:800;color:#343b55;margin:0 0 8px}
+.mentee-profile-panel dl .mentee-profile-wide{grid-column:1/-1}
+.mentee-profile-panel .mentee-profile-wide dd{line-height:1.65}
+.mentee-profile-message{padding:12px;background:#fff;border-radius:10px}
+.mentee-profile-message p{margin:5px 0 0;font-size:11px;line-height:1.7;color:#555d72;white-space:pre-line}
+.mentee-profile-message p+p{margin-top:10px;padding-top:10px;border-top:1px solid #edf0f6}
+@media(max-width:560px){.mentee-profile-panel dl{grid-template-columns:1fr}.mentee-profile-panel dl .mentee-profile-wide{grid-column:auto}}
 
 
 
