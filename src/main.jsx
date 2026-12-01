@@ -1,11 +1,6 @@
 
 
 
-
-
-
-
-
 import React, { useEffect, useRef, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import {
@@ -92,7 +87,9 @@ function App() {
   const [mentorHistory] = useState([{id:1,name:'정다은',date:'2026-11-22',topic:'서비스 기획 포트폴리오 피드백',method:'화상 상담',rating:'5.0',memo:'사용자 문제 정의와 KPI 설정 방향을 함께 점검했습니다.'},{id:2,name:'이수민',date:'2026-11-18',topic:'데이터 분석 직무 준비 상담',method:'채팅',rating:'4.9',memo:'프로젝트 분석 과정과 결과를 포트폴리오로 정리하는 방법을 안내했습니다.'},{id:3,name:'김하은',date:'2026-11-10',topic:'IT 기업 면접 및 자기소개서',method:'화상 상담',rating:'5.0',memo:'직무 경험을 구조화하고 면접 답변을 구체화했습니다.'}]);
   const [costItems, setCostItems] = useState([{id:1,category:'자격증 응시료',detail:'SQLD 시험 접수',date:'2026.11.04',amount:50000},{id:2,category:'교재 구입',detail:'서비스 기획·데이터 분석 도서 2권',date:'2026.11.08',amount:32000},{id:3,category:'온라인 강의',detail:'SQL 실무 강의 수강권',date:'2026.11.15',amount:53000},{id:4,category:'교통비',detail:'취업 박람회 및 면접 이동',date:'2026.11.21',amount:10000}]);
   const [costDraft, setCostDraft] = useState({category:'교재 구입',detail:'',date:'2026-12-01',amount:''});
-  const professionalCostItems = [{id:11,category:'직무 교육·세미나',detail:'프로덕트 매니지먼트 컨퍼런스 참가비',date:'2026.11.06',amount:120000},{id:12,category:'업무용 소프트웨어',detail:'Figma Professional 월 구독',date:'2026.11.10',amount:24000},{id:13,category:'도서·자료 구입',detail:'서비스 기획 및 데이터 분석 전문서적',date:'2026.11.14',amount:46000},{id:14,category:'업무 장비',detail:'무선 키보드 및 업무용 액세서리',date:'2026.11.19',amount:89000},{id:15,category:'자기계발',detail:'SQL 심화 온라인 강의',date:'2026.11.23',amount:79000}];
+  const [professionalCostItems, setProfessionalCostItems] = useState([{id:16,category:'포트폴리오 제작',detail:'경력직 이직용 포트폴리오 템플릿·디자인 제작',date:'2026.11.18',amount:120000,group:'이직 준비'},{id:17,category:'이력서·경력기술서 첨삭',detail:'경력기술서 전문 첨삭 서비스',date:'2026.11.20',amount:60000,group:'이직 준비'},{id:18,category:'면접 준비',detail:'실무·임원 면접 코칭',date:'2026.11.23',amount:89000,group:'이직 준비'},{id:19,category:'면접 교통비',detail:'기업 면접 이동 교통비',date:'2026.11.25',amount:18000,group:'이직 준비'}]);
+  const [professionalMonthlyIncome, setProfessionalMonthlyIncome] = useState('3200000');
+  const [professionalCostFilter, setProfessionalCostFilter] = useState('전체');
   const [showCostForm, setShowCostForm] = useState(false);
   const [adminReviewList, setAdminReviewList] = useState([{id:1,name:'이서연',type:'합격자·현직자',docs:'졸업증명서·성적증명서·재직증명서',status:'검토 대기'},{id:2,name:'정우진',type:'취업준비생',docs:'재학증명서·성적증명서',status:'검토 대기'},{id:3,name:'박서연',type:'합격생 / 현직자',docs:'졸업증명서·재직증명서',status:'승인'},{id:4,name:'김도윤',type:'합격생 / 현직자',docs:'졸업증명서·합격증',status:'승인'},{id:5,name:'최유나',type:'합격생 / 현직자',docs:'졸업증명서·재직증명서',status:'승인'},{id:6,name:'한지민',type:'합격생 / 현직자',docs:'졸업증명서·경력증명서',status:'승인'},{id:7,name:'오민재',type:'합격생 / 현직자',docs:'졸업증명서·합격증',status:'승인'},{id:8,name:'윤서진',type:'합격생 / 현직자',docs:'졸업증명서·재직증명서',status:'검토 대기'},{id:9,name:'장현우',type:'합격생 / 현직자',docs:'졸업증명서·합격증',status:'승인'},{id:10,name:'배수빈',type:'합격생 / 현직자',docs:'졸업증명서·재직증명서',status:'승인'}]);
   const adminSuccessProfiles = [
@@ -363,13 +360,13 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       <Field label="비밀번호" value={form.password} onChange={v => update('password', v)} placeholder="비밀번호를 입력하세요" type="password" />
       <label className="remember"><input type="checkbox" /> 아이디 저장</label>
       <button className="primary-button" onClick={() => { setUserType('취업준비생'); setActiveTab('홈'); setScreen('home'); }}>로그인</button>
-      <button className="outline-button full" onClick={() => { setUserType('합격생 / 현직자'); prepareMentorDemoProfile(); if (mentorVerificationStatus !== '승인') { setScreen(mentorVerificationStatus === '미제출' ? 'role' : 'verification-pending'); } else { setActiveTab('홈'); setScreen('home'); } }}>현직자로 로그인</button>
+      <p className="auth-flow-note">처음 이용하시는 경우 회원가입을 완료한 뒤 회원 유형과 설문을 진행해 주세요.</p>
       <button className="admin-demo-button" onClick={() => { setUserType('관리자'); setActiveTab('관리자'); setAdminSection('대시보드'); setScreen('home'); }}>관리자 로그인 <ShieldCheck size={16} /></button>
       <p className="admin-demo-caption">관리자 전용 화면으로 로그인합니다.</p>
       <div className="social-title">소셜 로그인</div>
       <div className="social-row"><button onClick={() => setScreen('home')}>카카오</button><button onClick={() => setScreen('home')}>Google</button><button onClick={() => setScreen('home')}>Naver</button><button onClick={() => setScreen('home')}>Apple</button></div>
       <div className="auth-links">
-        <button onClick={() => setScreen('signup')}>회원가입</button>
+        <button onClick={() => { setUserType(''); setScreen('signup'); }}>회원가입</button>
         <button onClick={() => alert('아이디 찾기는 다음 단계에서 연결합니다.')}>아이디 찾기</button>
         <button onClick={() => alert('비밀번호 찾기는 다음 단계에서 연결합니다.')}>비밀번호 찾기</button>
       </div>
@@ -392,19 +389,20 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       <button className="primary-button" onClick={() => {
         if (!form.id || !form.name || !form.phone || !form.birth || !form.email || !form.password || !form.passwordConfirm) return alert('아이디, 이름, 전화번호, 생년월일, 이메일, 비밀번호를 모두 입력해 주세요.');
         if (form.password !== form.passwordConfirm) return alert('비밀번호가 일치하지 않습니다.');
+        setUserType('');
         setMentorVerificationStatus('미제출');
         setVerificationFiles({employment:null,graduation:null,transcript:null});
         setScreen('role');
-      }}>회원가입</button>
+      }}>회원가입 완료하고 다음 단계로</button>
     </AuthShell>
   );
 
   if (screen === 'role') return (
     <AuthShell>
-      {goBack('signup')}<h1>어떤 서비스가 필요하신가요?</h1><p className="muted">맞춤형 서비스를 위해 현재 상태를 선택해 주세요.</p>
+      {goBack('signup')}<span className="eyebrow">회원가입 완료 · 추가 정보 입력</span><h1>어떤 서비스가 필요하신가요?</h1><p className="muted">계정 생성이 완료되었습니다. 맞춤형 서비스를 제공하기 위해 회원 유형을 선택하고 설문을 작성해 주세요.</p>
       <button className={`role-card ${userType === '취업준비생' ? 'selected' : ''}`} onClick={() => setUserType('취업준비생')}><GraduationCap size={36}/><b>취업준비생</b><small>맞춤 커리어 로드맵 및 스펙 진단</small></button>
       <button className={`role-card ${userType === '합격생 / 현직자' ? 'selected' : ''}`} onClick={() => { setUserType('합격생 / 현직자'); prepareMentorDemoProfile(); }}><BriefcaseBusiness size={36}/><b>합격생 / 현직자</b><small>합격 수기 공유 및 선배 멘토링</small></button>
-      <button className="primary-button" disabled={!userType} onClick={() => setScreen(userType === '취업준비생' ? 'student-survey' : 'mentor-survey')}>다음</button>
+      <button className="primary-button" disabled={!userType} onClick={() => { if (userType === '합격생 / 현직자') prepareMentorDemoProfile(); setScreen(userType === '취업준비생' ? 'student-survey' : 'mentor-survey'); }}>설문조사 시작하기</button>
     </AuthShell>
   );
 
@@ -1263,7 +1261,26 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         <p className="tiny muted">※ 관리자 화면은 현재 시연용 데이터입니다. 실제 관리자 계정 인증, 회원정보 열람, 저장 및 결제 처리는 Supabase Auth·RLS와 서버 권한 검증을 연결해야 합니다.</p>
       </section>;
     }
-    if (activeTab === '비용관리') { const displayedCostItems = userType === '합격생 / 현직자' ? professionalCostItems : costItems; return <section className="cost-management-page"><div className="page-heading"><h1>{userType === '합격생 / 현직자' ? '직장인 비용관리' : '취업 준비 비용관리'}</h1><p>{userType === '합격생 / 현직자' ? '업무와 커리어 성장에 사용한 비용을 관리하세요.' : '이번 달 어떤 항목에 얼마를 사용했는지 확인하세요.'}</p></div><div className="stats-grid"><div><small>등록 지출 합계</small><b>{displayedCostItems.reduce((sum,x)=>sum+x.amount,0).toLocaleString()}원</b></div><div><small>지출 항목</small><b>{displayedCostItems.length}개</b></div></div><div className="cost-breakdown-list">{displayedCostItems.map(item=><article className="cost-item-card" key={item.id}><div><b>{item.category}</b><small>{item.detail}</small><time>{item.date}</time></div><strong>{item.amount.toLocaleString()}원</strong></article>)}</div><button className="outline-button full" onClick={()=>setShowCostForm(!showCostForm)}>+ 지출 내역 추가</button>{showCostForm&&<div className="cost-entry-form"><label>지출 항목<select value={costDraft.category} onChange={e=>setCostDraft(prev=>({...prev,category:e.target.value}))}>{(userType === '합격생 / 현직자' ? ['업무 장비','직무 교육·세미나','업무용 소프트웨어','도서·자료 구입','업무 교통비','식대·회식','자기계발','기타'] : ['자격증 응시료','교재 구입','온라인 강의','교통비','취업 박람회','기타']).map(x=><option key={x}>{x}</option>)}</select></label><label>상세 내용<input value={costDraft.detail} onChange={e=>setCostDraft(prev=>({...prev,detail:e.target.value}))} placeholder="무엇을 결제했나요?"/></label><label>날짜<input type="date" value={costDraft.date} onChange={e=>setCostDraft(prev=>({...prev,date:e.target.value}))}/></label><label>금액<input type="number" min="0" value={costDraft.amount} onChange={e=>setCostDraft(prev=>({...prev,amount:e.target.value}))} placeholder="금액"/></label><button className="primary-button" onClick={()=>{if(!costDraft.detail.trim()||Number(costDraft.amount)<=0){alert('상세 내용과 금액을 입력해 주세요.');return;}setCostItems(prev=>[...prev,{...costDraft,id:Date.now(),amount:Number(costDraft.amount)}]);setCostDraft({category:'교재 구입',detail:'',date:'2026-12-01',amount:''});setShowCostForm(false);}}>지출 등록</button></div>}</section>; }
+    if (activeTab === '비용관리') {
+      const isProfessional = userType === '합격생 / 현직자';
+      const displayedCostItems = isProfessional ? professionalCostItems : costItems;
+      const professionalCategories = ['포트폴리오 제작','이력서·경력기술서 첨삭','직무 자격증 응시료','이직 컨설팅','면접 준비','면접 교통비','직무 교육·강의','전문 서적 구입','커리어 서비스 이용료','기타'];
+      const professionalTotal = professionalCostItems.reduce((sum,x)=>sum+x.amount,0);
+      const remainingIncome = Number(professionalMonthlyIncome||0)-professionalTotal;
+      return <section className="cost-management-page">
+        <div className="page-heading"><h1>{isProfessional ? '경력직 비용관리' : '취업 준비 비용관리'}</h1><p>{isProfessional ? '월 실수령액과 경력직 이직 준비에 필요한 비용을 한눈에 관리하세요.' : '이번 달 어떤 항목에 얼마를 사용했는지 확인하세요.'}</p></div>
+        {isProfessional ? <>
+          <div className="professional-income-panel"><div><small>월 실수령액</small><b>{Number(professionalMonthlyIncome||0).toLocaleString()}원</b></div><label>월 실수령액 수정<input type="number" min="0" value={professionalMonthlyIncome} onChange={e=>setProfessionalMonthlyIncome(e.target.value)} placeholder="세후 월급 입력"/></label></div>
+          <div className="professional-cost-summary"><article><small>월 실수령액</small><b>{Number(professionalMonthlyIncome||0).toLocaleString()}원</b><span>세후 기준</span></article><article><small>이번 달 경력직 비용</small><b>{professionalTotal.toLocaleString()}원</b><span>이직 준비를 위해 사용한 비용</span></article><article><small>비용 차감 후 잔액</small><b className={remainingIncome<0?'negative':''}>{remainingIncome.toLocaleString()}원</b><span>실수령액 - 경력직 비용</span></article></div>
+          <div className="admin-panel professional-career-cost-panel"><h3>경력직 이직 준비 비용</h3><p className="tiny muted">일상적인 생활비나 현재 직장의 일반 업무비가 아니라, 더 나은 커리어로 이동하기 위해 실제로 지출한 비용을 기록합니다.</p><div className="professional-career-category-list">{professionalCategories.map(category=><span key={category}>{category}</span>)}</div></div>
+          <div className="cost-breakdown-list">{displayedCostItems.map(item=><article className="cost-item-card" key={item.id}><div><b>{item.category}</b><small>{item.detail}</small><time>{item.date}</time></div><strong>{item.amount.toLocaleString()}원</strong></article>)}{!displayedCostItems.length&&<p className="empty-card">등록된 경력직 비용이 없습니다.</p>}</div>
+          <button className="outline-button full" onClick={()=>{setCostDraft({category:'포트폴리오 제작',detail:'',date:'2026-12-01',amount:'',group:'이직 준비'});setShowCostForm(!showCostForm);}}>+ 경력직 비용 추가</button>
+          {showCostForm&&<div className="cost-entry-form"><label>비용 항목<select value={costDraft.category} onChange={e=>setCostDraft(prev=>({...prev,category:e.target.value}))}>{professionalCategories.map(x=><option key={x}>{x}</option>)}</select></label><label>상세 내용<input value={costDraft.detail} onChange={e=>setCostDraft(prev=>({...prev,detail:e.target.value}))} placeholder="예: 경력기술서 첨삭, 이직 면접 코칭"/></label><label>날짜<input type="date" value={costDraft.date} onChange={e=>setCostDraft(prev=>({...prev,date:e.target.value}))}/></label><label>금액<input type="number" min="0" value={costDraft.amount} onChange={e=>setCostDraft(prev=>({...prev,amount:e.target.value}))} placeholder="금액"/></label><button className="primary-button" onClick={()=>{if(!costDraft.detail.trim()||Number(costDraft.amount)<=0){alert('상세 내용과 금액을 입력해 주세요.');return;}setProfessionalCostItems(prev=>[{...costDraft,id:Date.now(),amount:Number(costDraft.amount),group:'이직 준비',date:costDraft.date.replaceAll('-','.')},...prev]);setCostDraft({category:'포트폴리오 제작',detail:'',date:'2026-12-01',amount:'',group:'이직 준비'});setShowCostForm(false);}}>비용 등록</button></div>}
+        </> : <>
+          <div className="stats-grid"><div><small>등록 지출 합계</small><b>{displayedCostItems.reduce((sum,x)=>sum+x.amount,0).toLocaleString()}원</b></div><div><small>지출 항목</small><b>{displayedCostItems.length}개</b></div></div><div className="cost-breakdown-list">{displayedCostItems.map(item=><article className="cost-item-card" key={item.id}><div><b>{item.category}</b><small>{item.detail}</small><time>{item.date}</time></div><strong>{item.amount.toLocaleString()}원</strong></article>)}</div><button className="outline-button full" onClick={()=>setShowCostForm(!showCostForm)}>+ 지출 내역 추가</button>{showCostForm&&<div className="cost-entry-form"><label>지출 항목<select value={costDraft.category} onChange={e=>setCostDraft(prev=>({...prev,category:e.target.value}))}>{['자격증 응시료','교재 구입','온라인 강의','교통비','취업 박람회','기타'].map(x=><option key={x}>{x}</option>)}</select></label><label>상세 내용<input value={costDraft.detail} onChange={e=>setCostDraft(prev=>({...prev,detail:e.target.value}))} placeholder="무엇을 결제했나요?"/></label><label>날짜<input type="date" value={costDraft.date} onChange={e=>setCostDraft(prev=>({...prev,date:e.target.value}))}/></label><label>금액<input type="number" min="0" value={costDraft.amount} onChange={e=>setCostDraft(prev=>({...prev,amount:e.target.value}))} placeholder="금액"/></label><button className="primary-button" onClick={()=>{if(!costDraft.detail.trim()||Number(costDraft.amount)<=0){alert('상세 내용과 금액을 입력해 주세요.');return;}setCostItems(prev=>[...prev,{...costDraft,id:Date.now(),amount:Number(costDraft.amount)}]);setCostDraft({category:'교재 구입',detail:'',date:'2026-12-01',amount:''});setShowCostForm(false);}}>지출 등록</button></div>}
+        </>}
+      </section>;
+    }
     if (activeTab === 'MY') return <><div className="page-heading"><h1>마이페이지</h1></div><button className="profile-card my-profile-link" onClick={() => { setMemberInfoReturn('home'); setScreen('member-info'); }}><UserRound/><div><b>내 정보</b></div><ChevronRight/></button>{['구독 현황','지원 현황','최근 본 공고'].map(x => <button className="feature-row" key={x} onClick={() => x === '구독 현황' ? setScreen('subscription-status') : x === '지원 현황' ? setScreen('application-status') : setScreen('recent-jobs')}>{x}<ChevronRight/></button>)}
       <button className="feature-row" onClick={() => setScreen('settings')}>설정<ChevronRight/></button>
       <button className="feature-row" onClick={() => setScreen('support')}>고객센터<ChevronRight/></button>
