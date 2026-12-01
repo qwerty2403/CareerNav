@@ -1,6 +1,3 @@
-
-
-
 import React, { useEffect, useRef, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import {
@@ -1511,7 +1508,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
 
   return (
     <div className="app">
-      <header className="top-header"><button className="brand" onClick={() => userType==='관리자' ? setActiveTab('관리자') : setActiveTab('홈')}><span className="brand-symbol small-symbol">↗</span><span>CareerNav<small>{userType==='관리자'?'ADMIN':'커리어 길잡이'}</small></span></button>{userType==='관리자' ? <button className="admin-logout-button" onClick={()=>{setUserType('');setActiveTab('홈');setScreen('login');}}>관리자 로그아웃</button> : <button className="notification" onClick={() => alert('새로운 알림이 없습니다.')}><Bell size={21}/></button>}</header>
+      <header className="top-header"><button className="brand" onClick={() => userType==='관리자' ? setActiveTab('관리자') : setActiveTab('홈')}><span className="brand-symbol small-symbol">↗</span><span>CareerNav<small>{userType==='관리자'?'ADMIN':'커리어 길잡이'}</small></span></button>{userType==='관리자' ? <button className="admin-logout-button" onClick={()=>{setUserType('');setActiveTab('홈');setScreen('login');}}>관리자 로그아웃</button> : <div className="header-actions"><button className="mode-switch-button" onClick={() => {setUserType(userType === '합격생 / 현직자' ? '취업준비생' : '합격생 / 현직자');setActiveTab('홈');}}>{userType === '합격생 / 현직자' ? '현직자 모드' : '취준생 모드'} <span>전환</span></button><button className="notification" onClick={() => alert('새로운 알림이 없습니다.')}><Bell size={21}/></button></div>}</header>
       {userType !== '관리자' && <nav className="category-nav">{['필수 스펙','합격자 데이터','AI','비용관리','채용공고'].map(x => <button className={activeTab===x?'active':''} key={x} onClick={() => setActiveTab(x)}>{x}</button>)}</nav>}
       <main className={`main-content ${userType==='관리자'?'admin-only-content':''}`}>{renderMain()}</main>
       <nav className={`bottom-nav ${userType==='관리자'?'admin-only-nav':''}`}>{tabs.map(({name,icon:Icon}) => <button className={activeTab===name?'active':''} key={name} onClick={() => setActiveTab(name)}><Icon size={20}/><span>{name}</span></button>)}</nav>
