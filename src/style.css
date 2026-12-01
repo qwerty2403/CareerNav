@@ -3,6 +3,7 @@
 
 
 
+
 * {
   box-sizing: border-box;
 }
@@ -1838,6 +1839,25 @@ button {
   font-weight: 500;
   margin-left: 3px;
 }
+
+
+/* 로그인 화면의 현직자 전용 진입 버튼 */
+.experienced-login-button{
+  width:100%;
+  min-height:48px;
+  margin-top:10px;
+  border:1px solid #d9def0;
+  border-radius:12px;
+  background:#fff;
+  color:#3549a8;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  cursor:pointer;
+}
+.experienced-login-button:active{background:#f3f5ff}
 
 
 

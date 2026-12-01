@@ -1,3 +1,9 @@
+
+
+
+
+
+
 import React, { useEffect, useRef, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import {
@@ -356,8 +362,8 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       <Field label="아이디" value={form.id} onChange={v => update('id', v)} placeholder="아이디를 입력하세요" />
       <Field label="비밀번호" value={form.password} onChange={v => update('password', v)} placeholder="비밀번호를 입력하세요" type="password" />
       <label className="remember"><input type="checkbox" /> 아이디 저장</label>
-      <button className="primary-button" onClick={() => { setUserType('취업준비생'); setActiveTab('홈'); setScreen('home'); }}>로그인</button>
-      <p className="auth-flow-note">처음 이용하시는 경우 회원가입을 완료한 뒤 회원 유형과 설문을 진행해 주세요.</p>
+      <button className="primary-button" onClick={() => { setUserType('취업준비생'); setActiveTab('홈'); setScreen('home'); }}>취업준비생 로그인</button>
+      <button className="experienced-login-button" onClick={() => { setUserType('합격생 / 현직자'); prepareMentorDemoProfile(); setActiveTab('홈'); setScreen('home'); }}>현직자 로그인 <BriefcaseBusiness size={16} /></button>
       <button className="admin-demo-button" onClick={() => { setUserType('관리자'); setActiveTab('관리자'); setAdminSection('대시보드'); setScreen('home'); }}>관리자 로그인 <ShieldCheck size={16} /></button>
       <p className="admin-demo-caption">관리자 전용 화면으로 로그인합니다.</p>
       <div className="social-title">소셜 로그인</div>
