@@ -5,8 +5,6 @@
 
 
 
-
-
 * {
   box-sizing: border-box;
 }
@@ -1872,5 +1870,43 @@ button {
 .mentee-profile-message p+p{margin-top:10px;padding-top:10px;border-top:1px solid #edf0f6}
 @media(max-width:560px){.mentee-profile-panel dl{grid-template-columns:1fr}.mentee-profile-panel dl .mentee-profile-wide{grid-column:auto}}
 
+
+/* 마이페이지 대시보드 확장: 취준생·현직자 공통 */
+.my-page-heading { margin-bottom: 16px; }
+.my-dashboard-profile { display:flex; align-items:center; gap:13px; padding:18px; margin:0 0 25px; border:1px solid #e7eaf2; border-radius:16px; background:linear-gradient(135deg,#f7f8ff 0%,#ffffff 100%); }
+.my-dashboard-avatar { width:48px; height:48px; flex:0 0 48px; display:grid; place-items:center; border-radius:15px; color:#5268d8; background:#e9edff; }
+.my-dashboard-identity { min-width:0; display:flex; flex:1; flex-direction:column; gap:4px; }
+.my-dashboard-identity small { color:#6573bd; font-size:11px; font-weight:700; }
+.my-dashboard-identity b { color:#252b3b; font-size:16px; }
+.my-dashboard-identity span { overflow:hidden; color:#7d8492; font-size:12px; text-overflow:ellipsis; white-space:nowrap; }
+.my-dashboard-profile > button { display:flex; align-items:center; gap:3px; flex-shrink:0; padding:8px 9px; border:1px solid #e0e4f2; border-radius:9px; background:#fff; color:#4656a5; font-size:11px; font-weight:700; }
+.my-page-section-title { display:flex; align-items:center; justify-content:space-between; margin:0 2px 12px; }
+.my-page-section-title h2 { margin:0; color:#282e40; font-size:17px; }
+.my-page-section-title span { color:#a0a6b5; font-size:9px; font-weight:800; letter-spacing:1.2px; }
+.my-activity-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-bottom:26px; }
+.my-activity-grid > button { min-height:112px; display:flex; flex-direction:column; align-items:flex-start; gap:7px; padding:15px; border:1px solid #e9ebf2; border-radius:14px; background:#fff; text-align:left; }
+.my-activity-icon { width:34px; height:34px; display:grid; place-items:center; border-radius:10px; color:#5268d8; background:#f0f2ff; }
+.my-activity-grid b { color:#30364a; font-size:13px; }
+.my-activity-grid small { color:#8b91a0; font-size:11px; }
+.my-page-account-title { margin-top:4px; }
+@media(max-width:380px){ .my-dashboard-profile{gap:9px;padding:14px}.my-dashboard-profile>button{font-size:10px;padding:7px}.my-activity-grid>button{padding:12px;min-height:106px} }
+
+/* 리워드 이벤트 홍보 및 마이페이지 이벤트 영역 */
+.promo-ad-reward { border: 1px solid #d9dffb; background: linear-gradient(110deg, #f1f3ff 0%, #faf8ff 100%); }
+.promo-ad-reward .promo-ad-label { color: #5968bd; }
+.promo-ad-reward .promo-ad-art { color: #6876ce; background: #e2e7ff; }
+.my-reward-event-card { display: flex; align-items: center; gap: 14px; padding: 18px; margin: 12px 0 26px; border: 1px solid #dfe3fa; border-radius: 16px; background: linear-gradient(110deg, #f5f6ff, #fff9fc); cursor: pointer; }
+.my-reward-event-card:hover { border-color: #aeb8ee; }
+.my-reward-event-icon { width: 48px; height: 48px; flex: 0 0 48px; display: grid; place-items: center; border-radius: 14px; color: #6472c7; background: #e7eaff; }
+.my-reward-event-copy { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 4px; }
+.my-reward-event-copy small { color: #6976c6; font-size: 10px; font-weight: 800; letter-spacing: .08em; }
+.my-reward-event-copy b { color: #242943; font-size: 15px; }
+.my-reward-event-copy span { color: #74798a; font-size: 12px; line-height: 1.5; }
+.my-reward-event-card > svg { color: #8a90a7; flex: 0 0 auto; }
+
+/* Sketch-based mentoring and data reward events */
+.sketch-reward-event{background:#fff;border:1px solid #e7e9f1;border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 5px 18px rgba(34,43,75,.045)}
+.sketch-reward-heading{margin-bottom:18px}.sketch-reward-heading h2{font-size:21px;margin:5px 0 0;color:#20243a}.sketch-reward-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}.sketch-reward-meta>div{background:#f7f8fc;border-radius:12px;padding:13px}.sketch-reward-meta small,.sketch-reward-meta b{display:block}.sketch-reward-meta small{font-size:12px;color:#85899a;margin-bottom:6px}.sketch-reward-meta b{font-size:14px;color:#30354a}.sketch-reward-prizes{border-top:1px solid #eceef4;padding-top:16px;margin-bottom:16px}.sketch-reward-prizes> b{font-size:14px}.sketch-reward-prizes ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:9px}.sketch-reward-prizes li{font-size:14px;color:#50566a}.sketch-reward-prizes li strong{display:inline-flex;min-width:52px;color:#5968bd}.sketch-reward-event .primary-button{display:flex;align-items:center;justify-content:center;gap:7px;width:100%}.sketch-reward-note,.sketch-reward-disclaimer{font-size:12px;line-height:1.7;color:#85899a;margin:13px 0 0}.sketch-reward-disclaimer{text-align:center;margin:8px 0 22px}
+@media(max-width:600px){.sketch-reward-event{padding:17px}.sketch-reward-meta{grid-template-columns:1fr}.sketch-reward-heading h2{font-size:19px}}
 
 
