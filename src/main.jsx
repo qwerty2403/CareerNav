@@ -72,6 +72,7 @@ function App() {
   const [mentorVerificationStatus, setMentorVerificationStatus] = useState('미제출');
   const [verificationFiles, setVerificationFiles] = useState({employment:null, graduation:null, transcript:null});
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [linkedLoginProviders, setLinkedLoginProviders] = useState({ kakao: false, google: false, naver: false, apple: false });
   const [memberInfoReturn, setMemberInfoReturn] = useState('settings');
   const [applicationFilter, setApplicationFilter] = useState('전체');
   const [recentViewedJobs, setRecentViewedJobs] = useState([
@@ -550,8 +551,22 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
   if (screen === 'settings') return (
     <AuthShell>
       <div className="screen-heading">{goBack('login')}<h1>설정</h1><p className="muted">CareerNav 이용 환경을 관리하세요.</p></div>
-      <button className="feature-row" onClick={() => alert('간편 로그인 연동 관리 기능은 다음 개발 단계에서 연결합니다.')}>간편 로그인 연동 관리<ChevronRight /></button>
+      <button className="feature-row" onClick={() => setScreen('easy-login')}>간편 로그인 연동 관리<ChevronRight /></button>
       <button className="feature-row" onClick={() => alert('알림 설정 화면은 다음 개발 단계에서 연결합니다.')}>알림 설정<ChevronRight /></button><p className="tiny muted settings-hint">맞춤 채용공고 · 멘토링 및 채팅 · 커뮤니티 활동 · 마케팅 및 혜택 수신 동의</p>
+    </AuthShell>
+  );
+
+  if (screen === 'easy-login') return (
+    <AuthShell>
+      <div className="screen-heading">{goBack('settings')}<h1>간편 로그인 연동 관리</h1><p className="muted">연동할 로그인 서비스를 관리할 수 있습니다.</p></div>
+      <div className="plan-card"><b>현재 로그인 계정</b><small>{form.email || form.id || '로그인 계정 정보가 등록되지 않았습니다.'}</small></div>
+      {[{key:'kakao',name:'카카오',desc:'카카오 계정으로 간편하게 로그인'},{key:'google',name:'Google',desc:'Google 계정으로 간편하게 로그인'},{key:'naver',name:'네이버',desc:'네이버 계정으로 간편하게 로그인'},{key:'apple',name:'Apple',desc:'Apple 계정으로 간편하게 로그인'}].map(provider => (
+        <div className="feature-row" key={provider.key} style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12}}>
+          <span><b>{provider.name}</b><small style={{display:'block',opacity:.7,marginTop:4}}>{provider.desc}</small></span>
+          <button className={linkedLoginProviders[provider.key] ? 'outline-button' : 'primary-button'} style={{minWidth:88,padding:'9px 12px'}} onClick={() => setLinkedLoginProviders(prev => ({...prev,[provider.key]:!prev[provider.key]}))}>{linkedLoginProviders[provider.key] ? '연동 해제' : '연동하기'}</button>
+        </div>
+      ))}
+      <p className="tiny muted">현재 버튼은 화면 시연용 연동 상태를 변경합니다. 실제 소셜 계정 인증 및 연동은 Supabase Auth의 각 제공자 설정, Client ID/Secret 및 Redirect URL 등록이 필요합니다.</p>
     </AuthShell>
   );
 
