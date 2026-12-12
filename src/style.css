@@ -1959,3 +1959,66 @@ button {
 }
 .my-app-version span { color: #9da5b3; font-weight: 500; }
 .my-app-version b { color: #8791a3; font-size: 10px; font-weight: 650; }
+
+
+/* 알림 설정 화면 */
+.notification-settings-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 18px 0 20px;
+  padding: 20px;
+  border: 1px solid #edf0f5;
+  border-radius: 18px;
+  background: #fff;
+}
+.notification-settings-group { display: flex; flex-direction: column; }
+.notification-settings-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0 0 12px;
+}
+.notification-settings-heading b { color: #596174; font-size: 14px; font-weight: 700; }
+.notification-settings-heading span { color: #9aa2b1; font-size: 11px; line-height: 1.5; }
+.notification-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 0;
+  border-top: 1px solid #f0f2f6;
+}
+.notification-setting-copy { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.notification-setting-copy b { color: #596174; font-size: 13px; font-weight: 650; }
+.notification-setting-copy span { color: #9aa2b1; font-size: 11px; line-height: 1.45; }
+.notification-switch {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 26px;
+  padding: 3px;
+  border: 0;
+  border-radius: 99px;
+  background: #e5e8ee;
+  cursor: pointer;
+  transition: background .18s ease;
+}
+.notification-switch > span {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(40,50,70,.14);
+  transition: transform .18s ease;
+}
+.notification-switch.is-on { background: #aeb8df; }
+.notification-switch.is-on > span { transform: translateX(18px); }
+.marketing-group { padding-top: 4px; border-top: 1px solid #edf0f5; }
+.notification-marketing-note {
+  margin: 3px 0 0;
+  color: #a3aab7;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.notification-save-button { margin-bottom: 24px; }
