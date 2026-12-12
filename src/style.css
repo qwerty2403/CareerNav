@@ -1,9 +1,3 @@
-
-
-
-
-
-
 * {
   box-sizing: border-box;
 }
@@ -1922,4 +1916,46 @@ button {
 .my-reward-event-list { display:grid; gap:10px; margin:12px 0 26px; }
 .my-reward-event-list .my-reward-event-card { width:100%; margin:0; text-align:left; font:inherit; }
 
+/* 마이페이지 앱 버전 표기 */
+.my-app-version { margin: 22px 0 8px; padding-top: 15px; border-top: 1px solid #edf0f5; color: #a0a6b5; font-size: 11px; text-align: center; }
+.settings-hint { margin: -2px 4px 12px; line-height: 1.6; }
 
+
+/* 마이페이지 하단 가독성 개선: 검정 톤을 줄이고 부드러운 뉴트럴 컬러 적용 */
+.my-page-section-title h2 { color: #596174; }
+.my-page-section-title span { color: #b1b6c2; }
+.my-activity-grid > button { border-color: #edf0f5; background: #fdfdff; }
+.my-activity-grid b { color: #596174; }
+.my-activity-grid small { color: #9aa1af; }
+.my-activity-icon { color: #7885c5; background: #f2f4fb; }
+.my-reward-event-copy b { color: #596174; }
+.my-reward-event-copy span { color: #9299a8; }
+.my-page-account-title h2 { color: #687184; }
+.my-page-account-title span { color: #b7bdc8; }
+.my-page-account-title ~ .feature-row {
+  color: #697386;
+  border-color: #edf0f4;
+  background: #fdfdff;
+}
+.my-account-actions button {
+  color: #8a91a0;
+  border-color: #e9ecf1;
+  background: #fff;
+}
+.my-app-version {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: fit-content;
+  margin: 18px auto 8px;
+  padding: 7px 13px;
+  border: 1px solid #eff1f5;
+  border-radius: 999px;
+  background: #fafbfc;
+  color: #a8afbb;
+  font-size: 10px;
+  text-align: center;
+}
+.my-app-version span { color: #9da5b3; font-weight: 500; }
+.my-app-version b { color: #8791a3; font-size: 10px; font-weight: 650; }
