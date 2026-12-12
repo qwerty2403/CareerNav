@@ -4,7 +4,6 @@
 
 
 
-
 * {
   box-sizing: border-box;
 }
@@ -1908,5 +1907,19 @@ button {
 .sketch-reward-event{background:#fff;border:1px solid #e7e9f1;border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 5px 18px rgba(34,43,75,.045)}
 .sketch-reward-heading{margin-bottom:18px}.sketch-reward-heading h2{font-size:21px;margin:5px 0 0;color:#20243a}.sketch-reward-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}.sketch-reward-meta>div{background:#f7f8fc;border-radius:12px;padding:13px}.sketch-reward-meta small,.sketch-reward-meta b{display:block}.sketch-reward-meta small{font-size:12px;color:#85899a;margin-bottom:6px}.sketch-reward-meta b{font-size:14px;color:#30354a}.sketch-reward-prizes{border-top:1px solid #eceef4;padding-top:16px;margin-bottom:16px}.sketch-reward-prizes> b{font-size:14px}.sketch-reward-prizes ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:9px}.sketch-reward-prizes li{font-size:14px;color:#50566a}.sketch-reward-prizes li strong{display:inline-flex;min-width:52px;color:#5968bd}.sketch-reward-event .primary-button{display:flex;align-items:center;justify-content:center;gap:7px;width:100%}.sketch-reward-note,.sketch-reward-disclaimer{font-size:12px;line-height:1.7;color:#85899a;margin:13px 0 0}.sketch-reward-disclaimer{text-align:center;margin:8px 0 22px}
 @media(max-width:600px){.sketch-reward-event{padding:17px}.sketch-reward-meta{grid-template-columns:1fr}.sketch-reward-heading h2{font-size:19px}}
+
+
+/* Sketch PDF p.18 reward event promotion */
+.sketch-reward-promo { display:block; padding:19px 20px; border:1px solid #dfe3f5; border-radius:16px; background:linear-gradient(115deg,#f5f6ff 0%,#fff 72%); }
+.sketch-reward-promo-top { display:flex; align-items:center; justify-content:space-between; color:#6876c9; margin-bottom:9px; }
+.sketch-reward-promo-title { display:block; color:#242943; font-size:18px; margin-bottom:6px; }
+.sketch-reward-promo-desc { margin:0 0 13px; color:#73798a; font-size:13px; line-height:1.55; }
+.sketch-reward-promo-items { display:grid; gap:8px; margin-bottom:14px; }
+.sketch-reward-promo-items > div { display:flex; flex-direction:column; gap:3px; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,.88); border:1px solid #eceefa; }
+.sketch-reward-promo-items strong { font-size:13px; color:#343b61; }
+.sketch-reward-promo-items span { font-size:11px; color:#7b8192; line-height:1.4; }
+.sketch-reward-promo > button { display:inline-flex; align-items:center; gap:6px; border:0; padding:0; background:transparent; color:#5968bd; font-weight:750; font-size:13px; }
+.my-reward-event-list { display:grid; gap:10px; margin:12px 0 26px; }
+.my-reward-event-list .my-reward-event-card { width:100%; margin:0; text-align:left; font:inherit; }
 
 

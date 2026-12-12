@@ -3,6 +3,10 @@
 
 
 
+
+
+
+
 import React, { useEffect, useRef, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import {
@@ -30,16 +34,26 @@ const AuthShell = ({ children }) => (
     </div>
   );
 
-const PromoAd = ({ variant = 'mentor', onNavigate = () => {} }) => {
+const PromoAd = ({ variant = 'mentor', onNavigate = () => {}, userType = '' }) => {
   const ads = {
     mentor: { tag: 'CAREERNAV PICK', title: '현직자에게 직접 듣는 직무 이야기', desc: '관심 직무 멘토와 1:1 커리어 상담을 시작해 보세요.', action: '멘토링 둘러보기', target: '채팅' },
     resume: { tag: 'CAREER TIP', title: '이력서, 혼자 고민하지 마세요', desc: '합격자 이력서와 자기소개서 작성 팁을 확인해 보세요.', action: '합격자 데이터 보기', target: '합격자 데이터' },
     course: { tag: '광고 예시 · 온라인 교육', title: '실무형 데이터 분석 강의 얼리버드 할인', desc: 'SQL·Python·대시보드 실습 과정을 할인된 가격으로 만나보세요.', action: '강의 혜택 확인', target: '필수 스펙' },
     device: { tag: '광고 예시 · 업무 기기', title: '노트북·태블릿 신학기 기획전', desc: '취업 준비와 업무 생산성을 위한 디지털 기기 프로모션입니다.', action: '기획전 살펴보기', target: '채용공고' },
     language: { tag: '광고 예시 · 어학 교육', title: '토익·오픽 겨울방학 집중 패키지', desc: '목표 점수별 학습 플랜과 모의고사 패키지를 확인하세요.', action: '학습 과정 보기', target: '필수 스펙' },
-    photo: { tag: '광고 예시 · 취업 사진', title: '면접·이력서 프로필 사진 촬영 이벤트', desc: '증명사진과 링크드인 프로필 촬영 패키지를 소개합니다.', action: '촬영 패키지 보기', target: '이력서' }
+    photo: { tag: '광고 예시 · 취업 사진', title: '면접·이력서 프로필 사진 촬영 이벤트', desc: '증명사진과 링크드인 프로필 촬영 패키지를 소개합니다.', action: '촬영 패키지 보기', target: '이력서' },
+    reward: { tag: 'CAREERNAV PICK', title: '취업 준비가 어려울 땐?', desc: 'CareerNav에서 나의 스펙을 진단받고 커리어 방향을 확인해 보세요.', action: '스펙 진단받기', target: 'AI' }
   };
   const ad = ads[variant] || ads.mentor;
+  if (variant === 'reward') return <aside className="promo-ad promo-ad-reward sketch-reward-promo">
+    <div className="sketch-reward-promo-top"><span className="promo-ad-label">CAREERNAV EVENT</span><Gift size={25}/></div>
+    <b className="sketch-reward-promo-title">{userType === '합격생 / 현직자' ? '현직자를 위한 리워드 이벤트' : '취업준비생을 위한 참여 이벤트'}</b>
+    <p className="sketch-reward-promo-desc">{userType === '합격생 / 현직자' ? '멘토링과 합격자 데이터 등록에 참여하고 리워드를 받아 보세요.' : '취업 준비 미션과 AI 모의면접에 참여하고 혜택을 받아 보세요.'}</p>
+    <div className="sketch-reward-promo-items">
+      {userType === '합격생 / 현직자' ? <><div><strong>멘토링 리워드</strong><span>멘토링 활동 참여 혜택</span></div><div><strong>데이터 리워드</strong><span>합격자 데이터 등록 혜택</span></div></> : <><div><strong>취업 준비 챌린지</strong><span>이력서 · 자기소개서 · 포트폴리오 미션</span></div><div><strong>AI 모의면접 이벤트</strong><span>AI 면접 참여 및 피드백 확인</span></div></>}
+    </div>
+    <button onClick={() => onNavigate('이벤트')}>이벤트 자세히 보기 <ArrowRight size={14}/></button>
+  </aside>;
   return <aside className={`promo-ad promo-ad-${variant}`}><div className="promo-ad-copy"><span className="promo-ad-label">광고 · {ad.tag}</span><b>{ad.title}</b><p>{ad.desc}</p><button onClick={() => onNavigate(ad.target)}>{ad.action} <ArrowRight size={14}/></button></div><div className="promo-ad-art"><Megaphone size={30}/></div></aside>;
 };
 
@@ -241,7 +255,7 @@ function App() {
   ]);
   const [form, setForm] = useState({
     id: '', name: '', phone: '', birth: '', email: '', password: '',
-    passwordConfirm: '', university: '', major: '', grade: '', gpa: '',
+    passwordConfirm: '', university: '인덕대학교', major: '산업경영공학과', grade: '', gpa: '',
     certificates: '', activities: '', volunteering: '', desiredJob: '', desiredCompany: '',
     motivation: '', goal: '', strength: '', salary: '', currentCompany: '',
     previousCompany: '', experience: '', mentoring: '예'
@@ -251,7 +265,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
   const updateVerificationFile = (key, file) => setVerificationFiles(prev => ({...prev, [key]: file || null}));
   const prepareMentorDemoProfile = () => setForm(prev => ({
     ...prev,
-    name: prev.name || '이서연', university: prev.university || '한국대학교',
+    name: prev.name || '이서연', university: prev.university || '인덕대학교',
     major: prev.major || '산업경영공학과', grade: prev.grade || '졸업', gpa: prev.gpa || '4.1 / 4.5',
     certificates: prev.certificates || 'SQLD, 컴퓨터활용능력 1급, 정보처리기사',
     activities: prev.activities || 'AI 서비스 기획 프로젝트, 데이터 분석 공모전, 대학생 서포터즈',
@@ -682,7 +696,6 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
     { label: '1:1 문의하기', icon: MessageCircle, screen: 'support-inquiry' },
     { label: '문의내역', icon: ListChecks, screen: 'support-history' },
     { label: '자주 묻는 질문 (FAQ)', icon: CircleHelp, screen: 'support-faq' },
-    { label: '이벤트 · 혜택', icon: Gift, screen: 'support-events' },
     { label: '신고하기', icon: TriangleAlert, screen: 'support-report' },
     { label: '실시간 채팅 상담', icon: Headphones, screen: 'support-chat' },
     { label: '서비스 이용약관', icon: ShieldCheck, screen: 'support-terms' },
@@ -796,13 +809,43 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
     </SupportShell>
   );
 
-  if (screen === 'support-events') return (
-    <SupportShell title="이벤트 · 혜택">
+  if (screen === 'events') return (
+    <SupportShell title="이벤트" backScreen="home">
       <div className="support-tabs">
         <button className="selected">진행 중</button><button onClick={() => alert('종료된 이벤트가 없습니다.')}>종료된 이벤트</button>
       </div>
-      <div className="event-card"><Gift size={34}/><div><b>11월 출석체크 이벤트!</b><small>2026. 11. 01 ~ 11. 30</small></div><ChevronRight/></div>
-      <div className="event-card"><div className="coupon-icon">%</div><div><b>신규 가입 혜택!</b><small>2026. 11. 01 ~ 11. 30</small></div><ChevronRight/></div>
+      {userType === '합격생 / 현직자' ? <>
+        <section className="sketch-reward-event">
+          <div className="sketch-reward-heading"><span className="eyebrow">MENTORING REWARD</span><h2>멘토링 리워드</h2></div>
+          <div className="sketch-reward-meta"><div><small>기간</small><b>2026. 01. 01 ~ 2026. 12. 31</b></div><div><small>대상</small><b>현직자 / 합격자 멘토링</b></div></div>
+          <div className="sketch-reward-prizes"><b>추첨 경품</b><ul><li><strong>1명</strong> 아이폰 18 프로</li><li><strong>3명</strong> 에어팟 프로 맥스</li><li><strong>10명</strong> 에어팟</li><li><strong>300명</strong> 스타벅스 기프티콘</li></ul></div>
+          <button className="primary-button" onClick={() => alert('멘토링 리워드 참여는 멘토링 활동 확인 후 진행됩니다.')}>참여하러 가기 <ChevronRight size={16}/></button>
+          <p className="sketch-reward-note">당첨자 발표: 마이페이지 및 개별 공지<br/>데이터 리워드에 참여한 분은 멘토링 리워드에 중복 참여할 수 없습니다.</p>
+        </section>
+        <section className="sketch-reward-event">
+          <div className="sketch-reward-heading"><span className="eyebrow">DATA REWARD</span><h2>데이터 리워드</h2></div>
+          <div className="sketch-reward-meta"><div><small>기간</small><b>2026. 01. 01 ~ 2026. 12. 31</b></div><div><small>대상</small><b>합격자 데이터 등록 참여 회원</b></div></div>
+          <div className="sketch-reward-prizes"><b>추첨 경품</b><ul><li><strong>1명</strong> 에어팟 프로 맥스</li><li><strong>3명</strong> 에어팟</li><li><strong>100명</strong> 스타벅스 기프티콘</li><li><strong>300명</strong> 편의점 기프티콘</li></ul></div>
+          <button className="primary-button" onClick={() => alert('데이터 리워드 참여는 합격자 데이터 등록 및 확인 후 진행됩니다.')}>참여하러 가기 <ChevronRight size={16}/></button>
+          <p className="sketch-reward-note">당첨자 발표: 마이페이지 및 개별 공지<br/>멘토링 리워드에 참여한 분은 데이터 리워드에 중복 참여할 수 없습니다.</p>
+        </section>
+      </> : <>
+        <section className="sketch-reward-event">
+          <div className="sketch-reward-heading"><span className="eyebrow">CAREER PREPARATION CHALLENGE</span><h2>취업 준비 챌린지</h2></div>
+          <div className="sketch-reward-meta"><div><small>기간</small><b>상시 참여</b></div><div><small>대상</small><b>취업준비생 회원</b></div></div>
+          <div className="sketch-reward-prizes"><b>참여 미션</b><ul><li>이력서 작성 및 등록</li><li>자기소개서 작성</li><li>포트폴리오 완성 및 등록</li></ul></div>
+          <button className="primary-button" onClick={() => { setActiveTab('이력서'); setScreen('home'); }}>챌린지 시작하기 <ChevronRight size={16}/></button>
+          <p className="sketch-reward-note">미션 달성 시 포인트가 지급되는 시연용 이벤트입니다.</p>
+        </section>
+        <section className="sketch-reward-event">
+          <div className="sketch-reward-heading"><span className="eyebrow">AI MOCK INTERVIEW</span><h2>AI 모의면접 이벤트</h2></div>
+          <div className="sketch-reward-meta"><div><small>기간</small><b>상시 참여</b></div><div><small>대상</small><b>취업준비생 회원</b></div></div>
+          <div className="sketch-reward-prizes"><b>참여 방법</b><ul><li>CareerNav AI 모의면접 참여</li><li>면접 결과 및 피드백 확인</li><li>참여 완료 회원 중 추첨을 통해 기프티콘 지급</li></ul></div>
+          <button className="primary-button" onClick={() => { setActiveTab('AI'); setScreen('home'); }}>모의면접 참여하기 <ChevronRight size={16}/></button>
+          <p className="sketch-reward-note">경품 및 추첨은 시연용 안내이며 실제 지급 기능은 별도 연동이 필요합니다.</p>
+        </section>
+      </>}
+      <p className="sketch-reward-disclaimer">※ 이벤트 참여 및 리워드 지급은 현재 시연용으로 구성되어 있습니다.</p>
     </SupportShell>
   );
 
@@ -868,7 +911,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
     ? [{ name: '관리자', icon: ShieldCheck }]
     : [
         { name: '홈', icon: Home }, { name: '채팅', icon: MessageCircle },
-        { name: '커뮤니티', icon: Users }, { name: '이력서', icon: FileText },
+        { name: '이벤트', icon: Gift }, { name: '커뮤니티', icon: Users }, { name: '이력서', icon: FileText },
         ...(userType === '합격생 / 현직자' ? [{ name: '멘토 관리', icon: BriefcaseBusiness }] : []),
         { name: 'MY', icon: UserRound }
       ];
@@ -1289,7 +1332,22 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         </>}
       </section>;
     }
-    if (activeTab === 'MY') return <><div className="page-heading"><h1>마이페이지</h1></div><button className="profile-card my-profile-link" onClick={() => { setMemberInfoReturn('home'); setScreen('member-info'); }}><UserRound/><div><b>내 정보</b></div><ChevronRight/></button>{['구독 현황','지원 현황','최근 본 공고'].map(x => <button className="feature-row" key={x} onClick={() => x === '구독 현황' ? setScreen('subscription-status') : x === '지원 현황' ? setScreen('application-status') : setScreen('recent-jobs')}>{x}<ChevronRight/></button>)}
+    if (activeTab === 'MY') return <><div className="page-heading my-page-heading"><span className="eyebrow">MY CAREERNAV</span><h1>마이페이지</h1><p>나의 커리어 정보와 활동을 한곳에서 관리하세요.</p></div>
+      <section className="my-dashboard-profile"><div className="my-dashboard-avatar"><UserRound size={25}/></div><div className="my-dashboard-identity"><small>{userType === '합격생 / 현직자' ? '현직자 회원' : '취업준비생 회원'}</small><b>{form.name || (userType === '합격생 / 현직자' ? '이서연' : '회원')} 님</b><span>{form.university || '인덕대학교'}{form.major ? ` · ${form.major}` : ''}</span></div><button onClick={() => { setMemberInfoReturn('home'); setScreen('member-info'); }}>내 정보 수정 <ChevronRight size={15}/></button></section>
+      <div className="my-page-section-title"><h2>나의 활동</h2><span>MY ACTIVITY</span></div>
+      <div className="my-activity-grid"><button onClick={() => setScreen('application-status')}><span className="my-activity-icon"><FileText size={19}/></span><b>지원 현황</b><small>지원한 공고 확인</small></button><button onClick={() => setScreen('recent-jobs')}><span className="my-activity-icon"><Eye size={19}/></span><b>최근 본 공고</b><small>관심 공고 다시 보기</small></button><button onClick={() => setActiveTab('이력서')}><span className="my-activity-icon"><FileText size={19}/></span><b>내 이력서</b><small>학력·경험 정보 관리</small></button><button onClick={() => setActiveTab('비용관리')}><span className="my-activity-icon"><Wallet size={19}/></span><b>{userType === '합격생 / 현직자' ? '이직 준비 비용' : '취업 준비 비용'}</b><small>커리어 지출 관리</small></button>{userType === '합격생 / 현직자' && <button onClick={() => setActiveTab('멘토 관리')}><span className="my-activity-icon"><Users size={19}/></span><b>멘토 관리</b><small>신청·일정·멘토링 이력</small></button>}</div>
+      <div className="my-page-section-title"><h2>이벤트 · 혜택</h2><span>EVENT & REWARD</span></div>
+      <div className="my-reward-event-list">
+        {userType === '합격생 / 현직자' ? <>
+          <button className="my-reward-event-card" onClick={() => setScreen('events')}><div className="my-reward-event-icon"><Gift size={23}/></div><div className="my-reward-event-copy"><small>MENTORING REWARD</small><b>멘토링 리워드</b><span>멘토링 활동 참여 리워드</span></div><ChevronRight size={20}/></button>
+          <button className="my-reward-event-card" onClick={() => setScreen('events')}><div className="my-reward-event-icon"><Gift size={23}/></div><div className="my-reward-event-copy"><small>DATA REWARD</small><b>데이터 리워드</b><span>합격자 데이터 등록 참여 리워드</span></div><ChevronRight size={20}/></button>
+        </> : <>
+          <button className="my-reward-event-card" onClick={() => setScreen('events')}><div className="my-reward-event-icon"><Gift size={23}/></div><div className="my-reward-event-copy"><small>CAREER PREPARATION CHALLENGE</small><b>취업 준비 챌린지</b><span>이력서 · 자기소개서 · 포트폴리오 미션</span></div><ChevronRight size={20}/></button>
+          <button className="my-reward-event-card" onClick={() => setScreen('events')}><div className="my-reward-event-icon"><Gift size={23}/></div><div className="my-reward-event-copy"><small>AI MOCK INTERVIEW</small><b>AI 모의면접 이벤트</b><span>AI 면접 참여 및 피드백 확인</span></div><ChevronRight size={20}/></button>
+        </>}
+      </div>
+      <div className="my-page-section-title my-page-account-title"><h2>계정 및 지원</h2><span>ACCOUNT</span></div>
+      <button className="feature-row" onClick={() => setScreen('subscription-status')}>구독 현황<ChevronRight/></button>
       <button className="feature-row" onClick={() => setScreen('settings')}>설정<ChevronRight/></button>
       <button className="feature-row" onClick={() => setScreen('support')}>고객센터<ChevronRight/></button>
       <div className="my-account-actions">
@@ -1506,6 +1564,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         <section className="hero"><span className="eyebrow">WE WILL GUIDE YOUR FUTURE</span><h1>커리어의 시작,<br/>CareerNav</h1><p>나에게 딱 맞는 커리어를 찾아보세요.</p><button className="hero-button" onClick={() => setActiveTab('AI')}>AI 커리어 진단하기 <ArrowRight size={16}/></button></section>
         <div className="search-box"><Search size={18}/><input placeholder="직무, 기업, 채용공고 검색" value={search} onChange={e => {setSearch(e.target.value);setActiveTab('채용공고');}}/></div>
         <div className="quick-grid">{['필수 스펙','합격자 데이터','AI','비용관리','채용공고'].map(x => <button key={x} onClick={() => setActiveTab(x)}>{x}</button>)}</div>
+        <PromoAd variant="reward" userType={userType} onNavigate={() => setScreen('events')}/>
         <PromoAd variant="course" onNavigate={setActiveTab}/>
         <PromoAd variant="photo" onNavigate={setActiveTab}/>
         <SectionTitle title={userType === '합격생 / 현직자' ? "추천 경력직 공고" : "요즘 주목받는 공고"} onClick={() => setActiveTab('채용공고')}/>
@@ -1524,11 +1583,10 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       <header className="top-header"><button className="brand" onClick={() => userType==='관리자' ? setActiveTab('관리자') : setActiveTab('홈')}><span className="brand-symbol small-symbol">↗</span><span>CareerNav<small>{userType==='관리자'?'ADMIN':'커리어 길잡이'}</small></span></button>{userType==='관리자' ? <button className="admin-logout-button" onClick={()=>{setUserType('');setActiveTab('홈');setScreen('login');}}>관리자 로그아웃</button> : <div className="header-actions"><button className="notification" onClick={() => alert('새로운 알림이 없습니다.')}><Bell size={21}/></button></div>}</header>
       {userType !== '관리자' && <nav className="category-nav">{['필수 스펙','합격자 데이터','AI','비용관리','채용공고'].map(x => <button className={activeTab===x?'active':''} key={x} onClick={() => setActiveTab(x)}>{x}</button>)}</nav>}
       <main className={`main-content ${userType==='관리자'?'admin-only-content':''}`}>{renderMain()}</main>
-      <nav className={`bottom-nav ${userType==='관리자'?'admin-only-nav':''}`}>{tabs.map(({name,icon:Icon}) => <button className={activeTab===name?'active':''} key={name} onClick={() => setActiveTab(name)}><Icon size={20}/><span>{name}</span></button>)}</nav>
+      <nav className={`bottom-nav ${userType==='관리자'?'admin-only-nav':''}`}>{tabs.map(({name,icon:Icon}) => <button className={activeTab===name?'active':''} key={name} onClick={() => name === '이벤트' ? setScreen('events') : setActiveTab(name)}><Icon size={20}/><span>{name}</span></button>)}</nav>
     </div>
   );
 }
 ReactDOM.createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
-
 
 
