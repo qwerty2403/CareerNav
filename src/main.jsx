@@ -1,12 +1,3 @@
-
-
-
-
-
-
-
-
-
 import React, { useEffect, useRef, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import {
@@ -47,7 +38,7 @@ const PromoAd = ({ variant = 'mentor', onNavigate = () => {}, userType = '' }) =
   const ad = ads[variant] || ads.mentor;
   if (variant === 'reward') return <aside className="promo-ad promo-ad-reward sketch-reward-promo">
     <div className="sketch-reward-promo-top"><span className="promo-ad-label">CAREERNAV EVENT</span><Gift size={25}/></div>
-    <b className="sketch-reward-promo-title">{userType === '합격생 / 현직자' ? '현직자를 위한 리워드 이벤트' : '취업준비생을 위한 참여 이벤트'}</b>
+    <b className="sketch-reward-promo-title">{userType === '합격생 / 현직자' ? '현직자를 위한 리워드 이벤트' : '취준생을 위한 참여 이벤트'}</b>
     <p className="sketch-reward-promo-desc">{userType === '합격생 / 현직자' ? '멘토링과 합격자 데이터 등록에 참여하고 리워드를 받아 보세요.' : '취업 준비 미션과 AI 모의면접에 참여하고 혜택을 받아 보세요.'}</p>
     <div className="sketch-reward-promo-items">
       {userType === '합격생 / 현직자' ? <><div><strong>멘토링 리워드</strong><span>멘토링 활동 참여 혜택</span></div><div><strong>데이터 리워드</strong><span>합격자 데이터 등록 혜택</span></div></> : <><div><strong>취업 준비 챌린지</strong><span>이력서 · 자기소개서 · 포트폴리오 미션</span></div><div><strong>AI 모의면접 이벤트</strong><span>AI 면접 참여 및 피드백 확인</span></div></>}
@@ -226,8 +217,8 @@ function App() {
     { id: 102, audience: '취준생', category: '스펙·자격증', title: 'SQLD와 ADsP 중 어떤 자격증을 먼저 준비하는 게 좋을까요?', author: '데이터취준생', role: '통계학과 · 졸업예정', date: '1시간 전', views: 82, comments: 14, likes: 9, content: '데이터 분석 직무를 목표로 하고 있습니다. SQL은 기초 문법을 공부한 상태인데 두 자격증의 난이도와 실무 활용도를 비교해 주실 수 있을까요?', mine: false, liked: false, saved: false, commented: false },
     { id: 103, audience: '취준생', category: '대외활동', title: '기획 직무에 도움이 되는 대외활동이나 공모전 추천해 주세요!', author: '차근차근취업', role: '경영학과 · 2학년', date: '2시간 전', views: 67, comments: 6, likes: 7, content: '기획·마케팅 분야에 관심이 생겨 관련 경험을 쌓고 싶어요. 단순 서포터즈보다 직접 기획하고 결과물을 만들어 볼 수 있는 활동을 찾고 있습니다.', mine: false, liked: false, saved: false, commented: false },
     { id: 104, audience: '취준생', category: '취업 Q&A', title: '첫 인턴 지원인데 자기소개서 경험 문항이 막막해요', author: '인턴도전중', role: '대학교 4학년', date: '3시간 전', views: 103, comments: 11, likes: 15, content: '직무 관련 인턴 경험은 없고 팀 프로젝트와 교내 활동만 있습니다. 이런 경험도 직무 역량으로 연결해서 작성할 수 있을까요? 실제 작성 팁이 궁금합니다.', mine: false, liked: false, saved: false, commented: false },
-    { id: 105, audience: '취준생', category: '합격 후기', title: '중견기업 서류 합격했어요! 준비 과정 공유합니다', author: '오늘은합격', role: '취업준비생 · 경영학과', date: '어제', views: 214, comments: 19, likes: 31, content: '직무 경험을 중심으로 프로젝트에서 맡은 역할과 수치로 설명할 수 있는 결과를 정리했어요. 기업별 사업보고서와 채용 공고를 읽고 지원동기를 구체화한 것도 도움이 됐습니다. 궁금한 점은 댓글로 남겨 주세요!', mine: false, liked: false, saved: false, commented: false },
-    { id: 106, audience: '취준생', category: '일상', title: '취업 준비하면서 하루 공부 루틴 어떻게 관리하세요?', author: '꾸준히한걸음', role: '취업준비생', date: '어제', views: 91, comments: 17, likes: 10, content: '자격증 공부와 포트폴리오, 채용 공고 확인을 병행하다 보니 하루가 금방 지나가네요. 다들 주간 계획표나 스터디를 활용하시나요?', mine: false, liked: false, saved: false, commented: false },
+    { id: 105, audience: '취준생', category: '합격 후기', title: '중견기업 서류 합격했어요! 준비 과정 공유합니다', author: '오늘은합격', role: '취준생 · 경영학과', date: '어제', views: 214, comments: 19, likes: 31, content: '직무 경험을 중심으로 프로젝트에서 맡은 역할과 수치로 설명할 수 있는 결과를 정리했어요. 기업별 사업보고서와 채용 공고를 읽고 지원동기를 구체화한 것도 도움이 됐습니다. 궁금한 점은 댓글로 남겨 주세요!', mine: false, liked: false, saved: false, commented: false },
+    { id: 106, audience: '취준생', category: '일상', title: '취업 준비하면서 하루 공부 루틴 어떻게 관리하세요?', author: '꾸준히한걸음', role: '취준생', date: '어제', views: 91, comments: 17, likes: 10, content: '자격증 공부와 포트폴리오, 채용 공고 확인을 병행하다 보니 하루가 금방 지나가네요. 다들 주간 계획표나 스터디를 활용하시나요?', mine: false, liked: false, saved: false, commented: false },
     { id: 1, audience: '현직자', category: '합격 팁', title: '네이버 서비스 기획 직무 면접에서 중요하게 본 점', author: '이서연', role: '현직자 · 네이버 서비스기획팀', date: '3일 전', views: 128, comments: 12, likes: 7, content: '서비스 기획 면접에서는 예쁜 화면보다 어떤 사용자 문제를 발견했고, 어떤 데이터를 근거로 해결안을 선택했는지 설명하는 것이 중요했습니다. 문제 정의 → 가설 → 지표 → 개선안 → 기대 효과 순서로 프로젝트를 정리해 보세요.', mine: false, liked: false, saved: false, commented: false },
     { id: 2, audience: '현직자', category: '합격 팁', title: '데이터 분석 프로젝트를 포트폴리오로 만드는 방법', author: '박서연', role: '현직자 · IT 플랫폼 데이터팀', date: '5일 전', views: 300, comments: 20, likes: 18, content: '분석 도구를 나열하기보다 분석 목적, 데이터 수집·전처리, 핵심 지표, 발견한 인사이트, 실행 가능한 제안까지 연결해 보여주세요.', mine: false, liked: false, saved: true, commented: true },
     { id: 3, audience: '현직자', category: '합격 팁', title: '기획 포트폴리오에 꼭 담아야 할 5가지', author: '최유나', role: '현직자 · 플랫폼 서비스기획', date: '4시간 전', views: 135, comments: 9, likes: 5, content: '프로젝트 배경, 타깃 사용자, 문제 정의, 본인의 기여도, 결과와 회고를 구체적으로 적어야 합니다. 팀 프로젝트라면 본인이 직접 결정하고 실행한 부분을 분리해서 설명하세요.', mine: true, liked: false, saved: false, commented: true },
@@ -381,7 +372,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       <Field label="아이디" value={form.id} onChange={v => update('id', v)} placeholder="아이디를 입력하세요" />
       <Field label="비밀번호" value={form.password} onChange={v => update('password', v)} placeholder="비밀번호를 입력하세요" type="password" />
       <label className="remember"><input type="checkbox" /> 아이디 저장</label>
-      <button className="primary-button" onClick={() => { setUserType('취업준비생'); setActiveTab('홈'); setScreen('home'); }}>취업준비생 로그인</button>
+      <button className="primary-button" onClick={() => { setUserType('취업준비생'); setActiveTab('홈'); setScreen('home'); }}>취준생 로그인</button>
       <button className="experienced-login-button" onClick={() => { setUserType('합격생 / 현직자'); prepareMentorDemoProfile(); setActiveTab('홈'); setScreen('home'); }}>현직자 로그인 <BriefcaseBusiness size={16} /></button>
       <button className="admin-demo-button" onClick={() => { setUserType('관리자'); setActiveTab('관리자'); setAdminSection('대시보드'); setScreen('home'); }}>관리자 로그인 <ShieldCheck size={16} /></button>
       <p className="admin-demo-caption">관리자 전용 화면으로 로그인합니다.</p>
@@ -422,7 +413,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
   if (screen === 'role') return (
     <AuthShell>
       {goBack('signup')}<span className="eyebrow">회원가입 완료 · 추가 정보 입력</span><h1>어떤 서비스가 필요하신가요?</h1><p className="muted">계정 생성이 완료되었습니다. 맞춤형 서비스를 제공하기 위해 회원 유형을 선택하고 설문을 작성해 주세요.</p>
-      <button className={`role-card ${userType === '취업준비생' ? 'selected' : ''}`} onClick={() => setUserType('취업준비생')}><GraduationCap size={36}/><b>취업준비생</b><small>맞춤 커리어 로드맵 및 스펙 진단</small></button>
+      <button className={`role-card ${userType === '취업준비생' ? 'selected' : ''}`} onClick={() => setUserType('취업준비생')}><GraduationCap size={36}/><b>취준생</b><small>맞춤 커리어 로드맵 및 스펙 진단</small></button>
       <button className={`role-card ${userType === '합격생 / 현직자' ? 'selected' : ''}`} onClick={() => { setUserType('합격생 / 현직자'); prepareMentorDemoProfile(); }}><BriefcaseBusiness size={36}/><b>합격생 / 현직자</b><small>합격 수기 공유 및 선배 멘토링</small></button>
       <button className="primary-button" disabled={!userType} onClick={() => { if (userType === '합격생 / 현직자') prepareMentorDemoProfile(); setScreen(userType === '취업준비생' ? 'student-survey' : 'mentor-survey'); }}>설문조사 시작하기</button>
     </AuthShell>
@@ -431,9 +422,9 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
   if (screen === 'student-survey' || screen === 'resume-edit') return (
     <AuthShell>
       <div className="survey-screen">
-        <div className="survey-topline">{goBack(screen === 'resume-edit' ? 'home' : 'role')}<span>{screen === 'resume-edit' ? '내 이력서 수정' : '취업준비생 설문조사'}</span><small>{screen === 'resume-edit' ? '내 정보' : '1 / 2'}</small></div>
+        <div className="survey-topline">{goBack(screen === 'resume-edit' ? 'home' : 'role')}<span>{screen === 'resume-edit' ? '내 이력서 수정' : '취준생 설문조사'}</span><small>{screen === 'resume-edit' ? '내 정보' : '1 / 2'}</small></div>
         <div className="survey-progress"><span style={{width:'50%'}}/></div>
-        <h1>{screen === 'resume-edit' ? '내 이력서 수정' : '취업준비생 설문조사'}</h1>
+        <h1>{screen === 'resume-edit' ? '내 이력서 수정' : '취준생 설문조사'}</h1>
         <p className="muted">{screen === 'resume-edit' ? '회원가입 때 작성한 내 이력서 정보만 수정할 수 있어요.' : '맞춤형 커리어 진단을 위해 아래 정보를 입력해 주세요.'}</p>
         {screen !== 'resume-edit' && <label className="field"><span>이력서 첨부 <small>(선택)</small></span><input type="file" accept=".pdf,.doc,.docx"/></label>}
         <Field label="대학교 / 학교" value={form.university} onChange={v => update('university', v)} placeholder="학교명을 입력해 주세요." required />
@@ -559,10 +550,8 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
   if (screen === 'settings') return (
     <AuthShell>
       <div className="screen-heading">{goBack('login')}<h1>설정</h1><p className="muted">CareerNav 이용 환경을 관리하세요.</p></div>
-      <button className="feature-row" onClick={() => { setMemberInfoReturn('settings'); setScreen('member-info'); }}>내 정보<ChevronRight /></button>
-      <button className="feature-row" onClick={() => alert('알림 설정은 다음 개발 단계에서 연결합니다.')}>알림 설정<ChevronRight /></button>
-      <button className="feature-row" onClick={() => alert('개인정보 처리 설정은 다음 개발 단계에서 연결합니다.')}>개인정보 처리<ChevronRight /></button>
-      <button className="feature-row" onClick={() => alert('고객센터 기능은 다음 개발 단계에서 연결합니다.')}>고객센터<ChevronRight /></button>
+      <button className="feature-row" onClick={() => alert('간편 로그인 연동 관리 기능은 다음 개발 단계에서 연결합니다.')}>간편 로그인 연동 관리<ChevronRight /></button>
+      <button className="feature-row" onClick={() => alert('알림 설정 화면은 다음 개발 단계에서 연결합니다.')}>알림 설정<ChevronRight /></button><p className="tiny muted settings-hint">맞춤 채용공고 · 멘토링 및 채팅 · 커뮤니티 활동 · 마케팅 및 혜택 수신 동의</p>
     </AuthShell>
   );
 
@@ -581,7 +570,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
 
   if (screen === 'member-info') return (
     <AuthShell>
-      <div className="screen-heading">{goBack(memberInfoReturn)}<h1>내 정보</h1><p className="muted">내 계정 정보를 확인하고 수정할 수 있습니다.</p></div>
+      <div className="screen-heading">{goBack(memberInfoReturn)}<h1>회원정보관리</h1><p className="muted">내 회원정보를 확인하고 수정할 수 있습니다.</p></div>
       <Field label="아이디" value={form.id} onChange={v => update('id', v)} placeholder="아이디" />
       <Field label="이름" value={form.name} onChange={v => update('name', v)} placeholder="이름" />
       <Field label="휴대폰 번호" value={form.phone} onChange={v => update('phone', v)} placeholder="010-0000-0000" />
@@ -695,7 +684,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
     { label: '공지사항', icon: Megaphone, screen: 'support-notices' },
     { label: '1:1 문의하기', icon: MessageCircle, screen: 'support-inquiry' },
     { label: '문의내역', icon: ListChecks, screen: 'support-history' },
-    { label: '자주 묻는 질문 (FAQ)', icon: CircleHelp, screen: 'support-faq' },
+    { label: '자주 묻는 질문', icon: CircleHelp, screen: 'support-faq' },
     { label: '신고하기', icon: TriangleAlert, screen: 'support-report' },
     { label: '실시간 채팅 상담', icon: Headphones, screen: 'support-chat' },
     { label: '서비스 이용약관', icon: ShieldCheck, screen: 'support-terms' },
@@ -1333,9 +1322,9 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       </section>;
     }
     if (activeTab === 'MY') return <><div className="page-heading my-page-heading"><span className="eyebrow">MY CAREERNAV</span><h1>마이페이지</h1><p>나의 커리어 정보와 활동을 한곳에서 관리하세요.</p></div>
-      <section className="my-dashboard-profile"><div className="my-dashboard-avatar"><UserRound size={25}/></div><div className="my-dashboard-identity"><small>{userType === '합격생 / 현직자' ? '현직자 회원' : '취업준비생 회원'}</small><b>{form.name || (userType === '합격생 / 현직자' ? '이서연' : '회원')} 님</b><span>{form.university || '인덕대학교'}{form.major ? ` · ${form.major}` : ''}</span></div><button onClick={() => { setMemberInfoReturn('home'); setScreen('member-info'); }}>내 정보 수정 <ChevronRight size={15}/></button></section>
+      <section className="my-dashboard-profile"><div className="my-dashboard-avatar"><UserRound size={25}/></div><div className="my-dashboard-identity"><small>{userType === '합격생 / 현직자' ? '현직자 회원' : '취준생 회원'}</small><b>{form.name || (userType === '합격생 / 현직자' ? '이서연' : '회원')} 님</b><span>{form.university || '인덕대학교'}{form.major ? ` · ${form.major}` : ''}</span></div><button onClick={() => { setMemberInfoReturn('home'); setScreen('member-info'); }}>내 정보 수정 <ChevronRight size={15}/></button></section>
       <div className="my-page-section-title"><h2>나의 활동</h2><span>MY ACTIVITY</span></div>
-      <div className="my-activity-grid"><button onClick={() => setScreen('application-status')}><span className="my-activity-icon"><FileText size={19}/></span><b>지원 현황</b><small>지원한 공고 확인</small></button><button onClick={() => setScreen('recent-jobs')}><span className="my-activity-icon"><Eye size={19}/></span><b>최근 본 공고</b><small>관심 공고 다시 보기</small></button><button onClick={() => setActiveTab('이력서')}><span className="my-activity-icon"><FileText size={19}/></span><b>내 이력서</b><small>학력·경험 정보 관리</small></button><button onClick={() => setActiveTab('비용관리')}><span className="my-activity-icon"><Wallet size={19}/></span><b>{userType === '합격생 / 현직자' ? '이직 준비 비용' : '취업 준비 비용'}</b><small>커리어 지출 관리</small></button>{userType === '합격생 / 현직자' && <button onClick={() => setActiveTab('멘토 관리')}><span className="my-activity-icon"><Users size={19}/></span><b>멘토 관리</b><small>신청·일정·멘토링 이력</small></button>}</div>
+      <div className="my-activity-grid"><button onClick={() => setScreen('application-status')}><span className="my-activity-icon"><FileText size={19}/></span><b>지원 현황</b><small>지원한 공고 확인</small></button><button onClick={() => setScreen('recent-jobs')}><span className="my-activity-icon"><Eye size={19}/></span><b>최근 본 공고</b><small>관심 공고 다시 보기</small></button><button onClick={() => setActiveTab('이력서')}><span className="my-activity-icon"><FileText size={19}/></span><b>내 이력서</b><small>학력·경험 정보 관리</small></button>{userType === '합격생 / 현직자' && <button onClick={() => setActiveTab('멘토 관리')}><span className="my-activity-icon"><Users size={19}/></span><b>멘토 관리</b><small>신청·일정·멘토링 이력</small></button>}</div>
       <div className="my-page-section-title"><h2>이벤트 · 혜택</h2><span>EVENT & REWARD</span></div>
       <div className="my-reward-event-list">
         {userType === '합격생 / 현직자' ? <>
@@ -1346,14 +1335,15 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
           <button className="my-reward-event-card" onClick={() => setScreen('events')}><div className="my-reward-event-icon"><Gift size={23}/></div><div className="my-reward-event-copy"><small>AI MOCK INTERVIEW</small><b>AI 모의면접 이벤트</b><span>AI 면접 참여 및 피드백 확인</span></div><ChevronRight size={20}/></button>
         </>}
       </div>
-      <div className="my-page-section-title my-page-account-title"><h2>계정 및 지원</h2><span>ACCOUNT</span></div>
+      <div className="my-page-section-title my-page-account-title"><h2>서비스 관리</h2><span>SERVICE</span></div>
       <button className="feature-row" onClick={() => setScreen('subscription-status')}>구독 현황<ChevronRight/></button>
       <button className="feature-row" onClick={() => setScreen('settings')}>설정<ChevronRight/></button>
       <button className="feature-row" onClick={() => setScreen('support')}>고객센터<ChevronRight/></button>
       <div className="my-account-actions">
         <button onClick={() => setShowLogoutModal(true)}>로그아웃</button>
-        <button onClick={() => alert('회원 탈퇴 기능은 다음 단계에서 연결합니다.')}>탈퇴</button>
+        <button onClick={() => alert('회원 탈퇴 기능은 다음 단계에서 연결합니다.')}>회원탈퇴</button>
       </div>
+      <div className="my-app-version">CareerNav 앱 버전 1.0.0</div>
       {showLogoutModal && <div className="logout-modal-backdrop" role="presentation" onClick={() => setShowLogoutModal(false)}>
         <div className="logout-modal" role="dialog" aria-modal="true" aria-labelledby="logout-title" onClick={e => e.stopPropagation()}>
           <h2 id="logout-title">로그아웃 하시겠습니까?</h2>
@@ -1525,7 +1515,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
           <button onClick={() => alert('채팅방 설정 메뉴입니다.')}><MoreVertical size={19}/></button>
         </div>
         {contactProfile && <div className="chat-student-profile">
-          <div className="chat-student-profile-heading"><div><span className="eyebrow">MENTORING REQUEST</span><b>{userType === '합격생 / 현직자' ? '상담 신청자 프로필' : '멘토 프로필'}</b></div><span className="chat-profile-badge">{userType === '합격생 / 현직자' ? '취업준비생' : '합격자·현직자 멘토'}</span></div>
+          <div className="chat-student-profile-heading"><div><span className="eyebrow">MENTORING REQUEST</span><b>{userType === '합격생 / 현직자' ? '상담 신청자 프로필' : '멘토 프로필'}</b></div><span className="chat-profile-badge">{userType === '합격생 / 현직자' ? '취준생' : '합격자·현직자 멘토'}</span></div>
           <div className="chat-student-profile-main"><div className="chat-student-avatar"><UserRound size={22}/></div><div><b>{contactProfile.name}</b><small>{contactProfile.school} · {contactProfile.grade}</small></div></div>
           <div className="chat-student-profile-grid"><div><small>학점</small><b>{contactProfile.gpa}</b></div><div><small>희망 직무</small><b>{contactProfile.target}</b></div></div>
           <p><b>보유 역량</b> {contactProfile.strengths}</p>
@@ -1545,7 +1535,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         </div>
       </section>;
       return <section className="chat-page">
-        <div className="chat-list-heading"><div><span className="eyebrow">CAREERNAV MESSAGE</span><h1>채팅</h1><p>{userType === '합격생 / 현직자' ? '취업준비생의 질문에 답하고 멘토링 상담을 이어가세요.' : '합격자·현직자 멘토에게 취업 고민을 상담해 보세요.'}</p></div><button className="chat-notice-button" onClick={() => alert('새로운 알림이 없습니다.')}><Bell size={20}/></button></div>
+        <div className="chat-list-heading"><div><span className="eyebrow">CAREERNAV MESSAGE</span><h1>채팅</h1><p>{userType === '합격생 / 현직자' ? '취준생의 질문에 답하고 멘토링 상담을 이어가세요.' : '합격자·현직자 멘토에게 취업 고민을 상담해 보세요.'}</p></div><button className="chat-notice-button" onClick={() => alert('새로운 알림이 없습니다.')}><Bell size={20}/></button></div>
         <div className="chat-search"><Search size={18}/><input placeholder="이름 또는 직무로 검색" value={chatSearch} onChange={e => setChatSearch(e.target.value)}/><button onClick={() => setChatSearch('')}>초기화</button></div>
         <div className="chat-category-tabs">{['전체','즐겨찾기','안 읽음'].map(item => <button key={item} className={chatCategory===item?'active':''} onClick={() => setChatCategory(item)}>{item}</button>)}</div>
         <div className="chat-list-section-title">대화 목록 <span>{visibleRooms.length}</span></div>
@@ -1588,5 +1578,3 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
   );
 }
 ReactDOM.createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
-
-
