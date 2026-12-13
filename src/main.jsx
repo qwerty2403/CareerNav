@@ -728,7 +728,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
           <h3>주요 업무</h3><ul>{(currentJob.responsibilities || ['담당 서비스 및 프로젝트 운영','데이터 분석과 개선 과제 도출','유관 부서 협업 및 성과 관리']).map((x,i)=><li key={i}>{x}</li>)}</ul>
           <h3>자격 요건</h3><ul>{(currentJob.qualifications || ['관련 분야 업무 경험','문제 해결 및 커뮤니케이션 역량']).map((x,i)=><li key={i}>{x}</li>)}</ul>
           <h3>우대 사항</h3><ul>{(currentJob.preferred || ['관련 프로젝트 수행 경험','데이터 분석 도구 활용 경험']).map((x,i)=><li key={i}>{x}</li>)}</ul>
-          {currentJob.applicationUrl ? (
+          {currentJob.sourceName === '잡코리아' ? null : currentJob.applicationUrl ? (
             <a className="primary-button external-apply-button" href={currentJob.applicationUrl} target="_blank" rel="noreferrer">지원하기 <ArrowUpRight size={16}/></a>
           ) : (
             <button className="primary-button" disabled={isApplied} onClick={()=>{setAppliedJobs(prev=>prev.includes(currentJob.id)?prev:[...prev,currentJob.id]);alert('지원이 접수되었습니다. 지원 현황에서 확인할 수 있습니다.');}}>{isApplied?'지원 완료':'지원하기'}</button>
@@ -1005,7 +1005,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
               <JobCard job={job}/>
               <div className="featured-job-footer">
                 <span>{job.sourceName}</span>
-                <a href={job.applicationUrl} target="_blank" rel="noreferrer">지원하기 <ArrowUpRight size={13}/></a>
+                {job.sourceName !== '잡코리아' && <a href={job.applicationUrl} target="_blank" rel="noreferrer">지원하기 <ArrowUpRight size={13}/></a>}
               </div>
             </div>
           ))}
@@ -1420,6 +1420,19 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         setShowCostForm(false);
       };
       const cancelCostEdit = () => { setEditingCostId(null); setShowCostForm(false); };
+      const deleteCostEntry = item => {
+        if (!window.confirm(`'${item.detail}' 지출 내역을 삭제할까요?`)) return;
+        const setter = isProfessional ? setProfessionalCostItems : setCostItems;
+        setter(prev => prev.filter(entry => entry.id !== item.id));
+        if (editingCostId === item.id) {
+          setEditingCostId(null);
+          setShowCostForm(false);
+          setCostDraft(isProfessional
+            ? {category:'포트폴리오 제작',detail:'',date:'2026-12-01',amount:'',group:'이직 준비'}
+            : {category:'교재 구입',detail:'',date:'2026-12-01',amount:''});
+        }
+        if (selectedCostCategory === item.category) setSelectedCostCategory('전체');
+      };
       const professionalCategories = ['포트폴리오 제작','이력서·경력기술서 첨삭','직무 자격증 응시료','이직 컨설팅','면접 준비','면접 교통비','직무 교육·강의','전문 서적 구입','커리어 서비스 이용료','기타'];
       const professionalTotal = professionalCostItems.reduce((sum,x)=>sum+x.amount,0);
       const remainingIncome = Number(professionalMonthlyIncome||0)-professionalTotal;
@@ -1459,11 +1472,11 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
           <div className="professional-income-panel"><div><small>월 실수령액</small><b>{Number(professionalMonthlyIncome||0).toLocaleString()}원</b></div><label>월 실수령액 수정<input type="number" min="0" value={professionalMonthlyIncome} onChange={e=>setProfessionalMonthlyIncome(e.target.value)} placeholder="세후 월급 입력"/></label></div>
           <div className="professional-cost-summary"><article><small>월 실수령액</small><b>{Number(professionalMonthlyIncome||0).toLocaleString()}원</b><span>세후 기준</span></article><article><small>이번 달 경력직 비용</small><b>{professionalTotal.toLocaleString()}원</b><span>이직 준비를 위해 사용한 비용</span></article><article><small>비용 차감 후 잔액</small><b className={remainingIncome<0?'negative':''}>{remainingIncome.toLocaleString()}원</b><span>실수령액 - 경력직 비용</span></article></div>
           <div className="admin-panel professional-career-cost-panel"><h3>경력직 이직 준비 비용</h3><p className="tiny muted">일상적인 생활비나 현재 직장의 일반 업무비가 아니라, 더 나은 커리어로 이동하기 위해 실제로 지출한 비용을 기록합니다.</p><div className="professional-career-category-list">{professionalCategories.map(category=><span key={category}>{category}</span>)}</div></div>
-          {costPieChart}<div className="cost-breakdown-list">{visibleCostItems.map(item=><article className="cost-item-card" key={item.id}><div><b>{item.category}</b><small>{item.detail}</small><time>{item.date}</time></div><strong>{item.amount.toLocaleString()}원</strong><button type="button" className="cost-edit-button" onClick={()=>beginCostEdit(item)}>수정</button></article>)}{!visibleCostItems.length&&<p className="empty-card">{selectedCostCategory === '전체' ? '등록된 경력직 비용이 없습니다.' : `${selectedCostCategory} 항목의 지출 내역이 없습니다.`}</p>}</div>
+          {costPieChart}<div className="cost-breakdown-list">{visibleCostItems.map(item=><article className="cost-item-card" key={item.id}><div><b>{item.category}</b><small>{item.detail}</small><time>{item.date}</time></div><strong>{item.amount.toLocaleString()}원</strong><button type="button" className="cost-edit-button" onClick={()=>beginCostEdit(item)}>수정</button><button type="button" className="cost-delete-button" onClick={()=>deleteCostEntry(item)}>삭제</button></article>)}{!visibleCostItems.length&&<p className="empty-card">{selectedCostCategory === '전체' ? '등록된 경력직 비용이 없습니다.' : `${selectedCostCategory} 항목의 지출 내역이 없습니다.`}</p>}</div>
           <button className="outline-button full" onClick={()=>{setSelectedCostCategory('전체');setEditingCostId(null);setCostDraft({category:'포트폴리오 제작',detail:'',date:'2026-12-01',amount:'',group:'이직 준비'});setShowCostForm(!showCostForm);}}>+ 경력직 비용 추가</button>
           {showCostForm&&<div className="cost-entry-form"><label>비용 항목<select value={costDraft.category} onChange={e=>setCostDraft(prev=>({...prev,category:e.target.value}))}>{professionalCategories.map(x=><option key={x}>{x}</option>)}</select></label><label>상세 내용<input value={costDraft.detail} onChange={e=>setCostDraft(prev=>({...prev,detail:e.target.value}))} placeholder="예: 경력기술서 첨삭, 이직 면접 코칭"/></label><label>날짜<input type="date" value={costDraft.date} onChange={e=>setCostDraft(prev=>({...prev,date:e.target.value}))}/></label><label>금액<input type="number" min="0" value={costDraft.amount} onChange={e=>setCostDraft(prev=>({...prev,amount:e.target.value}))} placeholder="금액"/></label><button className="primary-button" onClick={saveCostEntry}>{editingCostId === null ? '비용 등록' : '수정 저장'}</button><button type="button" className="cost-edit-button" onClick={cancelCostEdit}>취소</button></div>}
         </> : <>
-          <div className="stats-grid"><div><small>등록 지출 합계</small><b>{displayedCostItems.reduce((sum,x)=>sum+x.amount,0).toLocaleString()}원</b></div><div><small>지출 항목</small><b>{displayedCostItems.length}개</b></div></div>{costPieChart}<div className="cost-breakdown-list">{visibleCostItems.map(item=><article className="cost-item-card" key={item.id}><div><b>{item.category}</b><small>{item.detail}</small><time>{item.date}</time></div><strong>{item.amount.toLocaleString()}원</strong><button type="button" className="cost-edit-button" onClick={()=>beginCostEdit(item)}>수정</button></article>)}</div><button className="outline-button full" onClick={()=>{setSelectedCostCategory('전체');setEditingCostId(null);setCostDraft({category:'교재 구입',detail:'',date:'2026-12-01',amount:''});setShowCostForm(!showCostForm);}}>+ 지출 내역 추가</button>{showCostForm&&<div className="cost-entry-form"><label>지출 항목<select value={costDraft.category} onChange={e=>setCostDraft(prev=>({...prev,category:e.target.value}))}>{['자격증 응시료','교재 구입','온라인 강의','교통비','취업 박람회','기타'].map(x=><option key={x}>{x}</option>)}</select></label><label>상세 내용<input value={costDraft.detail} onChange={e=>setCostDraft(prev=>({...prev,detail:e.target.value}))} placeholder="무엇을 결제했나요?"/></label><label>날짜<input type="date" value={costDraft.date} onChange={e=>setCostDraft(prev=>({...prev,date:e.target.value}))}/></label><label>금액<input type="number" min="0" value={costDraft.amount} onChange={e=>setCostDraft(prev=>({...prev,amount:e.target.value}))} placeholder="금액"/></label><button className="primary-button" onClick={saveCostEntry}>{editingCostId === null ? '지출 등록' : '수정 저장'}</button><button type="button" className="cost-edit-button" onClick={cancelCostEdit}>취소</button></div>}
+          <div className="stats-grid"><div><small>등록 지출 합계</small><b>{displayedCostItems.reduce((sum,x)=>sum+x.amount,0).toLocaleString()}원</b></div><div><small>지출 항목</small><b>{displayedCostItems.length}개</b></div></div>{costPieChart}<div className="cost-breakdown-list">{visibleCostItems.map(item=><article className="cost-item-card" key={item.id}><div><b>{item.category}</b><small>{item.detail}</small><time>{item.date}</time></div><strong>{item.amount.toLocaleString()}원</strong><button type="button" className="cost-edit-button" onClick={()=>beginCostEdit(item)}>수정</button><button type="button" className="cost-delete-button" onClick={()=>deleteCostEntry(item)}>삭제</button></article>)}</div><button className="outline-button full" onClick={()=>{setSelectedCostCategory('전체');setEditingCostId(null);setCostDraft({category:'교재 구입',detail:'',date:'2026-12-01',amount:''});setShowCostForm(!showCostForm);}}>+ 지출 내역 추가</button>{showCostForm&&<div className="cost-entry-form"><label>지출 항목<select value={costDraft.category} onChange={e=>setCostDraft(prev=>({...prev,category:e.target.value}))}>{['자격증 응시료','교재 구입','온라인 강의','교통비','취업 박람회','기타'].map(x=><option key={x}>{x}</option>)}</select></label><label>상세 내용<input value={costDraft.detail} onChange={e=>setCostDraft(prev=>({...prev,detail:e.target.value}))} placeholder="무엇을 결제했나요?"/></label><label>날짜<input type="date" value={costDraft.date} onChange={e=>setCostDraft(prev=>({...prev,date:e.target.value}))}/></label><label>금액<input type="number" min="0" value={costDraft.amount} onChange={e=>setCostDraft(prev=>({...prev,amount:e.target.value}))} placeholder="금액"/></label><button className="primary-button" onClick={saveCostEntry}>{editingCostId === null ? '지출 등록' : '수정 저장'}</button><button type="button" className="cost-edit-button" onClick={cancelCostEdit}>취소</button></div>}
         </>}
       </section>;
     }
