@@ -2123,76 +2123,29 @@ button {
 .cost-item-card>div{flex:1 1 100px}
 
 
-/* 채용공고 영역: 강조체와 지원 버튼 없이 기존 레이아웃 유지 */
-.job-card .company-name,
-.job-card .job-info h3,
-.job-card .job-meta b,
-.recent-job-card .company-name,
-.recent-job-card h2,
-.recent-job-card h3,
-.recent-job-card .job-meta b,
-.recent-jobs-heading b { font-weight: 400 !important; }
-
-
-/* 채용공고 출처·플랫폼명 강조체 완화: 기존 배치와 색상은 유지 */
-.job-card .company-name,
+/* 채용공고 외부 플랫폼 출처명 및 지원 링크 숨김 */
 .job-card .job-source,
 .job-card .source-name,
 .job-card .job-platform,
-.job-card strong,
-.job-card b,
-.job-detail-full .company-name,
+.job-card .job-source-label,
+.job-card .job-platform-label,
+.job-card .job-source-badge,
 .job-detail-full .job-source,
 .job-detail-full .source-name,
 .job-detail-full .job-platform,
-.job-detail-full strong,
-.job-detail-full b {
-  font-weight: 400 !important;
-}
-
-
-/* 채용공고의 외부 플랫폼/출처 표시 자체를 숨김 */
-.job-card .job-source,
-.job-card .source-name,
-.job-card .job-platform,
-.job-detail-full .job-source,
-.job-detail-full .source-name,
-.job-detail-full .job-platform,
-.job-source-label,
-.job-platform-label,
-.job-source-badge,
-.job-platform-badge { display: none !important; }
-
-
-/* 채용공고 카드 아래에 노출되는 외부 출처명 및 지원 링크 제거 */
-.job-list a[href*="jobkorea.co.kr"],
-.job-list a[href*="navercorp.com"],
-.job-list a[href*="jobplanet.co.kr"],
-.job-list a[href*="wanted.co.kr"],
-.job-list a[href*="saramin.co.kr"],
-.job-list a[href*="jumpit.co.kr"],
-.job-list a[href*="zighang.com"],
-.job-list [class*="source"],
-.job-list [class*="platform"],
-.job-list [class*="apply"],
-.job-list [class*="external-link"],
-.job-list [class*="recruit-link"],
-.job-card [class*="source"],
-.job-card [class*="platform"],
-.job-card [class*="apply"],
-.job-card [class*="external-link"],
-.job-card [class*="recruit-link"] {
-  display: none !important;
-}
-
-
-/* Remove recruitment-platform source names and external apply links throughout job views. */
-.job-list a[href*="jobkorea"], .job-list a[href*="jobplanet"], .job-list a[href*="navercorp"],
-.job-list a[href*="wanted"], .job-list a[href*="saramin"], .job-list a[href*="jumpit"], .job-list a[href*="zighang"],
-.recent-job-card a[href*="jobkorea"], .recent-job-card a[href*="jobplanet"], .recent-job-card a[href*="navercorp"],
-.recent-job-card a[href*="wanted"], .recent-job-card a[href*="saramin"], .recent-job-card a[href*="jumpit"], .recent-job-card a[href*="zighang"],
-.job-list [class*="source"], .job-list [class*="platform"], .job-list [class*="apply"], .job-list [class*="provider"],
-.recent-job-card [class*="source"], .recent-job-card [class*="platform"], .recent-job-card [class*="apply"], .recent-job-card [class*="provider"],
-.job-detail-full [class*="source"], .job-detail-full [class*="platform"], .job-detail-full [class*="apply"], .job-detail-full [class*="provider"] {
+.job-detail-full .job-source-label,
+.job-detail-full .job-platform-label,
+.job-detail-full .job-source-badge,
+.sponsored-job-unit .job-source,
+.sponsored-job-unit .source-name,
+.sponsored-job-unit .job-platform,
+.sponsored-job-unit .job-source-label,
+.sponsored-job-unit .job-platform-label,
+.sponsored-job-unit .job-source-badge,
+.external-apply-button,
+.sponsored-job-unit a[href*="jobkorea"],
+.sponsored-job-unit a[href*="jobplanet"],
+.sponsored-job-unit a[href*="navercorp"],
+.sponsored-job-unit a[href*="wanted"] {
   display: none !important;
 }
