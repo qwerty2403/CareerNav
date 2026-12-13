@@ -1128,7 +1128,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       </section>;
       return <section className="success-data-page">
         <div className="page-heading"><h1>합격자 데이터</h1><p>합격생의 스펙과 합격 경험을 확인해 보세요.</p></div>
-        <div className="success-filter-tabs" role="group" aria-label="합격자 분야 선택">{['전체','금융권','IT·데이터','공기업'].map(category => <button type="button" key={category} className={successCategory === category ? 'active' : ''} aria-pressed={successCategory === category} onClick={() => { setSelectedSuccessId(null); setSuccessCategory(category); }}>{category}</button>)}</div>
+        <div className="success-filter-tabs" role="group" aria-label="합격자 분야 선택" style={{position:"relative",zIndex:5,pointerEvents:"auto"}}>{['전체','금융권','IT·데이터','공기업'].map(category => <button type="button" key={category} className={successCategory === category ? 'active' : ''} aria-pressed={successCategory === category} onClick={() => { setSelectedSuccessId(null); setSuccessCategory(category); }}>{category}</button>)}</div>
         <div className="success-list-count">{successCategory === '전체' ? '전체' : successCategory} 합격자 <b>{successfulProfiles.filter(profile => successCategory === '전체' || profile.category === successCategory).length}명</b></div>
         <div className="success-profile-list">
           {successfulProfiles.filter(profile => successCategory === '전체' || profile.category === successCategory).map(profile => <button type="button" className="success-profile-card" key={profile.id} onClick={() => setSelectedSuccessId(profile.id)}>
@@ -1438,13 +1438,13 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       });
       const chartGradient = chartTotal ? `conic-gradient(${chartStops.join(', ')})` : '#ececf2';
       const costPieChart = (
-        <section className="cost-pie-panel">
+        <section className="cost-pie-panel" style={{position:"relative",zIndex:1,pointerEvents:"auto"}}>
           <div className="cost-pie-heading"><div><h3>지출 항목별 비율</h3><p>등록한 지출 내역을 기준으로 계산했어요.</p></div><span>{chartEntries.length}개 항목</span></div>
           <div className="cost-pie-content">
             <div className="cost-pie-graphic" role="img" aria-label={`지출 항목별 비율, 총 ${chartTotal.toLocaleString()}원`} style={{width:142,height:142,minWidth:142,minHeight:142,flex:'0 0 142px',position:'relative',display:'grid',placeItems:'center',borderRadius:'50%',background:chartGradient,overflow:'visible'}}>
               <div className="cost-pie-hole" style={{position:'absolute',inset:'27px',width:88,height:88,zIndex:1}}><small>총 지출</small><b>{chartTotal.toLocaleString()}원</b></div>
             </div>
-            <div className="cost-pie-legend">
+            <div className="cost-pie-legend" style={{position:"relative",zIndex:2,pointerEvents:"auto"}}>
               <button type="button" className={`cost-pie-legend-row ${selectedCostCategory === '전체' ? 'active' : ''}`} aria-pressed={selectedCostCategory === '전체'} onClick={() => setSelectedCostCategory('전체')}><i style={{background:'#ececf2'}}/><span>전체 항목</span><b>{chartTotal.toLocaleString()}원</b></button>
               {chartEntries.length ? chartEntries.map(([category,amount],index) => (
                 <button type="button" className={`cost-pie-legend-row ${selectedCostCategory === category ? 'active' : ''}`} aria-pressed={selectedCostCategory === category} onClick={() => setSelectedCostCategory(selectedCostCategory === category ? '전체' : category)} key={category}><i style={{background:chartPalette[index % chartPalette.length]}}/><span>{category}</span><b>{chartTotal ? Math.round(amount/chartTotal*100) : 0}%</b></button>

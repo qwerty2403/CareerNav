@@ -2072,20 +2072,16 @@ button {
 .cost-pie-heading p { margin:0; color:#9aa2b1; font-size:11px; }
 .cost-pie-heading > span { color:#8b83d6; background:#f3f1fc; border-radius:999px; padding:5px 9px; font-size:10px; white-space:nowrap; }
 .cost-pie-content { display:flex; align-items:center; gap:22px; }
-.cost-pie-graphic { position:relative; flex:0 0 142px; width:142px; height:142px; min-width:142px; min-height:142px; display:grid; place-items:center; border-radius:50%; overflow:visible; }
-.cost-pie-svg { display:block; width:142px; height:142px; flex:0 0 142px; }
+.cost-pie-graphic { flex:0 0 142px; width:142px; height:142px; display:grid; place-items:center; border-radius:50%; }
 .cost-pie-hole { width:88px; height:88px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border-radius:50%; background:#fff; }
 .cost-pie-hole small { color:#9aa2b1; font-size:10px; }
 .cost-pie-hole b { max-width:82px; overflow:hidden; color:#596174; font-size:12px; text-overflow:ellipsis; white-space:nowrap; }
 .cost-pie-legend { display:flex; flex:1; flex-direction:column; gap:9px; min-width:0; }
 .cost-pie-legend-row { display:grid; grid-template-columns:9px minmax(0,1fr) auto; align-items:center; gap:7px; color:#737c8d; font-size:11px; }
-.cost-pie-legend-row { width:100%; padding:0; border:0; background:transparent; text-align:left; cursor:pointer; font:inherit; }
-.cost-pie-legend-row.active span { color:#34458f; font-weight:700; }
-.cost-pie-legend-row:focus-visible { outline:2px solid #8b83d6; outline-offset:3px; border-radius:4px; }
 .cost-pie-legend-row i { width:8px; height:8px; border-radius:3px; }
 .cost-pie-legend-row span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .cost-pie-legend-row b { color:#596174; font-size:11px; font-weight:700; }
-@media (max-width:520px) { .cost-pie-content { gap:14px; flex-wrap:wrap; } .cost-pie-graphic { flex:0 0 116px; width:116px; height:116px; min-width:116px; min-height:116px; } .cost-pie-svg { width:116px; height:116px; } .cost-pie-hole { width:74px; height:74px; } .cost-pie-hole b { font-size:10px; } }
+@media (max-width:520px) { .cost-pie-content { gap:14px; } .cost-pie-graphic { flex-basis:116px; width:116px; height:116px; } .cost-pie-hole { width:74px; height:74px; } .cost-pie-hole b { font-size:10px; } }
 
 
 /* Community sorting tabs */
@@ -2110,8 +2106,12 @@ button {
 .chat-room-page{display:flex;flex-direction:column;min-height:0}
 .chat-message-list{min-height:0;flex:1 1 auto}
 
-/* 광고·정산 금액 카드: 두 항목을 동일한 너비로 배치하고 숫자 잘림 방지 */
-.admin-ad-settlement-stats{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
-.admin-ad-settlement-stats article{min-width:0;overflow:visible}
-.admin-ad-settlement-stats article b{display:block;max-width:100%;font-size:clamp(16px,2.4vw,22px);line-height:1.35;white-space:nowrap;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-@media(max-width:360px){.admin-ad-settlement-stats{gap:7px}.admin-ad-settlement-stats article{padding:11px}.admin-ad-settlement-stats article b{font-size:15px;letter-spacing:-.05em}}
+
+/* CareerNav: tab/chart interaction safety overrides */
+.main-content { position: relative; }
+.success-filter-tabs { position: relative; z-index: 20; display: flex; pointer-events: auto; }
+.success-filter-tabs button { position: relative; z-index: 21; pointer-events: auto; touch-action: manipulation; cursor: pointer; }
+.cost-pie-panel { position: relative; z-index: 1; display: block; pointer-events: auto; }
+.cost-pie-content, .cost-pie-legend { position: relative; pointer-events: auto; }
+.cost-pie-legend-row { position: relative; z-index: 2; width: 100%; border: 0; background: transparent; text-align: left; cursor: pointer; pointer-events: auto; touch-action: manipulation; }
+.cost-pie-graphic { flex-shrink: 0; }
