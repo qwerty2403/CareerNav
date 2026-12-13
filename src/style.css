@@ -2121,3 +2121,14 @@ button {
 .cost-delete-button:hover{background:#fff6f7}
 .cost-item-card{flex-wrap:wrap}
 .cost-item-card>div{flex:1 1 100px}
+
+
+/* 채용공고 영역: 강조체와 지원 버튼 없이 기존 레이아웃 유지 */
+.job-card .company-name,
+.job-card .job-info h3,
+.job-card .job-meta b,
+.recent-job-card .company-name,
+.recent-job-card h2,
+.recent-job-card h3,
+.recent-job-card .job-meta b,
+.recent-jobs-heading b { font-weight: 400 !important; }
