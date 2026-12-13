@@ -67,7 +67,6 @@ function App() {
   const [adminAdPeriod, setAdminAdPeriod] = useState('2026.12.01 ~ 2026.12.31');
   const [savedJobs, setSavedJobs] = useState([]);
   const [selectedJob, setSelectedJob] = useState(null);
-  const [appliedJobs, setAppliedJobs] = useState([]);
   const [openedReviewId, setOpenedReviewId] = useState(null);
   const [mentorVerificationStatus, setMentorVerificationStatus] = useState('미제출');
   const [verificationFiles, setVerificationFiles] = useState({employment:null, graduation:null, transcript:null});
@@ -326,13 +325,13 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
   // 2026.12.13 확인한 실제 채용공고 스냅샷. 공고 마감/변경 여부는 지원 페이지에서 재확인.
   const featuredJobs = userType === '합격생 / 현직자'
     ? [
-        { id: 9911, company: '위시스트', title: '[스니핏] 서비스 기획자', location: '서울 관악구', type: '신입-경력 3년', deadline: '상시채용', career: '신입~3년', salary: '공고 확인', description: 'SNS 마케터를 위한 레퍼런스 탐색·수집·활용 서비스의 제품 기획 포지션입니다. 고객 니즈와 데이터를 바탕으로 제품 개선을 진행합니다.', responsibilities: ['고객 의견과 사용자 행동 데이터 분석','서비스 개선 가설 및 실험 기획','요구사항·정책·User Flow 설계','디자인·개발 조직과 협업'], qualifications: ['문제를 구조화하고 근거를 바탕으로 판단할 수 있는 분','데이터를 해석하고 인사이트를 도출할 수 있는 분'], preferred: ['제품팀 협업 및 서비스 출시 경험'], applicationUrl: 'https://www.wanted.co.kr/wd/385611', sourceName: '원티드' },
-        { id: 9912, company: '세이브더칠드런', title: '[서비스기획팀] IT 서비스 기획 담당', location: '서울', type: '경력직·계약직', deadline: 'D-10', career: '3년 이상', salary: '공고 확인', description: '기관 홈페이지와 온라인 채널의 IT 서비스 기획 및 개선 프로젝트를 담당합니다.', responsibilities: ['IT 서비스 구축·개선 프로젝트 관리','요구사항 정의 및 서비스 기획·설계','외부 파트너사 협업 및 관리','Google Analytics 기반 데이터 분석'], qualifications: ['IT 서비스 운영·개선·구축 프로젝트 경험','서비스 기획·설계 및 PM/PL 경험'], preferred: ['생성형 AI 및 Figma·Slack 활용'], applicationUrl: 'https://zighang.com/recruitment/80c14a65-ea91-420c-b4db-1c89fa6ea80e', sourceName: '직행' }
+        { id: 9911, company: '위시스트', title: '[스니핏] 서비스 기획자', location: '서울 관악구', type: '신입-경력 3년', deadline: '상시채용', career: '신입~3년', salary: '공고 확인', description: 'SNS 마케터를 위한 레퍼런스 탐색·수집·활용 서비스의 제품 기획 포지션입니다. 고객 니즈와 데이터를 바탕으로 제품 개선을 진행합니다.', responsibilities: ['고객 의견과 사용자 행동 데이터 분석','서비스 개선 가설 및 실험 기획','요구사항·정책·User Flow 설계','디자인·개발 조직과 협업'], qualifications: ['문제를 구조화하고 근거를 바탕으로 판단할 수 있는 분','데이터를 해석하고 인사이트를 도출할 수 있는 분'], preferred: ['제품팀 협업 및 서비스 출시 경험'] },
+        { id: 9912, company: '세이브더칠드런', title: '[서비스기획팀] IT 서비스 기획 담당', location: '서울', type: '경력직·계약직', deadline: 'D-10', career: '3년 이상', salary: '공고 확인', description: '기관 홈페이지와 온라인 채널의 IT 서비스 기획 및 개선 프로젝트를 담당합니다.', responsibilities: ['IT 서비스 구축·개선 프로젝트 관리','요구사항 정의 및 서비스 기획·설계','외부 파트너사 협업 및 관리','Google Analytics 기반 데이터 분석'], qualifications: ['IT 서비스 운영·개선·구축 프로젝트 경험','서비스 기획·설계 및 PM/PL 경험'], preferred: ['생성형 AI 및 Figma·Slack 활용'] }
       ]
     : [
-        { id: 9901, company: '크림하우스㈜', title: '[2026 하반기] App/Web 서비스 기획자 신입 채용', location: '서울 영등포구', type: '신입·정규직', deadline: '12/31 마감', career: '신입', salary: '회사 내규', description: 'App/Web 서비스 기획자를 모집합니다. 초대졸 이상 지원 가능하며 포트폴리오 제출이 필요합니다.', responsibilities: ['App/Web 서비스 기획 업무'], qualifications: ['신입 지원 가능','초대졸 이상'], preferred: ['엑셀 및 문서작성 역량'], applicationUrl: 'https://www.jobkorea.co.kr/Recruit/GI_Read/50318900', sourceName: '잡코리아' },
-        { id: 9902, company: 'NAVER', title: 'NAVER Global Internship, Summer 2027', location: '공고에서 근무지 확인', type: '신입·인턴', deadline: '2027.01.18 마감', career: '신입', salary: '공고 확인', description: '네이버 공식 채용 페이지에 게시된 2027년 여름 글로벌 인턴십 공고입니다. 모집 직무와 지원 조건은 공식 공고에서 확인해 주세요.', responsibilities: ['모집 직무별 상이'], qualifications: ['세부 지원 자격은 공식 공고 확인'], preferred: [], applicationUrl: 'https://recruit.navercorp.com/rcrt/list.do?lang=ko', sourceName: 'NAVER Careers' },
-        { id: 9903, company: '케이디엘㈜', title: '[2026년] 웹기획 신입사원 채용', location: '서울 영등포구', type: '신입·계약직', deadline: '12/14 마감', career: '신입', salary: '공고 확인', description: '서울 근무 웹기획 신입 채용공고입니다. 계약 형태와 상세 조건은 지원 페이지에서 확인해 주세요.', responsibilities: ['웹기획 관련 업무'], qualifications: ['신입 지원 가능','학력무관'], preferred: [], applicationUrl: 'https://www.jobplanet.co.kr/job/search?posting_ids%5B%5D=1901823', sourceName: '잡플래닛' }
+        { id: 9901, company: '크림하우스㈜', title: '[2026 하반기] App/Web 서비스 기획자 신입 채용', location: '서울 영등포구', type: '신입·정규직', deadline: '12/31 마감', career: '신입', salary: '회사 내규', description: 'App/Web 서비스 기획자를 모집합니다. 초대졸 이상 지원 가능하며 포트폴리오 제출이 필요합니다.', responsibilities: ['App/Web 서비스 기획 업무'], qualifications: ['신입 지원 가능','초대졸 이상'], preferred: ['엑셀 및 문서작성 역량'] },
+        { id: 9902, company: 'NAVER', title: 'NAVER Global Internship, Summer 2027', location: '공고에서 근무지 확인', type: '신입·인턴', deadline: '2027.01.18 마감', career: '신입', salary: '공고 확인', description: '네이버 공식 채용 페이지에 게시된 2027년 여름 글로벌 인턴십 공고입니다. 모집 직무와 지원 조건은 공식 공고에서 확인해 주세요.', responsibilities: ['모집 직무별 상이'], qualifications: ['세부 지원 자격은 공식 공고 확인'], preferred: [] },
+        { id: 9903, company: '케이디엘㈜', title: '[2026년] 웹기획 신입사원 채용', location: '서울 영등포구', type: '신입·계약직', deadline: '12/14 마감', career: '신입', salary: '공고 확인', description: '서울 근무 웹기획 신입 채용공고입니다. 계약 형태와 상세 조건은 지원 페이지에서 확인해 주세요.', responsibilities: ['웹기획 관련 업무'], qualifications: ['신입 지원 가능','학력무관'], preferred: [] }
       ];
   const toggleSave = id => setSavedJobs(prev =>
     prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]
@@ -717,7 +716,6 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
 
   if (screen === 'job-detail') {
     const currentJob = selectedJob || recentViewedJobs[0];
-    const isApplied = currentJob && appliedJobs.includes(currentJob.id);
     return (
       <SupportShell title="채용공고 상세" breadcrumb="채용공고 > 상세" backScreen="home">
         {currentJob ? <article className="recent-job-card job-detail-full">
@@ -728,11 +726,6 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
           <h3>주요 업무</h3><ul>{(currentJob.responsibilities || ['담당 서비스 및 프로젝트 운영','데이터 분석과 개선 과제 도출','유관 부서 협업 및 성과 관리']).map((x,i)=><li key={i}>{x}</li>)}</ul>
           <h3>자격 요건</h3><ul>{(currentJob.qualifications || ['관련 분야 업무 경험','문제 해결 및 커뮤니케이션 역량']).map((x,i)=><li key={i}>{x}</li>)}</ul>
           <h3>우대 사항</h3><ul>{(currentJob.preferred || ['관련 프로젝트 수행 경험','데이터 분석 도구 활용 경험']).map((x,i)=><li key={i}>{x}</li>)}</ul>
-          {currentJob.sourceName === '잡코리아' ? null : currentJob.applicationUrl ? (
-            <a className="primary-button external-apply-button" href={currentJob.applicationUrl} target="_blank" rel="noreferrer">지원하기 <ArrowUpRight size={16}/></a>
-          ) : (
-            <button className="primary-button" disabled={isApplied} onClick={()=>{setAppliedJobs(prev=>prev.includes(currentJob.id)?prev:[...prev,currentJob.id]);alert('지원이 접수되었습니다. 지원 현황에서 확인할 수 있습니다.');}}>{isApplied?'지원 완료':'지원하기'}</button>
-          )}
         </article> : <div className="empty-card">공고 정보를 찾을 수 없습니다.</div>}
       </SupportShell>
     );
@@ -1003,10 +996,6 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
           {featuredJobs.filter(job => !search || `${job.company} ${job.title} ${job.location}`.toLowerCase().includes(search.toLowerCase())).map(job => (
             <div className="featured-job-entry" key={job.id}>
               <JobCard job={job}/>
-              <div className="featured-job-footer">
-                <span>{job.sourceName}</span>
-                {job.sourceName !== '잡코리아' && <a href={job.applicationUrl} target="_blank" rel="noreferrer">지원하기 <ArrowUpRight size={13}/></a>}
-              </div>
             </div>
           ))}
           <p className="sponsored-job-caption">채용 조건과 접수 상태는 기업·채용 플랫폼에 따라 변경될 수 있습니다.</p>
