@@ -2063,3 +2063,45 @@ button {
   font-size: 10px;
   line-height: 1.5;
 }
+
+
+/* 비용관리 지출 비율 원그래프 */
+.cost-pie-panel { margin: 18px 0; padding: 18px; border: 1px solid #eceef4; border-radius: 16px; background: #fff; }
+.cost-pie-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:16px; }
+.cost-pie-heading h3 { margin:0 0 5px; color:#596174; font-size:15px; font-weight:700; }
+.cost-pie-heading p { margin:0; color:#9aa2b1; font-size:11px; }
+.cost-pie-heading > span { color:#8b83d6; background:#f3f1fc; border-radius:999px; padding:5px 9px; font-size:10px; white-space:nowrap; }
+.cost-pie-content { display:flex; align-items:center; gap:22px; }
+.cost-pie-graphic { flex:0 0 142px; width:142px; height:142px; display:grid; place-items:center; border-radius:50%; }
+.cost-pie-hole { width:88px; height:88px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border-radius:50%; background:#fff; }
+.cost-pie-hole small { color:#9aa2b1; font-size:10px; }
+.cost-pie-hole b { max-width:82px; overflow:hidden; color:#596174; font-size:12px; text-overflow:ellipsis; white-space:nowrap; }
+.cost-pie-legend { display:flex; flex:1; flex-direction:column; gap:9px; min-width:0; }
+.cost-pie-legend-row { display:grid; grid-template-columns:9px minmax(0,1fr) auto; align-items:center; gap:7px; color:#737c8d; font-size:11px; }
+.cost-pie-legend-row i { width:8px; height:8px; border-radius:3px; }
+.cost-pie-legend-row span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.cost-pie-legend-row b { color:#596174; font-size:11px; font-weight:700; }
+@media (max-width:520px) { .cost-pie-content { gap:14px; } .cost-pie-graphic { flex-basis:116px; width:116px; height:116px; } .cost-pie-hole { width:74px; height:74px; } .cost-pie-hole b { font-size:10px; } }
+
+
+/* Community sorting tabs */
+.community-sort-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.community-sort-tabs{display:flex;align-items:center;gap:8px}
+.community-sort-tabs button{padding:7px 12px;border:1px solid #e5e8f0;border-radius:999px;background:#fff;color:#858b9b;font-size:11px}
+.community-sort-tabs button.active{border-color:#4d62c9;background:#f0f2ff;color:#34458f;font-weight:700}
+.community-sort-row>span{color:#9299a8;font-size:10px}
+
+/* Keep the mentoring conversation visible; profile details are collapsible */
+.chat-room-page{height:calc(100dvh - 190px);min-height:520px;max-height:900px;overflow:hidden}
+.chat-profile-toggle{display:flex;align-items:center;justify-content:center;gap:6px;align-self:flex-start;padding:7px 11px;border:1px solid #e6e9f1;border-radius:999px;background:#fff;color:#59637a;font-size:11px}
+.chat-student-profile{max-height:210px;overflow-y:auto;flex:0 0 auto}
+.chat-message-list{min-height:180px;overscroll-behavior:contain}
+.chat-compose{flex:0 0 auto;background:#fff}
+@media(max-width:600px){.chat-room-page{height:calc(100dvh - 150px);min-height:420px}.chat-student-profile{max-height:175px}.chat-message-list{min-height:150px}}
+
+
+/* Functional controls for existing expense entries; visual treatment follows current buttons. */
+.cost-edit-button{padding:6px 10px;border:1px solid #e2e6ef;border-radius:8px;background:#fff;color:#59637a;font-size:11px;cursor:pointer}
+.cost-item-card{min-width:0}
+.chat-room-page{display:flex;flex-direction:column;min-height:0}
+.chat-message-list{min-height:0;flex:1 1 auto}
