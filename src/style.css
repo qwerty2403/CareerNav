@@ -2115,3 +2115,9 @@ button {
 .cost-pie-content, .cost-pie-legend { position: relative; pointer-events: auto; }
 .cost-pie-legend-row { position: relative; z-index: 2; width: 100%; border: 0; background: transparent; text-align: left; cursor: pointer; pointer-events: auto; touch-action: manipulation; }
 .cost-pie-graphic { flex-shrink: 0; }
+
+/* Expense delete action: matches existing compact expense controls. */
+.cost-delete-button{padding:6px 10px;border:1px solid #f0d8dc;border-radius:8px;background:#fff;color:#bd5968;font-size:11px;cursor:pointer;white-space:nowrap}
+.cost-delete-button:hover{background:#fff6f7}
+.cost-item-card{flex-wrap:wrap}
+.cost-item-card>div{flex:1 1 100px}
