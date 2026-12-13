@@ -2184,3 +2184,15 @@ button {
 .job-card [class*="recruit-link"] {
   display: none !important;
 }
+
+
+/* Remove recruitment-platform source names and external apply links throughout job views. */
+.job-list a[href*="jobkorea"], .job-list a[href*="jobplanet"], .job-list a[href*="navercorp"],
+.job-list a[href*="wanted"], .job-list a[href*="saramin"], .job-list a[href*="jumpit"], .job-list a[href*="zighang"],
+.recent-job-card a[href*="jobkorea"], .recent-job-card a[href*="jobplanet"], .recent-job-card a[href*="navercorp"],
+.recent-job-card a[href*="wanted"], .recent-job-card a[href*="saramin"], .recent-job-card a[href*="jumpit"], .recent-job-card a[href*="zighang"],
+.job-list [class*="source"], .job-list [class*="platform"], .job-list [class*="apply"], .job-list [class*="provider"],
+.recent-job-card [class*="source"], .recent-job-card [class*="platform"], .recent-job-card [class*="apply"], .recent-job-card [class*="provider"],
+.job-detail-full [class*="source"], .job-detail-full [class*="platform"], .job-detail-full [class*="apply"], .job-detail-full [class*="provider"] {
+  display: none !important;
+}
