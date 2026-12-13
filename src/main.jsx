@@ -86,6 +86,8 @@ function App() {
   const [selectedSpecField, setSelectedSpecField] = useState('');
   const [selectedSpecRole, setSelectedSpecRole] = useState('');
   const [selectedSuccessId, setSelectedSuccessId] = useState(null);
+  const [successCategory, setSuccessCategory] = useState('전체');
+  const [selectedCostCategory, setSelectedCostCategory] = useState('전체');
   const [selectedAiTool, setSelectedAiTool] = useState('');
   const [aiSearchQuery, setAiSearchQuery] = useState('');
   const [aiSearchSubmitted, setAiSearchSubmitted] = useState('');
@@ -102,6 +104,7 @@ function App() {
   const [professionalMonthlyIncome, setProfessionalMonthlyIncome] = useState('3200000');
   const [professionalCostFilter, setProfessionalCostFilter] = useState('전체');
   const [showCostForm, setShowCostForm] = useState(false);
+  const [editingCostId, setEditingCostId] = useState(null);
   const [adminReviewList, setAdminReviewList] = useState([{id:1,name:'이서연',type:'합격자·현직자',docs:'졸업증명서·성적증명서·재직증명서',status:'검토 대기'},{id:2,name:'정우진',type:'취업준비생',docs:'재학증명서·성적증명서',status:'검토 대기'},{id:3,name:'박서연',type:'합격생 / 현직자',docs:'졸업증명서·재직증명서',status:'승인'},{id:4,name:'김도윤',type:'합격생 / 현직자',docs:'졸업증명서·합격증',status:'승인'},{id:5,name:'최유나',type:'합격생 / 현직자',docs:'졸업증명서·재직증명서',status:'승인'},{id:6,name:'한지민',type:'합격생 / 현직자',docs:'졸업증명서·경력증명서',status:'승인'},{id:7,name:'오민재',type:'합격생 / 현직자',docs:'졸업증명서·합격증',status:'승인'},{id:8,name:'윤서진',type:'합격생 / 현직자',docs:'졸업증명서·재직증명서',status:'검토 대기'},{id:9,name:'장현우',type:'합격생 / 현직자',docs:'졸업증명서·합격증',status:'승인'},{id:10,name:'배수빈',type:'합격생 / 현직자',docs:'졸업증명서·재직증명서',status:'승인'}]);
   const adminSuccessProfiles = [
     {id:101,name:'박서연',company:'네이버',role:'서비스 기획',school:'성균관대학교',major:'경영학과',gpa:'4.12 / 4.5',certs:'SQLD, ADsP, 컴퓨터활용능력 1급',activities:'IT 서비스 기획 동아리 운영, 데이터 분석 공모전 우수상',experience:'플랫폼 서비스 기획 인턴 6개월, 사용자 리서치 및 기능 개선 프로젝트',skills:'SQL, Excel, Figma, GA4',story:'사용자 행동 데이터를 분석해 검색 기능 개선안을 제안하고 A/B 테스트 결과를 바탕으로 전환율 개선 프로젝트를 수행했습니다.'},
@@ -155,6 +158,8 @@ function App() {
   const [chatCategory, setChatCategory] = useState('전체');
   const [chatSearch, setChatSearch] = useState('');
   const [chatDraft, setChatDraft] = useState('');
+  const chatMessagesEndRef = useRef(null);
+  const [chatProfileExpanded, setChatProfileExpanded] = useState(false);
   const [chatRooms, setChatRooms] = useState([
     { id: 1, name: '정윤우', role: '금융공기업 | 일반행정 멘토', studentProfile: { name: '김하은', school: '수도권 4년제 경영학과', grade: '졸업예정', gpa: '3.8 / 4.5', target: '금융공기업 일반행정', strengths: '컴퓨터활용능력 1급 · 금융 서포터즈', question: '공공기관 인턴 경험과 NCS 준비 방향' }, preview: '인턴 시절 행정 업무 경험이 궁금해요!', time: '오후 2:41', unread: 2, favorite: true, messages: [
       { id: 1, from: 'them', text: '안녕하세요! 금융공기업 일반행정 직무를 준비하고 계신가요?', time: '오후 2:30' },
@@ -190,8 +195,12 @@ function App() {
       { id: 2, from: 'me', text: '통계 기반 문제 해결력과 보험 상품 구조에 대한 이해를 함께 쌓고, 프로젝트로 보여주는 것을 추천해요.', time: '11.22' }
     ]}
   ]);
+  useEffect(() => {
+    if (chatView === 'room') chatMessagesEndRef.current?.scrollIntoView({ behavior: 'auto', block: 'end' });
+  }, [chatView, selectedChatId, chatRooms, mentorChatRooms]);
   const [communityCategory, setCommunityCategory] = useState('전체');
   const [communityActivity, setCommunityActivity] = useState('게시글');
+  const [communitySort, setCommunitySort] = useState('최신글');
   const [communitySearch, setCommunitySearch] = useState('');
   const [selectedCommunityPostId, setSelectedCommunityPostId] = useState(null);
   const [communityCommentDraft, setCommunityCommentDraft] = useState('');
@@ -210,6 +219,9 @@ function App() {
     ],
     4: [
       { id: 41, author: '첫출근러', role: '신입사원', text: '출근 동선이랑 복장, 필요한 서류를 미리 확인해 두세요!', date: '어제', mine: false, likes: 2 }
+    ],
+    103: [
+      { id: 1031, author: '이서연', role: '취업준비생 · 산업경영공학과', text: '저도 비슷한 활동을 찾아보고 있어요. 실제로 참여해 본 분들의 후기도 궁금합니다!', date: '방금 전', mine: true, likes: 0 }
     ]
   });
   const [showPostEditor, setShowPostEditor] = useState(false);
@@ -217,12 +229,12 @@ function App() {
   const [newPostContent, setNewPostContent] = useState('');
   const [newPostCategory, setNewPostCategory] = useState('취업 Q&A');
   const [communityPosts, setCommunityPosts] = useState([
-    { id: 101, audience: '취준생', category: '취업 Q&A', title: '서비스 기획 포트폴리오, 첫 프로젝트는 어떻게 시작하셨나요?', author: '기획꿈나무', role: '산업경영공학과 · 3학년', date: '20분 전', views: 46, comments: 8, likes: 12, content: '서비스 기획 직무를 준비하고 있는데 아직 실무 경험이 없어서 포트폴리오를 어떻게 시작해야 할지 고민입니다. 기존 서비스를 분석해 개선안을 만드는 방식도 괜찮을까요? 준비하셨던 분들의 조언 부탁드려요!', mine: false, liked: false, saved: false, commented: false },
-    { id: 102, audience: '취준생', category: '스펙·자격증', title: 'SQLD와 ADsP 중 어떤 자격증을 먼저 준비하는 게 좋을까요?', author: '데이터취준생', role: '통계학과 · 졸업예정', date: '1시간 전', views: 82, comments: 14, likes: 9, content: '데이터 분석 직무를 목표로 하고 있습니다. SQL은 기초 문법을 공부한 상태인데 두 자격증의 난이도와 실무 활용도를 비교해 주실 수 있을까요?', mine: false, liked: false, saved: false, commented: false },
-    { id: 103, audience: '취준생', category: '대외활동', title: '기획 직무에 도움이 되는 대외활동이나 공모전 추천해 주세요!', author: '차근차근취업', role: '경영학과 · 2학년', date: '2시간 전', views: 67, comments: 6, likes: 7, content: '기획·마케팅 분야에 관심이 생겨 관련 경험을 쌓고 싶어요. 단순 서포터즈보다 직접 기획하고 결과물을 만들어 볼 수 있는 활동을 찾고 있습니다.', mine: false, liked: false, saved: false, commented: false },
-    { id: 104, audience: '취준생', category: '취업 Q&A', title: '첫 인턴 지원인데 자기소개서 경험 문항이 막막해요', author: '인턴도전중', role: '대학교 4학년', date: '3시간 전', views: 103, comments: 11, likes: 15, content: '직무 관련 인턴 경험은 없고 팀 프로젝트와 교내 활동만 있습니다. 이런 경험도 직무 역량으로 연결해서 작성할 수 있을까요? 실제 작성 팁이 궁금합니다.', mine: false, liked: false, saved: false, commented: false },
-    { id: 105, audience: '취준생', category: '합격 후기', title: '중견기업 서류 합격했어요! 준비 과정 공유합니다', author: '오늘은합격', role: '취준생 · 경영학과', date: '어제', views: 214, comments: 19, likes: 31, content: '직무 경험을 중심으로 프로젝트에서 맡은 역할과 수치로 설명할 수 있는 결과를 정리했어요. 기업별 사업보고서와 채용 공고를 읽고 지원동기를 구체화한 것도 도움이 됐습니다. 궁금한 점은 댓글로 남겨 주세요!', mine: false, liked: false, saved: false, commented: false },
-    { id: 106, audience: '취준생', category: '일상', title: '취업 준비하면서 하루 공부 루틴 어떻게 관리하세요?', author: '꾸준히한걸음', role: '취준생', date: '어제', views: 91, comments: 17, likes: 10, content: '자격증 공부와 포트폴리오, 채용 공고 확인을 병행하다 보니 하루가 금방 지나가네요. 다들 주간 계획표나 스터디를 활용하시나요?', mine: false, liked: false, saved: false, commented: false },
+    { id: 101, audience: '취준생', category: '취업 Q&A', title: '서비스 기획 포트폴리오, 첫 프로젝트는 어떻게 시작하셨나요?', author: '이서연', role: '취업준비생 · 산업경영공학과', date: '20분 전', views: 46, comments: 8, likes: 12, content: '서비스 기획 직무를 준비하고 있는데 아직 실무 경험이 없어서 포트폴리오를 어떻게 시작해야 할지 고민입니다. 기존 서비스를 분석해 개선안을 만드는 방식도 괜찮을까요? 준비하셨던 분들의 조언 부탁드려요!', mine: true, liked: false, saved: false, commented: false },
+    { id: 102, audience: '취준생', category: '스펙·자격증', title: 'SQLD와 ADsP 중 어떤 자격증을 먼저 준비하는 게 좋을까요?', author: '데이터취준생', role: '통계학과 · 졸업예정', date: '1시간 전', views: 82, comments: 14, likes: 9, content: '데이터 분석 직무를 목표로 하고 있습니다. SQL은 기초 문법을 공부한 상태인데 두 자격증의 난이도와 실무 활용도를 비교해 주실 수 있을까요?', mine: false, liked: true, saved: false, commented: false },
+    { id: 103, audience: '취준생', category: '대외활동', title: '기획 직무에 도움이 되는 대외활동이나 공모전 추천해 주세요!', author: '차근차근취업', role: '경영학과 · 2학년', date: '2시간 전', views: 67, comments: 7, likes: 7, content: '기획·마케팅 분야에 관심이 생겨 관련 경험을 쌓고 싶어요. 단순 서포터즈보다 직접 기획하고 결과물을 만들어 볼 수 있는 활동을 찾고 있습니다.', mine: false, liked: false, saved: false, commented: true },
+    { id: 104, audience: '취준생', category: '취업 Q&A', title: '첫 인턴 지원인데 자기소개서 경험 문항이 막막해요', author: '인턴도전중', role: '대학교 4학년', date: '3시간 전', views: 103, comments: 11, likes: 15, content: '직무 관련 인턴 경험은 없고 팀 프로젝트와 교내 활동만 있습니다. 이런 경험도 직무 역량으로 연결해서 작성할 수 있을까요? 실제 작성 팁이 궁금합니다.', mine: false, liked: false, saved: true, commented: false },
+    { id: 105, audience: '취준생', category: '합격 후기', title: '중견기업 서류 합격했어요! 준비 과정 공유합니다', author: '오늘은합격', role: '취준생 · 경영학과', date: '어제', views: 214, comments: 19, likes: 31, content: '직무 경험을 중심으로 프로젝트에서 맡은 역할과 수치로 설명할 수 있는 결과를 정리했어요. 기업별 사업보고서와 채용 공고를 읽고 지원동기를 구체화한 것도 도움이 됐습니다. 궁금한 점은 댓글로 남겨 주세요!', mine: false, liked: true, saved: false, commented: false },
+    { id: 106, audience: '취준생', category: '일상', title: '취업 준비하면서 하루 공부 루틴 어떻게 관리하세요?', author: '꾸준히한걸음', role: '취준생', date: '어제', views: 91, comments: 17, likes: 10, content: '자격증 공부와 포트폴리오, 채용 공고 확인을 병행하다 보니 하루가 금방 지나가네요. 다들 주간 계획표나 스터디를 활용하시나요?', mine: false, liked: false, saved: true, commented: false },
     { id: 1, audience: '현직자', category: '합격 팁', title: '네이버 서비스 기획 직무 면접에서 중요하게 본 점', author: '이서연', role: '현직자 · 네이버 서비스기획팀', date: '3일 전', views: 128, comments: 12, likes: 7, content: '서비스 기획 면접에서는 예쁜 화면보다 어떤 사용자 문제를 발견했고, 어떤 데이터를 근거로 해결안을 선택했는지 설명하는 것이 중요했습니다. 문제 정의 → 가설 → 지표 → 개선안 → 기대 효과 순서로 프로젝트를 정리해 보세요.', mine: false, liked: false, saved: false, commented: false },
     { id: 2, audience: '현직자', category: '합격 팁', title: '데이터 분석 프로젝트를 포트폴리오로 만드는 방법', author: '박서연', role: '현직자 · IT 플랫폼 데이터팀', date: '5일 전', views: 300, comments: 20, likes: 18, content: '분석 도구를 나열하기보다 분석 목적, 데이터 수집·전처리, 핵심 지표, 발견한 인사이트, 실행 가능한 제안까지 연결해 보여주세요.', mine: false, liked: false, saved: true, commented: true },
     { id: 3, audience: '현직자', category: '합격 팁', title: '기획 포트폴리오에 꼭 담아야 할 5가지', author: '최유나', role: '현직자 · 플랫폼 서비스기획', date: '4시간 전', views: 135, comments: 9, likes: 5, content: '프로젝트 배경, 타깃 사용자, 문제 정의, 본인의 기여도, 결과와 회고를 구체적으로 적어야 합니다. 팀 프로젝트라면 본인이 직접 결정하고 실행한 부분을 분리해서 설명하세요.', mine: true, liked: false, saved: false, commented: true },
@@ -717,7 +729,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
           <h3>자격 요건</h3><ul>{(currentJob.qualifications || ['관련 분야 업무 경험','문제 해결 및 커뮤니케이션 역량']).map((x,i)=><li key={i}>{x}</li>)}</ul>
           <h3>우대 사항</h3><ul>{(currentJob.preferred || ['관련 프로젝트 수행 경험','데이터 분석 도구 활용 경험']).map((x,i)=><li key={i}>{x}</li>)}</ul>
           {currentJob.applicationUrl ? (
-            <a className="primary-button external-apply-button" href={currentJob.applicationUrl} target="_blank" rel="noreferrer">공고 원문 확인 및 지원 <ArrowUpRight size={16}/></a>
+            <a className="primary-button external-apply-button" href={currentJob.applicationUrl} target="_blank" rel="noreferrer">지원하기 <ArrowUpRight size={16}/></a>
           ) : (
             <button className="primary-button" disabled={isApplied} onClick={()=>{setAppliedJobs(prev=>prev.includes(currentJob.id)?prev:[...prev,currentJob.id]);alert('지원이 접수되었습니다. 지원 현황에서 확인할 수 있습니다.');}}>{isApplied?'지원 완료':'지원하기'}</button>
           )}
@@ -992,12 +1004,12 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
             <div className="featured-job-entry" key={job.id}>
               <JobCard job={job}/>
               <div className="featured-job-footer">
-                <span>{job.sourceName} · 공고 원문 확인</span>
-                <a href={job.applicationUrl} target="_blank" rel="noreferrer">공고 및 지원 <ArrowUpRight size={13}/></a>
+                <span>{job.sourceName}</span>
+                <a href={job.applicationUrl} target="_blank" rel="noreferrer">지원하기 <ArrowUpRight size={13}/></a>
               </div>
             </div>
           ))}
-          <p className="sponsored-job-caption">공고 내용과 접수 상태는 기업·채용 플랫폼 사정에 따라 변경될 수 있습니다. 지원 전 원문을 확인해 주세요.</p>
+          <p className="sponsored-job-caption">채용 조건과 접수 상태는 기업·채용 플랫폼에 따라 변경될 수 있습니다.</p>
         </section>
         <SectionTitle title={`${userType === '합격생 / 현직자' ? '경력직 추천공고' : '채용공고'} ${filteredJobs.length}건`}/>
         {filteredJobs.map((job, index) => <React.Fragment key={job.id}><JobCard job={job}/>{index === 2 && <PromoAd variant="mentor" onNavigate={setActiveTab}/>}{index === 5 && <PromoAd variant={userType === '합격생 / 현직자' ? 'device' : 'language'} onNavigate={setActiveTab}/>}{index === 7 && <PromoAd variant="resume" onNavigate={setActiveTab}/>}</React.Fragment>)}
@@ -1095,11 +1107,11 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
     }
     if (activeTab === '합격자 데이터') {
       const successfulProfiles = [
-        { id: 1, name: '정윤우', company: '금융공기업', job: '일반행정', match: 99, university: 'I대학교', major: '경영학과', gpa: '4.2 / 4.5', certificates: ['컴퓨터활용능력 1급','한국사능력검정 1급','신용분석사','빅데이터분석기사'], activities: ['금융감독원 대학생 금융교육 서포터즈'], career: '한국자산관리공사 체험형 인턴 16개월 (행정 지원)', story: '대학생 때부터 금융·행정 분야의 경험을 쌓고, 공공기관 인턴 경험과 자격증 준비를 병행해 금융공기업 일반행정 직무에 합격했습니다.' },
-        { id: 2, name: '이지원', company: '증권사', job: '리서치 IB', match: 95, university: 'S대학교', major: '경제학과', gpa: '4.1 / 4.5', certificates: ['투자자산운용사','SQLD'], activities: ['투자대회 수상','기업분석 포트폴리오'], career: '금융 리서치 프로젝트 및 기업분석 경험', story: '투자대회 수상 경험과 기업분석 포트폴리오를 바탕으로 대형 증권사 리서치 직무에 합격했습니다.' },
-        { id: 3, name: '박서준', company: '인터넷은행', job: '데이터 리스크', match: 81, university: 'K대학교', major: '통계학과', gpa: '3.9 / 4.5', certificates: ['SQLD','ADsP','빅데이터분석기사'], activities: ['금융 데이터 분석 프로젝트'], career: '파이썬 기반 데이터 분석 프로젝트', story: '파이썬 프로젝트와 데이터 분석 포트폴리오를 통해 비전공자 한계를 극복하고 핀테크 기업에 합격했습니다.' },
-        { id: 4, name: '최유진', company: '보험사', job: '상품개발·계리', match: 84, university: 'Y대학교', major: '수학과', gpa: '4.0 / 4.5', certificates: ['보험계리사 1차 합격'], activities: ['통계 및 보험 관련 프로젝트'], career: '보험 상품 분석 프로젝트', story: '계리사 1차 합격과 통계 역량을 바탕으로 보험사 본사에 입사했습니다.' },
-        { id: 5, name: '김민수', company: '시중은행', job: '기업금융', match: 74, university: 'H대학교', major: '경영학과', gpa: '3.8 / 4.5', certificates: ['은행FP','신용분석사'], activities: ['금융권 취업 스터디'], career: '은행 관련 직무 프로젝트', story: '무스펙·노인턴에서 시작해 금융 자격증과 직무 준비를 꾸준히 하여 시중은행 기업금융 직무에 합격했습니다.' }
+        { id: 1, category: '공기업', name: '정윤우', company: '금융공기업', job: '일반행정', match: 99, university: 'I대학교', major: '경영학과', gpa: '4.2 / 4.5', certificates: ['컴퓨터활용능력 1급','한국사능력검정 1급','신용분석사','빅데이터분석기사'], activities: ['금융감독원 대학생 금융교육 서포터즈'], career: '한국자산관리공사 체험형 인턴 16개월 (행정 지원)', story: '대학생 때부터 금융·행정 분야의 경험을 쌓고, 공공기관 인턴 경험과 자격증 준비를 병행해 금융공기업 일반행정 직무에 합격했습니다.' },
+        { id: 2, category: '금융권', name: '이지원', company: '증권사', job: '리서치 IB', match: 95, university: 'S대학교', major: '경제학과', gpa: '4.1 / 4.5', certificates: ['투자자산운용사','SQLD'], activities: ['투자대회 수상','기업분석 포트폴리오'], career: '금융 리서치 프로젝트 및 기업분석 경험', story: '투자대회 수상 경험과 기업분석 포트폴리오를 바탕으로 대형 증권사 리서치 직무에 합격했습니다.' },
+        { id: 3, category: 'IT·데이터', name: '박서준', company: '인터넷은행', job: '데이터 리스크', match: 81, university: 'K대학교', major: '통계학과', gpa: '3.9 / 4.5', certificates: ['SQLD','ADsP','빅데이터분석기사'], activities: ['금융 데이터 분석 프로젝트'], career: '파이썬 기반 데이터 분석 프로젝트', story: '파이썬 프로젝트와 데이터 분석 포트폴리오를 통해 비전공자 한계를 극복하고 핀테크 기업에 합격했습니다.' },
+        { id: 4, category: '금융권', name: '최유진', company: '보험사', job: '상품개발·계리', match: 84, university: 'Y대학교', major: '수학과', gpa: '4.0 / 4.5', certificates: ['보험계리사 1차 합격'], activities: ['통계 및 보험 관련 프로젝트'], career: '보험 상품 분석 프로젝트', story: '계리사 1차 합격과 통계 역량을 바탕으로 보험사 본사에 입사했습니다.' },
+        { id: 5, category: '금융권', name: '김민수', company: '시중은행', job: '기업금융', match: 74, university: 'H대학교', major: '경영학과', gpa: '3.8 / 4.5', certificates: ['은행FP','신용분석사'], activities: ['금융권 취업 스터디'], career: '은행 관련 직무 프로젝트', story: '무스펙·노인턴에서 시작해 금융 자격증과 직무 준비를 꾸준히 하여 시중은행 기업금융 직무에 합격했습니다.' }
       ];
       const selectedProfile = successfulProfiles.find(profile => profile.id === selectedSuccessId);
       if (selectedProfile) return <section className="success-data-page">
@@ -1116,10 +1128,10 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       </section>;
       return <section className="success-data-page">
         <div className="page-heading"><h1>합격자 데이터</h1><p>합격생의 스펙과 합격 경험을 확인해 보세요.</p></div>
-        <div className="success-filter-tabs"><button className="active">전체</button><button>금융권</button><button>IT·데이터</button><button>공기업</button></div>
-        <div className="success-list-count">내 프로필과 유사한 합격자 <b>{successfulProfiles.length}명</b></div>
+        <div className="success-filter-tabs" role="group" aria-label="합격자 분야 선택">{['전체','금융권','IT·데이터','공기업'].map(category => <button type="button" key={category} className={successCategory === category ? 'active' : ''} aria-pressed={successCategory === category} onClick={() => { setSelectedSuccessId(null); setSuccessCategory(category); }}>{category}</button>)}</div>
+        <div className="success-list-count">{successCategory === '전체' ? '전체' : successCategory} 합격자 <b>{successfulProfiles.filter(profile => successCategory === '전체' || profile.category === successCategory).length}명</b></div>
         <div className="success-profile-list">
-          {successfulProfiles.map(profile => <button className="success-profile-card" key={profile.id} onClick={() => setSelectedSuccessId(profile.id)}>
+          {successfulProfiles.filter(profile => successCategory === '전체' || profile.category === successCategory).map(profile => <button type="button" className="success-profile-card" key={profile.id} onClick={() => setSelectedSuccessId(profile.id)}>
             <div className="success-card-top"><span>{profile.company} | {profile.job}</span><span className="success-match">{profile.match}% 일치</span></div>
             <div className="success-card-main"><div className="success-profile-avatar"><UserRound size={23}/></div><div><b>{profile.name}</b><small>{profile.university} · {profile.major} · 학점 {profile.gpa}</small></div><ChevronRight size={19}/></div>
             <div className="success-card-tags">{profile.certificates.slice(0,3).map(item => <span key={item}>{item}</span>)}</div>
@@ -1385,27 +1397,73 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         {adminSection==='직무 스펙 DB' && <><div className="admin-section-heading"><h2>직무 스펙 데이터 관리</h2><small>직무별 필수·우대 조건 관리</small></div><label className="admin-field">직무 분야<select><option>사업관리</option><option>경영·회계사무</option><option>금융·보험</option><option>IT·데이터</option><option>마케팅·홍보</option></select></label><label className="admin-field">세부 직무<input defaultValue="서비스 기획"/></label><label className="admin-field">필수 자격 및 역량<textarea rows="3" defaultValue="직무 관련 기초 지식, 문서 작성 및 데이터 분석 능력"/></label><label className="admin-field">우대 자격 및 경험<textarea rows="3" defaultValue="관련 자격증, 인턴 경험, 프로젝트 수행 경험"/></label><button className="primary-button" onClick={()=>alert('시연 화면입니다. 실제 DB 저장은 Supabase 연동이 필요합니다.')}>직무 스펙 저장</button></>}
         {adminSection==='커뮤니티 관리' && <><div className="admin-section-heading"><h2>커뮤니티 게시글·댓글 관리</h2><small>비방, 모욕, 혐오 표현 등 운영정책 위반 콘텐츠를 즉시 조치합니다.</small></div><div className="admin-panel"><h3>게시글 관리</h3>{communityPosts.length===0 && <p className="admin-help">관리할 게시글이 없습니다.</p>}{communityPosts.map(post=><article className="admin-list-card" key={post.id}><div><b>{post.title}</b><small>{post.author} · {post.category} · {post.date}</small><span>{post.content}</span></div><div className="admin-actions"><button onClick={()=>{setCommunityPosts(prev=>prev.filter(x=>x.id!==post.id));setCommunityComments(prev=>{const next={...prev};delete next[post.id];return next;});if(selectedCommunityPostId===post.id)setSelectedCommunityPostId(null);}}>게시글 삭제</button><button className="danger-button" onClick={()=>{setAdminMembers(prev=>prev.map(m=>m.name===post.author?{...m,status:'이용 제한'}:m));setCommunityPosts(prev=>prev.filter(x=>x.id!==post.id));}}>작성자 제재</button></div></article>)}</div><div className="admin-panel"><h3>댓글 관리</h3>{Object.entries(communityComments).flatMap(([postId, comments])=>comments.map(comment=>({...comment,postId:Number(postId)}))).length===0 && <p className="admin-help">관리할 댓글이 없습니다.</p>}{Object.entries(communityComments).flatMap(([postId, comments])=>comments.map(comment=>({...comment,postId:Number(postId)}))).map(comment=><article className="admin-list-card" key={`${comment.postId}-${comment.id}`}><div><b>{comment.text}</b><small>{comment.author} · 게시글 #{comment.postId} · {comment.date}</small></div><div className="admin-actions"><button onClick={()=>setCommunityComments(prev=>({...prev,[comment.postId]:(prev[comment.postId]||[]).filter(x=>x.id!==comment.id)}))}>댓글 삭제</button><button className="danger-button" onClick={()=>{setAdminMembers(prev=>prev.map(m=>m.name===comment.author?{...m,status:'이용 제한'}:m));setCommunityComments(prev=>({...prev,[comment.postId]:(prev[comment.postId]||[]).filter(x=>x.id!==comment.id)}));}}>작성자 제재</button></div></article>)}</div><p className="tiny muted">※ 시연용 즉시 조치 기능입니다. 실제 서비스에서는 서버 권한 검증, 신고 이력 저장, 이의제기 절차 및 Supabase RLS가 필요합니다.</p></>}
         {adminSection==='고객센터·신고' && <><div className="admin-section-heading"><h2>고객센터 및 신고 관리</h2><small>문의 답변과 게시물 신고 확인</small></div><h3 className="admin-subheading">고객 문의</h3>{adminInquiries.map(x=><article className="admin-list-card" key={x.id}><div><b>{x.title}</b><small>{x.writer} · {x.date}</small><span>{x.status}</span></div><button onClick={()=>setAdminInquiries(prev=>prev.map(y=>y.id===x.id?{...y,status:'답변 완료'}:y))}>답변 완료</button></article>)}<h3 className="admin-subheading">신고 접수</h3>{adminReports.map(x=><article className="admin-list-card" key={x.id}><div><b>{x.title}</b><small>{x.writer} · {x.date}</small><span>{x.status}</span></div><button onClick={()=>setAdminReports(prev=>prev.map(y=>y.id===x.id?{...y,status:'처리 완료'}:y))}>처리 완료</button></article>)}</>}
-        {adminSection==='광고·정산' && <><div className="admin-section-heading"><h2>광고 및 정산 관리</h2><small>배너 운영과 결제 현황</small></div><div className="admin-stats-grid"><article><small>이번 달 결제액</small><b>₩1,250,000</b></article><article><small>정산 예정</small><b>₩860,000</b></article></div><div className="admin-panel"><h3>메인 배너 관리</h3><label className="admin-field">배너 문구<input value={adminAdTitle} onChange={e=>setAdminAdTitle(e.target.value)}/></label><label className="admin-field">캠페인 기간<input value={adminAdPeriod} onChange={e=>setAdminAdPeriod(e.target.value)}/></label><button className="primary-button" onClick={()=>alert('배너 설정은 시연 화면에만 반영됩니다.')}>배너 설정 저장</button></div><div className="admin-panel"><h3>정산 내역</h3><div className="admin-task-row"><span>멘토링 결제</span><b>₩560,000</b></div><div className="admin-task-row"><span>프리미엄 구독</span><b>₩690,000</b></div><button className="outline-button full" onClick={()=>alert('실제 결제·정산 시스템 연결이 필요합니다.')}>정산 처리</button></div></>}
+        {adminSection==='광고·정산' && <><div className="admin-section-heading"><h2>광고 및 정산 관리</h2><small>배너 운영과 결제 현황</small></div><div className="admin-stats-grid admin-ad-settlement-stats"><article><small>이번 달 결제액</small><b>₩1,250,000</b></article><article><small>정산 예정</small><b>₩860,000</b></article></div><div className="admin-panel"><h3>메인 배너 관리</h3><label className="admin-field">배너 문구<input value={adminAdTitle} onChange={e=>setAdminAdTitle(e.target.value)}/></label><label className="admin-field">캠페인 기간<input value={adminAdPeriod} onChange={e=>setAdminAdPeriod(e.target.value)}/></label><button className="primary-button" onClick={()=>alert('배너 설정은 시연 화면에만 반영됩니다.')}>배너 설정 저장</button></div><div className="admin-panel"><h3>정산 내역</h3><div className="admin-task-row"><span>멘토링 결제</span><b>₩560,000</b></div><div className="admin-task-row"><span>프리미엄 구독</span><b>₩690,000</b></div><button className="outline-button full" onClick={()=>alert('실제 결제·정산 시스템 연결이 필요합니다.')}>정산 처리</button></div></>}
         <p className="tiny muted">※ 관리자 화면은 현재 시연용 데이터입니다. 실제 관리자 계정 인증, 회원정보 열람, 저장 및 결제 처리는 Supabase Auth·RLS와 서버 권한 검증을 연결해야 합니다.</p>
       </section>;
     }
     if (activeTab === '비용관리') {
       const isProfessional = userType === '합격생 / 현직자';
       const displayedCostItems = isProfessional ? professionalCostItems : costItems;
+      const visibleCostItems = selectedCostCategory === '전체' ? displayedCostItems : displayedCostItems.filter(item => item.category === selectedCostCategory);
+      const beginCostEdit = item => {
+        setEditingCostId(item.id);
+        setCostDraft({category:item.category,detail:item.detail,date:String(item.date).replaceAll('.','-'),amount:String(item.amount),...(item.group ? {group:item.group} : {})});
+        setShowCostForm(true);
+      };
+      const saveCostEntry = () => {
+        if (!costDraft.detail.trim() || Number(costDraft.amount) <= 0) { alert('상세 내용과 금액을 입력해 주세요.'); return; }
+        const setter = isProfessional ? setProfessionalCostItems : setCostItems;
+        const savedItem = {...costDraft,id:editingCostId ?? Date.now(),amount:Number(costDraft.amount),date:costDraft.date.replaceAll('-','.'),...(isProfessional ? {group:'이직 준비'} : {})};
+        setter(prev => editingCostId === null ? [savedItem,...prev] : prev.map(item => item.id === editingCostId ? savedItem : item));
+        setEditingCostId(null);
+        setCostDraft(isProfessional ? {category:'포트폴리오 제작',detail:'',date:'2026-12-01',amount:'',group:'이직 준비'} : {category:'교재 구입',detail:'',date:'2026-12-01',amount:''});
+        setShowCostForm(false);
+      };
+      const cancelCostEdit = () => { setEditingCostId(null); setShowCostForm(false); };
       const professionalCategories = ['포트폴리오 제작','이력서·경력기술서 첨삭','직무 자격증 응시료','이직 컨설팅','면접 준비','면접 교통비','직무 교육·강의','전문 서적 구입','커리어 서비스 이용료','기타'];
       const professionalTotal = professionalCostItems.reduce((sum,x)=>sum+x.amount,0);
       const remainingIncome = Number(professionalMonthlyIncome||0)-professionalTotal;
+      const chartPalette = ['#8b83d6','#a9a2e5','#c2bdf0','#d8d5f7','#9eb6d9','#b7cbdc','#d7c6e8','#c8d8c7'];
+      const categoryTotals = displayedCostItems.reduce((acc,item) => {
+        acc[item.category] = (acc[item.category] || 0) + Number(item.amount || 0);
+        return acc;
+      }, {});
+      const chartEntries = Object.entries(categoryTotals).sort((a,b) => b[1]-a[1]);
+      const chartTotal = chartEntries.reduce((sum,item) => sum + item[1], 0);
+      let chartAngle = 0;
+      const chartStops = chartEntries.map(([category,amount],index) => {
+        const start = chartAngle;
+        chartAngle += chartTotal ? amount / chartTotal * 360 : 0;
+        return `${chartPalette[index % chartPalette.length]} ${start}deg ${chartAngle}deg`;
+      });
+      const chartGradient = chartTotal ? `conic-gradient(${chartStops.join(', ')})` : '#ececf2';
+      const costPieChart = (
+        <section className="cost-pie-panel">
+          <div className="cost-pie-heading"><div><h3>지출 항목별 비율</h3><p>등록한 지출 내역을 기준으로 계산했어요.</p></div><span>{chartEntries.length}개 항목</span></div>
+          <div className="cost-pie-content">
+            <div className="cost-pie-graphic" role="img" aria-label={`지출 항목별 비율, 총 ${chartTotal.toLocaleString()}원`} style={{width:142,height:142,minWidth:142,minHeight:142,flex:'0 0 142px',position:'relative',display:'grid',placeItems:'center',borderRadius:'50%',background:chartGradient,overflow:'visible'}}>
+              <div className="cost-pie-hole" style={{position:'absolute',inset:'27px',width:88,height:88,zIndex:1}}><small>총 지출</small><b>{chartTotal.toLocaleString()}원</b></div>
+            </div>
+            <div className="cost-pie-legend">
+              <button type="button" className={`cost-pie-legend-row ${selectedCostCategory === '전체' ? 'active' : ''}`} aria-pressed={selectedCostCategory === '전체'} onClick={() => setSelectedCostCategory('전체')}><i style={{background:'#ececf2'}}/><span>전체 항목</span><b>{chartTotal.toLocaleString()}원</b></button>
+              {chartEntries.length ? chartEntries.map(([category,amount],index) => (
+                <button type="button" className={`cost-pie-legend-row ${selectedCostCategory === category ? 'active' : ''}`} aria-pressed={selectedCostCategory === category} onClick={() => setSelectedCostCategory(selectedCostCategory === category ? '전체' : category)} key={category}><i style={{background:chartPalette[index % chartPalette.length]}}/><span>{category}</span><b>{chartTotal ? Math.round(amount/chartTotal*100) : 0}%</b></button>
+              )) : <p className="tiny muted">지출을 등록하면 항목별 비율이 표시됩니다.</p>}
+            </div>
+          </div>
+        </section>
+      );
       return <section className="cost-management-page">
         <div className="page-heading"><h1>{isProfessional ? '경력직 비용관리' : '취업 준비 비용관리'}</h1><p>{isProfessional ? '월 실수령액과 경력직 이직 준비에 필요한 비용을 한눈에 관리하세요.' : '이번 달 어떤 항목에 얼마를 사용했는지 확인하세요.'}</p></div>
         {isProfessional ? <>
           <div className="professional-income-panel"><div><small>월 실수령액</small><b>{Number(professionalMonthlyIncome||0).toLocaleString()}원</b></div><label>월 실수령액 수정<input type="number" min="0" value={professionalMonthlyIncome} onChange={e=>setProfessionalMonthlyIncome(e.target.value)} placeholder="세후 월급 입력"/></label></div>
           <div className="professional-cost-summary"><article><small>월 실수령액</small><b>{Number(professionalMonthlyIncome||0).toLocaleString()}원</b><span>세후 기준</span></article><article><small>이번 달 경력직 비용</small><b>{professionalTotal.toLocaleString()}원</b><span>이직 준비를 위해 사용한 비용</span></article><article><small>비용 차감 후 잔액</small><b className={remainingIncome<0?'negative':''}>{remainingIncome.toLocaleString()}원</b><span>실수령액 - 경력직 비용</span></article></div>
           <div className="admin-panel professional-career-cost-panel"><h3>경력직 이직 준비 비용</h3><p className="tiny muted">일상적인 생활비나 현재 직장의 일반 업무비가 아니라, 더 나은 커리어로 이동하기 위해 실제로 지출한 비용을 기록합니다.</p><div className="professional-career-category-list">{professionalCategories.map(category=><span key={category}>{category}</span>)}</div></div>
-          <div className="cost-breakdown-list">{displayedCostItems.map(item=><article className="cost-item-card" key={item.id}><div><b>{item.category}</b><small>{item.detail}</small><time>{item.date}</time></div><strong>{item.amount.toLocaleString()}원</strong></article>)}{!displayedCostItems.length&&<p className="empty-card">등록된 경력직 비용이 없습니다.</p>}</div>
-          <button className="outline-button full" onClick={()=>{setCostDraft({category:'포트폴리오 제작',detail:'',date:'2026-12-01',amount:'',group:'이직 준비'});setShowCostForm(!showCostForm);}}>+ 경력직 비용 추가</button>
-          {showCostForm&&<div className="cost-entry-form"><label>비용 항목<select value={costDraft.category} onChange={e=>setCostDraft(prev=>({...prev,category:e.target.value}))}>{professionalCategories.map(x=><option key={x}>{x}</option>)}</select></label><label>상세 내용<input value={costDraft.detail} onChange={e=>setCostDraft(prev=>({...prev,detail:e.target.value}))} placeholder="예: 경력기술서 첨삭, 이직 면접 코칭"/></label><label>날짜<input type="date" value={costDraft.date} onChange={e=>setCostDraft(prev=>({...prev,date:e.target.value}))}/></label><label>금액<input type="number" min="0" value={costDraft.amount} onChange={e=>setCostDraft(prev=>({...prev,amount:e.target.value}))} placeholder="금액"/></label><button className="primary-button" onClick={()=>{if(!costDraft.detail.trim()||Number(costDraft.amount)<=0){alert('상세 내용과 금액을 입력해 주세요.');return;}setProfessionalCostItems(prev=>[{...costDraft,id:Date.now(),amount:Number(costDraft.amount),group:'이직 준비',date:costDraft.date.replaceAll('-','.')},...prev]);setCostDraft({category:'포트폴리오 제작',detail:'',date:'2026-12-01',amount:'',group:'이직 준비'});setShowCostForm(false);}}>비용 등록</button></div>}
+          {costPieChart}<div className="cost-breakdown-list">{visibleCostItems.map(item=><article className="cost-item-card" key={item.id}><div><b>{item.category}</b><small>{item.detail}</small><time>{item.date}</time></div><strong>{item.amount.toLocaleString()}원</strong><button type="button" className="cost-edit-button" onClick={()=>beginCostEdit(item)}>수정</button></article>)}{!visibleCostItems.length&&<p className="empty-card">{selectedCostCategory === '전체' ? '등록된 경력직 비용이 없습니다.' : `${selectedCostCategory} 항목의 지출 내역이 없습니다.`}</p>}</div>
+          <button className="outline-button full" onClick={()=>{setSelectedCostCategory('전체');setEditingCostId(null);setCostDraft({category:'포트폴리오 제작',detail:'',date:'2026-12-01',amount:'',group:'이직 준비'});setShowCostForm(!showCostForm);}}>+ 경력직 비용 추가</button>
+          {showCostForm&&<div className="cost-entry-form"><label>비용 항목<select value={costDraft.category} onChange={e=>setCostDraft(prev=>({...prev,category:e.target.value}))}>{professionalCategories.map(x=><option key={x}>{x}</option>)}</select></label><label>상세 내용<input value={costDraft.detail} onChange={e=>setCostDraft(prev=>({...prev,detail:e.target.value}))} placeholder="예: 경력기술서 첨삭, 이직 면접 코칭"/></label><label>날짜<input type="date" value={costDraft.date} onChange={e=>setCostDraft(prev=>({...prev,date:e.target.value}))}/></label><label>금액<input type="number" min="0" value={costDraft.amount} onChange={e=>setCostDraft(prev=>({...prev,amount:e.target.value}))} placeholder="금액"/></label><button className="primary-button" onClick={saveCostEntry}>{editingCostId === null ? '비용 등록' : '수정 저장'}</button><button type="button" className="cost-edit-button" onClick={cancelCostEdit}>취소</button></div>}
         </> : <>
-          <div className="stats-grid"><div><small>등록 지출 합계</small><b>{displayedCostItems.reduce((sum,x)=>sum+x.amount,0).toLocaleString()}원</b></div><div><small>지출 항목</small><b>{displayedCostItems.length}개</b></div></div><div className="cost-breakdown-list">{displayedCostItems.map(item=><article className="cost-item-card" key={item.id}><div><b>{item.category}</b><small>{item.detail}</small><time>{item.date}</time></div><strong>{item.amount.toLocaleString()}원</strong></article>)}</div><button className="outline-button full" onClick={()=>setShowCostForm(!showCostForm)}>+ 지출 내역 추가</button>{showCostForm&&<div className="cost-entry-form"><label>지출 항목<select value={costDraft.category} onChange={e=>setCostDraft(prev=>({...prev,category:e.target.value}))}>{['자격증 응시료','교재 구입','온라인 강의','교통비','취업 박람회','기타'].map(x=><option key={x}>{x}</option>)}</select></label><label>상세 내용<input value={costDraft.detail} onChange={e=>setCostDraft(prev=>({...prev,detail:e.target.value}))} placeholder="무엇을 결제했나요?"/></label><label>날짜<input type="date" value={costDraft.date} onChange={e=>setCostDraft(prev=>({...prev,date:e.target.value}))}/></label><label>금액<input type="number" min="0" value={costDraft.amount} onChange={e=>setCostDraft(prev=>({...prev,amount:e.target.value}))} placeholder="금액"/></label><button className="primary-button" onClick={()=>{if(!costDraft.detail.trim()||Number(costDraft.amount)<=0){alert('상세 내용과 금액을 입력해 주세요.');return;}setCostItems(prev=>[...prev,{...costDraft,id:Date.now(),amount:Number(costDraft.amount)}]);setCostDraft({category:'교재 구입',detail:'',date:'2026-12-01',amount:''});setShowCostForm(false);}}>지출 등록</button></div>}
+          <div className="stats-grid"><div><small>등록 지출 합계</small><b>{displayedCostItems.reduce((sum,x)=>sum+x.amount,0).toLocaleString()}원</b></div><div><small>지출 항목</small><b>{displayedCostItems.length}개</b></div></div>{costPieChart}<div className="cost-breakdown-list">{visibleCostItems.map(item=><article className="cost-item-card" key={item.id}><div><b>{item.category}</b><small>{item.detail}</small><time>{item.date}</time></div><strong>{item.amount.toLocaleString()}원</strong><button type="button" className="cost-edit-button" onClick={()=>beginCostEdit(item)}>수정</button></article>)}</div><button className="outline-button full" onClick={()=>{setSelectedCostCategory('전체');setEditingCostId(null);setCostDraft({category:'교재 구입',detail:'',date:'2026-12-01',amount:''});setShowCostForm(!showCostForm);}}>+ 지출 내역 추가</button>{showCostForm&&<div className="cost-entry-form"><label>지출 항목<select value={costDraft.category} onChange={e=>setCostDraft(prev=>({...prev,category:e.target.value}))}>{['자격증 응시료','교재 구입','온라인 강의','교통비','취업 박람회','기타'].map(x=><option key={x}>{x}</option>)}</select></label><label>상세 내용<input value={costDraft.detail} onChange={e=>setCostDraft(prev=>({...prev,detail:e.target.value}))} placeholder="무엇을 결제했나요?"/></label><label>날짜<input type="date" value={costDraft.date} onChange={e=>setCostDraft(prev=>({...prev,date:e.target.value}))}/></label><label>금액<input type="number" min="0" value={costDraft.amount} onChange={e=>setCostDraft(prev=>({...prev,amount:e.target.value}))} placeholder="금액"/></label><button className="primary-button" onClick={saveCostEntry}>{editingCostId === null ? '지출 등록' : '수정 저장'}</button><button type="button" className="cost-edit-button" onClick={cancelCostEdit}>취소</button></div>}
         </>}
       </section>;
     }
@@ -1444,6 +1502,21 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       </div>}</>;
     if (activeTab === '이력서') return <><div className="page-heading"><h1>이력서</h1><p>회원가입 때 작성한 나의 이력서를 확인하고 필요한 내용을 수정할 수 있어요.</p></div><div className="empty-card resume-owner-card resume-entry-card"><FileText size={34}/><b>나의 이력서 보기</b><p>작성한 이력서 전체 내용을 확인하고 수정할 수 있습니다.</p><button className="primary-button" onClick={() => setScreen('resume-view')}>나의 이력서 보기</button></div></>;
     if (activeTab === '커뮤니티') {
+      const currentAudiencePosts = communityPosts.filter(post =>
+        post.audience === (userType === '합격생 / 현직자' ? '현직자' : '취준생')
+      );
+      const myCommentPostIds = new Set(
+        Object.entries(communityComments)
+          .filter(([, comments]) => comments.some(comment => comment.mine))
+          .map(([postId]) => Number(postId))
+      );
+      const communityActivityCounts = {
+        '게시글': currentAudiencePosts.length,
+        '내가 쓴 글': currentAudiencePosts.filter(post => post.mine).length,
+        '댓글 단 글': currentAudiencePosts.filter(post => post.commented || myCommentPostIds.has(post.id)).length,
+        '찜': currentAudiencePosts.filter(post => post.liked).length,
+        '스크랩': currentAudiencePosts.filter(post => post.saved).length
+      };
       const filteredPosts = communityPosts.filter(post => {
         const audienceMatch = post.audience === (userType === '합격생 / 현직자' ? '현직자' : '취준생');
         const categoryMatch = communityCategory === '전체' ||
@@ -1451,13 +1524,16 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
           post.category === communityCategory;
         const activityMatch = communityActivity === '게시글' ||
           (communityActivity === '내가 쓴 글' && post.mine) ||
-          (communityActivity === '댓글 단 글' && post.commented) ||
+          (communityActivity === '댓글 단 글' && (post.commented || myCommentPostIds.has(post.id))) ||
           (communityActivity === '찜' && post.liked) ||
           (communityActivity === '스크랩' && post.saved);
         const query = communitySearch.trim().toLowerCase();
         const searchMatch = !query || `${post.title} ${post.content} ${post.author}`.toLowerCase().includes(query);
         return audienceMatch && categoryMatch && activityMatch && searchMatch;
       });
+      const sortedPosts = [...filteredPosts].sort((a, b) => communitySort === '인기글'
+        ? (b.likes || 0) - (a.likes || 0) || (b.views || 0) - (a.views || 0)
+        : (Number(b.id) || 0) - (Number(a.id) || 0));
 
       const submitPost = () => {
         if (!newPostTitle.trim() || !newPostContent.trim()) {
@@ -1536,7 +1612,9 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
           </div>
           <div className="community-activity-tabs">
             {['게시글','내가 쓴 글','댓글 단 글','찜','스크랩'].map(item =>
-              <button key={item} className={communityActivity === item ? 'active' : ''} onClick={() => setCommunityActivity(item)}>{item}</button>
+              <button key={item} className={communityActivity === item ? 'active' : ''} onClick={() => setCommunityActivity(item)}>
+                {item} <span>({communityActivityCounts[item]})</span>
+              </button>
             )}
           </div>
           <div className="community-search"><Search size={18}/><input placeholder="관심 있는 게시글 검색" value={communitySearch} onChange={e => setCommunitySearch(e.target.value)}/><button onClick={() => setCommunitySearch('')}>초기화</button></div>
@@ -1549,9 +1627,9 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
           <div className="community-category-tabs">
             {(userType === '합격생 / 현직자' ? ['전체','합격 팁','직장생활','커리어'] : ['전체','취업 Q&A','합격 후기','스펙·자격증','대외활동','일상']).map(item => <button key={item} className={communityCategory === item ? 'active' : ''} onClick={() => setCommunityCategory(item)}>{item}</button>)}
           </div>
-          <div className="community-sort-row"><span>최신순</span><button onClick={() => setCommunityPosts(prev => [...prev].sort((a,b) => b.likes-a.likes))}>인기순</button></div>
+          <div className="community-sort-row"><div className="community-sort-tabs">{['최신글','인기글'].map(item => <button key={item} className={communitySort === item ? 'active' : ''} onClick={() => setCommunitySort(item)}>{item}</button>)}</div><span>{communitySort === '인기글' ? '좋아요 많은 순' : '최근 작성 순'}</span></div>
           <div className="community-post-list">
-            {filteredPosts.map(post => <article className="community-post-card community-post-clickable" key={post.id} onClick={() => { setSelectedCommunityPostId(post.id); setCommunityPosts(prev => prev.map(item => item.id === post.id ? { ...item, views: item.views + 1 } : item)); }}>
+            {sortedPosts.map(post => <article className="community-post-card community-post-clickable" key={post.id} onClick={() => { setSelectedCommunityPostId(post.id); setCommunityPosts(prev => prev.map(item => item.id === post.id ? { ...item, views: item.views + 1 } : item)); }}>
               <div className="community-post-top"><span className="community-post-category">{post.category}</span><span className="community-post-date">{post.date}</span></div>
               <h3>{post.title}</h3><p>{post.content}</p><div className="community-post-author">{post.author} {post.role && (post.role.includes('재직 중인 기업') || post.role.includes('현직자')) && <span className="verified-mentor-badge"><CheckCircle2 size={13}/>현직자</span>} <span>· {post.role}</span></div>
               <div className="community-post-actions"><span><Eye size={14}/> {post.views}</span><span><MessageSquare size={14}/> {post.comments}</span>
@@ -1602,19 +1680,23 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
           <button onClick={() => alert('전화 기능은 실제 통신 서비스 연결 후 이용할 수 있습니다.')}><Phone size={18}/></button>
           <button onClick={() => alert('채팅방 설정 메뉴입니다.')}><MoreVertical size={19}/></button>
         </div>
-        {contactProfile && <div className="chat-student-profile">
-          <div className="chat-student-profile-heading"><div><span className="eyebrow">MENTORING REQUEST</span><b>{userType === '합격생 / 현직자' ? '상담 신청자 프로필' : '멘토 프로필'}</b></div><span className="chat-profile-badge">{userType === '합격생 / 현직자' ? '취준생' : '합격자·현직자 멘토'}</span></div>
-          <div className="chat-student-profile-main"><div className="chat-student-avatar"><UserRound size={22}/></div><div><b>{contactProfile.name}</b><small>{contactProfile.school} · {contactProfile.grade}</small></div></div>
-          <div className="chat-student-profile-grid"><div><small>학점</small><b>{contactProfile.gpa}</b></div><div><small>희망 직무</small><b>{contactProfile.target}</b></div></div>
-          <p><b>보유 역량</b> {contactProfile.strengths}</p>
-          <p><b>상담 요청</b> {contactProfile.question}</p>
-        </div>}
+        {contactProfile && <>
+          <button className="chat-profile-toggle" onClick={() => setChatProfileExpanded(prev => !prev)}>{chatProfileExpanded ? '프로필 접기' : '상담 신청자 프로필 보기'} <ChevronDown size={15}/></button>
+          {chatProfileExpanded && <div className="chat-student-profile">
+            <div className="chat-student-profile-heading"><div><span className="eyebrow">MENTORING REQUEST</span><b>{userType === '합격생 / 현직자' ? '상담 신청자 프로필' : '멘토 프로필'}</b></div><span className="chat-profile-badge">{userType === '합격생 / 현직자' ? '취준생' : '합격자·현직자 멘토'}</span></div>
+            <div className="chat-student-profile-main"><div className="chat-student-avatar"><UserRound size={22}/></div><div><b>{contactProfile.name}</b><small>{contactProfile.school} · {contactProfile.grade}</small></div></div>
+            <div className="chat-student-profile-grid"><div><small>학점</small><b>{contactProfile.gpa}</b></div><div><small>희망 직무</small><b>{contactProfile.target}</b></div></div>
+            <p><b>보유 역량</b> {contactProfile.strengths}</p>
+            <p><b>상담 요청</b> {contactProfile.question}</p>
+          </div>}
+        </>}
         <div className="chat-date-divider"><span>오늘</span></div>
         <div className="chat-message-list">
           {selectedRoom.messages.map(message => <div key={message.id} className={`chat-message-row ${message.from === 'me' ? 'mine' : 'theirs'}`}>
             {message.from !== 'me' && <div className="chat-small-avatar"><UserRound size={16}/></div>}
             <div className="chat-message-content"><div className="chat-bubble">{message.text}</div><small>{message.time}</small></div>
           </div>)}
+          <div ref={chatMessagesEndRef} />
         </div>
         <div className="chat-compose">
           <button className="chat-add-button" onClick={() => alert('파일 첨부 기능은 다음 단계에서 연결합니다.')}><Plus size={21}/></button>
