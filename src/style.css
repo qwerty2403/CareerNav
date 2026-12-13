@@ -2123,29 +2123,5 @@ button {
 .cost-item-card>div{flex:1 1 100px}
 
 
-/* 채용공고 외부 플랫폼 출처명 및 지원 링크 숨김 */
-.job-card .job-source,
-.job-card .source-name,
-.job-card .job-platform,
-.job-card .job-source-label,
-.job-card .job-platform-label,
-.job-card .job-source-badge,
-.job-detail-full .job-source,
-.job-detail-full .source-name,
-.job-detail-full .job-platform,
-.job-detail-full .job-source-label,
-.job-detail-full .job-platform-label,
-.job-detail-full .job-source-badge,
-.sponsored-job-unit .job-source,
-.sponsored-job-unit .source-name,
-.sponsored-job-unit .job-platform,
-.sponsored-job-unit .job-source-label,
-.sponsored-job-unit .job-platform-label,
-.sponsored-job-unit .job-source-badge,
-.external-apply-button,
-.sponsored-job-unit a[href*="jobkorea"],
-.sponsored-job-unit a[href*="jobplanet"],
-.sponsored-job-unit a[href*="navercorp"],
-.sponsored-job-unit a[href*="wanted"] {
-  display: none !important;
-}
+/* 채용공고의 외부 플랫폼 출처명 및 외부 지원 링크 제거 */
+.job-card .job-source,.job-card .source-name,.job-card .job-platform,.job-card .job-source-label,.job-card .job-platform-label,.job-card .job-source-badge,.job-card .job-platform-badge,.job-detail-full .job-source,.job-detail-full .source-name,.job-detail-full .job-platform,.job-detail-full .job-source-label,.job-detail-full .job-platform-label,.job-detail-full .job-source-badge,.job-detail-full .job-platform-badge,.job-detail-full .external-apply-button{display:none!important}
