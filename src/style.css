@@ -2132,3 +2132,33 @@ button {
 .recent-job-card h3,
 .recent-job-card .job-meta b,
 .recent-jobs-heading b { font-weight: 400 !important; }
+
+
+/* 채용공고 출처·플랫폼명 강조체 완화: 기존 배치와 색상은 유지 */
+.job-card .company-name,
+.job-card .job-source,
+.job-card .source-name,
+.job-card .job-platform,
+.job-card strong,
+.job-card b,
+.job-detail-full .company-name,
+.job-detail-full .job-source,
+.job-detail-full .source-name,
+.job-detail-full .job-platform,
+.job-detail-full strong,
+.job-detail-full b {
+  font-weight: 400 !important;
+}
+
+
+/* 채용공고의 외부 플랫폼/출처 표시 자체를 숨김 */
+.job-card .job-source,
+.job-card .source-name,
+.job-card .job-platform,
+.job-detail-full .job-source,
+.job-detail-full .source-name,
+.job-detail-full .job-platform,
+.job-source-label,
+.job-platform-label,
+.job-source-badge,
+.job-platform-badge { display: none !important; }
