@@ -2022,3 +2022,44 @@ button {
   line-height: 1.6;
 }
 .notification-save-button { margin-bottom: 24px; }
+
+
+/* 기업 유료 채용공고 광고 슬롯 */
+.sponsored-job-unit {
+  margin: 0 0 20px;
+  padding: 13px 14px 10px;
+  border: 1px solid #e7eaf2;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fbfcff 0%, #f6f7fc 100%);
+}
+.sponsored-job-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 9px 2px;
+}
+.sponsored-job-label > span {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: #e9edf8;
+  color: #6574a7;
+  font-size: 10px;
+  font-weight: 750;
+}
+.sponsored-job-label small {
+  color: #9299a8;
+  font-size: 10px;
+}
+.sponsored-job-unit .job-card {
+  margin: 0;
+  border-color: #edf0f5;
+  background: #fff;
+}
+.sponsored-job-caption {
+  margin: 8px 2px 0;
+  color: #9ba2b0;
+  font-size: 10px;
+  line-height: 1.5;
+}

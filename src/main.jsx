@@ -1,4 +1,4 @@
- import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import {
   Home, Search, Sparkles, FileText, UserRound, Bell, Bookmark,
@@ -7,7 +7,7 @@ import {
   CreditCard, Smartphone, CheckCircle2, Upload, ArrowLeft,
   Megaphone, Headphones, CircleHelp, Gift, TriangleAlert, ShieldCheck,
   ListChecks, Send, Paperclip, ChevronDown, MessageSquareText,
-  Heart, Eye, Plus, MessageSquare, Phone, MoreVertical
+  Heart, Eye, Plus, MessageSquare, Phone, MoreVertical, ArrowUpRight
 } from 'lucide-react';
 import './style.css';
 
@@ -250,9 +250,19 @@ function App() {
   ]);
   const [form, setForm] = useState({
     id: '', name: '', phone: '', birth: '', email: '', password: '',
-    passwordConfirm: '', university: '인덕대학교', major: '산업경영공학과', grade: '', gpa: '',
-    certificates: '', activities: '', volunteering: '', desiredJob: '', desiredCompany: '',
-    motivation: '', goal: '', strength: '', salary: '', currentCompany: '',
+    passwordConfirm: '', university: '인덕대학교', major: '산업경영공학과',
+    grade: '2학년', gpa: '누적 평균 4.01 / 4.5 (3학기 기준) · 직전 학기 4.36 / 4.5',
+    graduation: '2028년 2월 졸업 예정',
+    certificates: '보유 자격증: 추가 확인 후 등록 · 취득 목표: 정보처리산업기사',
+    skills: 'Excel(수업·실습) · Minitab(품질관리 분석 실습) · Python(빅데이터 분석 학습) · 데이터 분석 기초',
+    activities: '한국교통안전공단 AI 청년자문단 팀장: AI 기반 교통안전 서비스 개선 아이디어 제안 및 팀 활동 주도\n다운복지관 대외활동 부회장·총무(1년): 프로그램 기획·운영 및 봉사활동 조율\n교내 일자리센터 근로학생: 취업지원 프로그램 운영 보조, 행사 및 행정 업무 지원\n지역문제해결 메이커톤: 지역 문제 발굴 및 해결 아이디어 기획·팀 프로젝트 참여\n교내 지역사회협력 서포터즈: 지역사회 연계 프로그램 및 홍보 활동\n그룹바이 AI 서포터즈: AI 서비스 관련 콘텐츠·홍보 활동\n빅이슈 코리아 빅터팬 9기: 사회적 이슈 관련 콘텐츠 기획 및 홍보 활동',
+    volunteering: '다운복지관 연계 봉사활동 및 지역사회 프로그램 참여 · 교내외 지역사회 협력 활동',
+    desiredJob: '서비스 기획 · IT/플랫폼 기획 · 데이터 분석',
+    desiredCompany: '서울 소재 중견기업 중심 · IT·플랫폼·AI 산업',
+    motivation: '산업경영공학을 전공하며 데이터와 프로세스를 바탕으로 문제를 분석하고 개선하는 과정에 관심을 갖게 되었습니다. 교내외 프로젝트와 서포터즈, 일자리센터 근로 경험을 통해 다양한 사람들과 협업하고 필요한 정보를 정리해 실행으로 연결하는 역량을 길렀습니다. 앞으로는 사용자 관점과 데이터 분석을 함께 활용하는 IT 서비스 기획자로 성장하고자 합니다.',
+    goal: '단기적으로는 IT·플랫폼 기업의 서비스 기획 또는 데이터 분석 관련 인턴·신입 직무에 도전해 실무 경험을 쌓고 싶습니다. 장기적으로는 데이터와 AI를 활용해 사용자 문제를 해결하는 서비스 기획 전문가로 성장하고, 실무 경험과 함께 학사 학위 취득도 이어가고자 합니다.',
+    strength: '팀장 및 부회장·총무 경험을 통해 일정 조율과 역할 분담, 협업 커뮤니케이션을 경험했습니다. 문제를 구조화하고 필요한 정보를 정리하는 편이며, 부족한 데이터 분석·개발 역량은 수업과 실습, 프로젝트를 통해 꾸준히 보완하고 있습니다.',
+    salary: '', currentCompany: '',
     previousCompany: '', experience: '', mentoring: '예'
   });
 
@@ -301,6 +311,17 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
   }));
   const jobsForMode = userType === '합격생 / 현직자' ? experiencedJobs : jobs;
   const filteredJobs = jobsForMode.filter(job => `${job.company} ${job.title} ${job.location}`.toLowerCase().includes(search.toLowerCase()));
+  // 2026.12.13 확인한 실제 채용공고 스냅샷. 공고 마감/변경 여부는 지원 페이지에서 재확인.
+  const featuredJobs = userType === '합격생 / 현직자'
+    ? [
+        { id: 9911, company: '위시스트', title: '[스니핏] 서비스 기획자', location: '서울 관악구', type: '신입-경력 3년', deadline: '상시채용', career: '신입~3년', salary: '공고 확인', description: 'SNS 마케터를 위한 레퍼런스 탐색·수집·활용 서비스의 제품 기획 포지션입니다. 고객 니즈와 데이터를 바탕으로 제품 개선을 진행합니다.', responsibilities: ['고객 의견과 사용자 행동 데이터 분석','서비스 개선 가설 및 실험 기획','요구사항·정책·User Flow 설계','디자인·개발 조직과 협업'], qualifications: ['문제를 구조화하고 근거를 바탕으로 판단할 수 있는 분','데이터를 해석하고 인사이트를 도출할 수 있는 분'], preferred: ['제품팀 협업 및 서비스 출시 경험'], applicationUrl: 'https://www.wanted.co.kr/wd/385611', sourceName: '원티드' },
+        { id: 9912, company: '세이브더칠드런', title: '[서비스기획팀] IT 서비스 기획 담당', location: '서울', type: '경력직·계약직', deadline: 'D-10', career: '3년 이상', salary: '공고 확인', description: '기관 홈페이지와 온라인 채널의 IT 서비스 기획 및 개선 프로젝트를 담당합니다.', responsibilities: ['IT 서비스 구축·개선 프로젝트 관리','요구사항 정의 및 서비스 기획·설계','외부 파트너사 협업 및 관리','Google Analytics 기반 데이터 분석'], qualifications: ['IT 서비스 운영·개선·구축 프로젝트 경험','서비스 기획·설계 및 PM/PL 경험'], preferred: ['생성형 AI 및 Figma·Slack 활용'], applicationUrl: 'https://zighang.com/recruitment/80c14a65-ea91-420c-b4db-1c89fa6ea80e', sourceName: '직행' }
+      ]
+    : [
+        { id: 9901, company: '크림하우스㈜', title: '[2026 하반기] App/Web 서비스 기획자 신입 채용', location: '서울 영등포구', type: '신입·정규직', deadline: '12/31 마감', career: '신입', salary: '회사 내규', description: 'App/Web 서비스 기획자를 모집합니다. 초대졸 이상 지원 가능하며 포트폴리오 제출이 필요합니다.', responsibilities: ['App/Web 서비스 기획 업무'], qualifications: ['신입 지원 가능','초대졸 이상'], preferred: ['엑셀 및 문서작성 역량'], applicationUrl: 'https://www.jobkorea.co.kr/Recruit/GI_Read/50318900', sourceName: '잡코리아' },
+        { id: 9902, company: 'NAVER', title: 'NAVER Global Internship, Summer 2027', location: '공고에서 근무지 확인', type: '신입·인턴', deadline: '2027.01.18 마감', career: '신입', salary: '공고 확인', description: '네이버 공식 채용 페이지에 게시된 2027년 여름 글로벌 인턴십 공고입니다. 모집 직무와 지원 조건은 공식 공고에서 확인해 주세요.', responsibilities: ['모집 직무별 상이'], qualifications: ['세부 지원 자격은 공식 공고 확인'], preferred: [], applicationUrl: 'https://recruit.navercorp.com/rcrt/list.do?lang=ko', sourceName: 'NAVER Careers' },
+        { id: 9903, company: '케이디엘㈜', title: '[2026년] 웹기획 신입사원 채용', location: '서울 영등포구', type: '신입·계약직', deadline: '12/14 마감', career: '신입', salary: '공고 확인', description: '서울 근무 웹기획 신입 채용공고입니다. 계약 형태와 상세 조건은 지원 페이지에서 확인해 주세요.', responsibilities: ['웹기획 관련 업무'], qualifications: ['신입 지원 가능','학력무관'], preferred: [], applicationUrl: 'https://www.jobplanet.co.kr/job/search?posting_ids%5B%5D=1901823', sourceName: '잡플래닛' }
+      ];
   const toggleSave = id => setSavedJobs(prev =>
     prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]
   );
@@ -434,8 +455,10 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         <Field label="대학교 / 학교" value={form.university} onChange={v => update('university', v)} placeholder="학교명을 입력해 주세요." required />
         <Field label="학과" value={form.major} onChange={v => update('major', v)} placeholder="학과명을 입력해 주세요." required />
         <Field label="학년" value={form.grade} onChange={v => update('grade', v)} placeholder="예: 2학년" required />
-        <Field label="학점 (각 학기별)" value={form.gpa} onChange={v => update('gpa', v)} placeholder="예: 1학기 4.0 / 2학기 4.2" required />
-        <Field label="보유 자격증" value={form.certificates} onChange={v => update('certificates', v)} placeholder="보유 자격증을 입력해 주세요." />
+        <Field label="학점 (누적 / 직전 학기)" value={form.gpa} onChange={v => update('gpa', v)} placeholder="예: 누적 4.0 / 4.5 · 직전 학기 4.2 / 4.5" required />
+        <Field label="졸업 예정" value={form.graduation} onChange={v => update('graduation', v)} placeholder="예: 2028년 2월 졸업 예정" />
+        <Field label="보유 자격증 및 취득 목표" value={form.certificates} onChange={v => update('certificates', v)} placeholder="취득한 자격증과 준비 중인 자격증" />
+        <Field label="보유 역량 및 활용 도구" value={form.skills} onChange={v => update('skills', v)} placeholder="활용 가능한 프로그램과 역량" />
         <Field label="대외활동" value={form.activities} onChange={v => update('activities', v)} placeholder="대외활동 및 프로젝트 경험" />
         <Field label="봉사활동" value={form.volunteering} onChange={v => update('volunteering', v)} placeholder="봉사활동 경험 (없으면 없음)" />
         <Field label="희망 직무" value={form.desiredJob} onChange={v => update('desiredJob', v)} placeholder="희망 직무 또는 아직 모르겠음" required />
@@ -606,9 +629,10 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
     <AuthShell>
       <div className="screen-heading">{goBack('home')}<h1>나의 이력서</h1><p className="muted">회원가입 때 작성한 이력서입니다.</p></div>
       <div className="resume-full-view">
-        <section><h3>기본 학력</h3><p><b>학교</b><span>{form.university || '-'}</span></p><p><b>학과</b><span>{form.major || '-'}</span></p><p><b>학년</b><span>{form.grade || '-'}</span></p><p><b>학점</b><span>{form.gpa || '-'}</span></p></section>
-        <section><h3>역량 및 경험</h3><p><b>자격증</b><span>{form.certificates || '-'}</span></p><p><b>대외활동</b><span>{form.activities || '-'}</span></p><p><b>봉사활동</b><span>{form.volunteering || '-'}</span></p></section>
-        <section><h3>희망 진로</h3><p><b>희망 직무</b><span>{form.desiredJob || '-'}</span></p><p><b>희망 기업</b><span>{form.desiredCompany || '-'}</span></p><p><b>지원 동기</b><span>{form.motivation || '-'}</span></p><p><b>커리어 목표</b><span>{form.goal || '-'}</span></p><p><b>강점</b><span>{form.strength || '-'}</span></p></section>
+        <section><h3>학력 및 학점</h3><p><b>학교</b><span>{form.university || '-'}</span></p><p><b>학과</b><span>{form.major || '-'}</span></p><p><b>학년</b><span>{form.grade || '-'}</span></p><p><b>졸업 예정</b><span>{form.graduation || '-'}</span></p><p><b>학점</b><span>{form.gpa || '-'}</span></p></section>
+        <section><h3>자격증 및 역량</h3><p><b>자격증</b><span>{form.certificates || '-'}</span></p><p><b>보유 역량·도구</b><span>{form.skills || '-'}</span></p></section>
+        <section><h3>대외활동 및 프로젝트</h3><p><b>활동 내역</b><span className="resume-multiline">{form.activities || '-'}</span></p><p><b>봉사활동</b><span className="resume-multiline">{form.volunteering || '-'}</span></p></section>
+        <section><h3>희망 진로 및 자기소개</h3><p><b>희망 직무</b><span>{form.desiredJob || '-'}</span></p><p><b>희망 기업</b><span>{form.desiredCompany || '-'}</span></p><p><b>지원 동기 및 자기소개</b><span className="resume-multiline">{form.motivation || '-'}</span></p><p><b>커리어 목표</b><span className="resume-multiline">{form.goal || '-'}</span></p><p><b>강점 및 보완점</b><span className="resume-multiline">{form.strength || '-'}</span></p></section>
         {userType === '합격생 / 현직자' && <section><h3>재직 및 실무 경력</h3><p><b>재직 기업 및 부서</b><span>{form.currentCompany || '-'}</span></p><p><b>합격 기업 및 직무</b><span>{form.previousCompany || '-'}</span></p><p><b>연봉 (세후)</b><span>{form.salary || '-'}</span></p><p><b>주요 경력 및 실무 경험</b><span>{form.experience || '-'}</span></p></section>}
       </div>
       <button className="primary-button" onClick={() => setScreen('resume-edit')}>이력서 수정</button>
@@ -692,7 +716,11 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
           <h3>주요 업무</h3><ul>{(currentJob.responsibilities || ['담당 서비스 및 프로젝트 운영','데이터 분석과 개선 과제 도출','유관 부서 협업 및 성과 관리']).map((x,i)=><li key={i}>{x}</li>)}</ul>
           <h3>자격 요건</h3><ul>{(currentJob.qualifications || ['관련 분야 업무 경험','문제 해결 및 커뮤니케이션 역량']).map((x,i)=><li key={i}>{x}</li>)}</ul>
           <h3>우대 사항</h3><ul>{(currentJob.preferred || ['관련 프로젝트 수행 경험','데이터 분석 도구 활용 경험']).map((x,i)=><li key={i}>{x}</li>)}</ul>
-          <button className="primary-button" disabled={isApplied} onClick={()=>{setAppliedJobs(prev=>prev.includes(currentJob.id)?prev:[...prev,currentJob.id]);alert('지원이 접수되었습니다. 지원 현황에서 확인할 수 있습니다.');}}>{isApplied?'지원 완료':'지원하기'}</button>
+          {currentJob.applicationUrl ? (
+            <a className="primary-button external-apply-button" href={currentJob.applicationUrl} target="_blank" rel="noreferrer">공고 원문 확인 및 지원 <ArrowUpRight size={16}/></a>
+          ) : (
+            <button className="primary-button" disabled={isApplied} onClick={()=>{setAppliedJobs(prev=>prev.includes(currentJob.id)?prev:[...prev,currentJob.id]);alert('지원이 접수되었습니다. 지원 현황에서 확인할 수 있습니다.');}}>{isApplied?'지원 완료':'지원하기'}</button>
+          )}
         </article> : <div className="empty-card">공고 정보를 찾을 수 없습니다.</div>}
       </SupportShell>
     );
@@ -958,6 +986,19 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         <div className="page-heading"><span className="eyebrow">FIND YOUR JOB</span><h1>{userType === '합격생 / 현직자' ? '경력직 추천공고' : '채용공고'}</h1><p>{userType === '합격생 / 현직자' ? '현재 경력과 직무 경험을 살릴 수 있는 포지션을 확인하세요.' : '조건에 맞는 채용 기회를 찾아보세요.'}</p></div>
         <div className="search-box"><Search size={18}/><input placeholder="기업명, 직무, 지역 검색" value={search} onChange={e => setSearch(e.target.value)}/></div>
         <div className="filter-chips">{(userType === '합격생 / 현직자' ? ['전체','서비스 기획','데이터 분석','사업 기획'] : ['전체','서울','신입','인턴']).map(x => <button key={x} onClick={() => setSearch(x === '전체' ? '' : x)}>{x}</button>)}</div>
+        <section className="sponsored-job-unit">
+          <div className="sponsored-job-label"><span>추천</span><small>실제 기업 채용공고 · 2026.12.13 확인</small></div>
+          {featuredJobs.filter(job => !search || `${job.company} ${job.title} ${job.location}`.toLowerCase().includes(search.toLowerCase())).map(job => (
+            <div className="featured-job-entry" key={job.id}>
+              <JobCard job={job}/>
+              <div className="featured-job-footer">
+                <span>{job.sourceName} · 공고 원문 확인</span>
+                <a href={job.applicationUrl} target="_blank" rel="noreferrer">공고 및 지원 <ArrowUpRight size={13}/></a>
+              </div>
+            </div>
+          ))}
+          <p className="sponsored-job-caption">공고 내용과 접수 상태는 기업·채용 플랫폼 사정에 따라 변경될 수 있습니다. 지원 전 원문을 확인해 주세요.</p>
+        </section>
         <SectionTitle title={`${userType === '합격생 / 현직자' ? '경력직 추천공고' : '채용공고'} ${filteredJobs.length}건`}/>
         {filteredJobs.map((job, index) => <React.Fragment key={job.id}><JobCard job={job}/>{index === 2 && <PromoAd variant="mentor" onNavigate={setActiveTab}/>}{index === 5 && <PromoAd variant={userType === '합격생 / 현직자' ? 'device' : 'language'} onNavigate={setActiveTab}/>}{index === 7 && <PromoAd variant="resume" onNavigate={setActiveTab}/>}</React.Fragment>)}
       </>
