@@ -2162,3 +2162,25 @@ button {
 .job-platform-label,
 .job-source-badge,
 .job-platform-badge { display: none !important; }
+
+
+/* 채용공고 카드 아래에 노출되는 외부 출처명 및 지원 링크 제거 */
+.job-list a[href*="jobkorea.co.kr"],
+.job-list a[href*="navercorp.com"],
+.job-list a[href*="jobplanet.co.kr"],
+.job-list a[href*="wanted.co.kr"],
+.job-list a[href*="saramin.co.kr"],
+.job-list a[href*="jumpit.co.kr"],
+.job-list a[href*="zighang.com"],
+.job-list [class*="source"],
+.job-list [class*="platform"],
+.job-list [class*="apply"],
+.job-list [class*="external-link"],
+.job-list [class*="recruit-link"],
+.job-card [class*="source"],
+.job-card [class*="platform"],
+.job-card [class*="apply"],
+.job-card [class*="external-link"],
+.job-card [class*="recruit-link"] {
+  display: none !important;
+}
