@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+ import React, { useEffect, useRef, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import {
   Home, Search, Sparkles, FileText, UserRound, Bell, Bookmark,
@@ -73,6 +73,9 @@ function App() {
   const [verificationFiles, setVerificationFiles] = useState({employment:null, graduation:null, transcript:null});
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [linkedLoginProviders, setLinkedLoginProviders] = useState({ kakao: false, google: false, naver: false, apple: false });
+  const [notificationSettings, setNotificationSettings] = useState({
+    jobAlerts: true, mentoringChat: true, community: true, marketing: false
+  });
   const [memberInfoReturn, setMemberInfoReturn] = useState('settings');
   const [applicationFilter, setApplicationFilter] = useState('전체');
   const [recentViewedJobs, setRecentViewedJobs] = useState([
@@ -552,7 +555,37 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
     <AuthShell>
       <div className="screen-heading">{goBack('login')}<h1>설정</h1><p className="muted">CareerNav 이용 환경을 관리하세요.</p></div>
       <button className="feature-row" onClick={() => setScreen('easy-login')}>간편 로그인 연동 관리<ChevronRight /></button>
-      <button className="feature-row" onClick={() => alert('알림 설정 화면은 다음 개발 단계에서 연결합니다.')}>알림 설정<ChevronRight /></button><p className="tiny muted settings-hint">맞춤 채용공고 · 멘토링 및 채팅 · 커뮤니티 활동 · 마케팅 및 혜택 수신 동의</p>
+      <button className="feature-row" onClick={() => setScreen('notification-settings')}>알림 설정<ChevronRight /></button><p className="tiny muted settings-hint">맞춤 채용공고 · 멘토링 및 채팅 · 커뮤니티 활동 · 마케팅 및 혜택 수신 동의</p>
+    </AuthShell>
+  );
+
+  if (screen === 'notification-settings') return (
+    <AuthShell>
+      <div className="screen-heading">{goBack('settings')}<h1>알림 설정</h1><p className="muted">받고 싶은 알림을 선택할 수 있어요.</p></div>
+      <div className="notification-settings-card">
+        <div className="notification-settings-group">
+          <div className="notification-settings-heading"><b>서비스 알림</b><span>CareerNav 이용에 필요한 소식을 알려드려요.</span></div>
+          {[
+            {key:'jobAlerts', title:'맞춤 채용공고 알림', desc:'관심 직무와 조건에 맞는 새로운 채용공고'},
+            {key:'mentoringChat', title:'멘토링 및 채팅 알림', desc:'멘토링 신청·수락·일정 변경 및 새 메시지'},
+            {key:'community', title:'커뮤니티 활동 및 댓글 알림', desc:'내 게시글의 댓글, 답글 및 커뮤니티 소식'}
+          ].map(item => (
+            <div className="notification-setting-row" key={item.key}>
+              <div className="notification-setting-copy"><b>{item.title}</b><span>{item.desc}</span></div>
+              <button type="button" role="switch" aria-checked={notificationSettings[item.key]} className={`notification-switch ${notificationSettings[item.key] ? 'is-on' : ''}`} onClick={() => setNotificationSettings(prev => ({...prev, [item.key]:!prev[item.key]}))}><span /></button>
+            </div>
+          ))}
+        </div>
+        <div className="notification-settings-group marketing-group">
+          <div className="notification-settings-heading"><b>혜택 및 마케팅 알림</b><span>이벤트와 프로모션 소식을 받아보세요.</span></div>
+          <div className="notification-setting-row">
+            <div className="notification-setting-copy"><b>마케팅 및 혜택 수신 동의</b><span>이벤트, 할인, 서비스 혜택 및 신규 기능 안내</span></div>
+            <button type="button" role="switch" aria-checked={notificationSettings.marketing} className={`notification-switch ${notificationSettings.marketing ? 'is-on' : ''}`} onClick={() => setNotificationSettings(prev => ({...prev, marketing:!prev.marketing}))}><span /></button>
+          </div>
+          <p className="notification-marketing-note">마케팅 알림은 선택 항목이며, 동의 여부는 서비스 이용에 영향을 주지 않습니다.</p>
+        </div>
+      </div>
+      <button className="primary-button notification-save-button" onClick={() => setScreen('settings')}>설정 완료</button>
     </AuthShell>
   );
 
@@ -566,7 +599,6 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
           <button className={linkedLoginProviders[provider.key] ? 'outline-button' : 'primary-button'} style={{minWidth:88,padding:'9px 12px'}} onClick={() => setLinkedLoginProviders(prev => ({...prev,[provider.key]:!prev[provider.key]}))}>{linkedLoginProviders[provider.key] ? '연동 해제' : '연동하기'}</button>
         </div>
       ))}
-      <p className="tiny muted">현재 버튼은 화면 시연용 연동 상태를 변경합니다. 실제 소셜 계정 인증 및 연동은 Supabase Auth의 각 제공자 설정, Client ID/Secret 및 Redirect URL 등록이 필요합니다.</p>
     </AuthShell>
   );
 
@@ -915,7 +947,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
     ? [{ name: '관리자', icon: ShieldCheck }]
     : [
         { name: '홈', icon: Home }, { name: '채팅', icon: MessageCircle },
-        { name: '이벤트', icon: Gift }, { name: '커뮤니티', icon: Users }, { name: '이력서', icon: FileText },
+        { name: '커뮤니티', icon: Users }, { name: '이력서', icon: FileText },
         ...(userType === '합격생 / 현직자' ? [{ name: '멘토 관리', icon: BriefcaseBusiness }] : []),
         { name: 'MY', icon: UserRound }
       ];
@@ -1358,7 +1390,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
         <button onClick={() => setShowLogoutModal(true)}>로그아웃</button>
         <button onClick={() => alert('회원 탈퇴 기능은 다음 단계에서 연결합니다.')}>회원탈퇴</button>
       </div>
-      <div className="my-app-version">CareerNav 앱 버전 1.0.0</div>
+      <div className="my-app-version"><span>앱 버전</span><b>v1.0.0</b></div>
       {showLogoutModal && <div className="logout-modal-backdrop" role="presentation" onClick={() => setShowLogoutModal(false)}>
         <div className="logout-modal" role="dialog" aria-modal="true" aria-labelledby="logout-title" onClick={e => e.stopPropagation()}>
           <h2 id="logout-title">로그아웃 하시겠습니까?</h2>
