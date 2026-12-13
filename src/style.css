@@ -2072,7 +2072,8 @@ button {
 .cost-pie-heading p { margin:0; color:#9aa2b1; font-size:11px; }
 .cost-pie-heading > span { color:#8b83d6; background:#f3f1fc; border-radius:999px; padding:5px 9px; font-size:10px; white-space:nowrap; }
 .cost-pie-content { display:flex; align-items:center; gap:22px; }
-.cost-pie-graphic { flex:0 0 142px; width:142px; height:142px; display:grid; place-items:center; border-radius:50%; }
+.cost-pie-graphic { position:relative; flex:0 0 142px; width:142px; height:142px; min-width:142px; min-height:142px; display:grid; place-items:center; border-radius:50%; overflow:visible; }
+.cost-pie-svg { display:block; width:142px; height:142px; flex:0 0 142px; }
 .cost-pie-hole { width:88px; height:88px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border-radius:50%; background:#fff; }
 .cost-pie-hole small { color:#9aa2b1; font-size:10px; }
 .cost-pie-hole b { max-width:82px; overflow:hidden; color:#596174; font-size:12px; text-overflow:ellipsis; white-space:nowrap; }
@@ -2084,7 +2085,7 @@ button {
 .cost-pie-legend-row i { width:8px; height:8px; border-radius:3px; }
 .cost-pie-legend-row span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .cost-pie-legend-row b { color:#596174; font-size:11px; font-weight:700; }
-@media (max-width:520px) { .cost-pie-content { gap:14px; } .cost-pie-graphic { flex-basis:116px; width:116px; height:116px; } .cost-pie-hole { width:74px; height:74px; } .cost-pie-hole b { font-size:10px; } }
+@media (max-width:520px) { .cost-pie-content { gap:14px; flex-wrap:wrap; } .cost-pie-graphic { flex:0 0 116px; width:116px; height:116px; min-width:116px; min-height:116px; } .cost-pie-svg { width:116px; height:116px; } .cost-pie-hole { width:74px; height:74px; } .cost-pie-hole b { font-size:10px; } }
 
 
 /* Community sorting tabs */
