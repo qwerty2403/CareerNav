@@ -2125,3 +2125,50 @@ button {
 
 /* 채용공고의 외부 플랫폼 출처명 및 외부 지원 링크 제거 */
 .job-card .job-source,.job-card .source-name,.job-card .job-platform,.job-card .job-source-label,.job-card .job-platform-label,.job-card .job-source-badge,.job-card .job-platform-badge,.job-detail-full .job-source,.job-detail-full .source-name,.job-detail-full .job-platform,.job-detail-full .job-source-label,.job-detail-full .job-platform-label,.job-detail-full .job-source-badge,.job-detail-full .job-platform-badge,.job-detail-full .external-apply-button{display:none!important}
+
+/* 멘토링 일정 수정 입력 영역 */
+.mentor-schedule-edit-form{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:12px;margin-top:8px;background:#f7f8fc;border:1px solid #e8eaf2;border-radius:10px;box-sizing:border-box}
+.mentor-schedule-edit-form label{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:10px;font-weight:700;color:#626a80}
+.mentor-schedule-edit-form input{width:100%;min-width:0;box-sizing:border-box;padding:9px;border:1px solid #dfe3ed;border-radius:7px;background:#fff;color:#34394d;font:inherit;font-size:11px}
+.mentor-schedule-edit-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:7px}
+@media(max-width:600px){.mentor-schedule-edit-form{grid-template-columns:1fr}.mentor-schedule-edit-actions{grid-column:auto}.mentor-calendar-event{flex-wrap:wrap}.mentor-calendar-event .mentor-schedule-edit-form{flex-basis:100%}}
+
+
+/* 관리자 > 광고·정산: 금액이 카드 폭에서 잘리지 않도록 반응형 처리 */
+.admin-ad-settlement-stats{
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  width:100%;
+  min-width:0;
+  gap:10px;
+}
+.admin-ad-settlement-stats article{
+  box-sizing:border-box;
+  min-width:0 !important;
+  max-width:100%;
+  overflow:visible !important;
+  padding:clamp(10px,3vw,15px);
+}
+.admin-ad-settlement-stats article small{
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.admin-ad-settlement-stats article b{
+  display:block;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+  font-size:clamp(13px,4.2vw,22px) !important;
+  line-height:1.35;
+  letter-spacing:-0.055em;
+  white-space:nowrap;
+  overflow:visible !important;
+  text-overflow:clip;
+  font-variant-numeric:tabular-nums;
+}
+@media(max-width:380px){
+  .admin-ad-settlement-stats{gap:7px}
+  .admin-ad-settlement-stats article{padding:9px 7px}
+  .admin-ad-settlement-stats article b{font-size:clamp(12px,3.8vw,15px) !important;letter-spacing:-0.06em}
+}
