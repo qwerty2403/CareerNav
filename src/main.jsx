@@ -1,3 +1,11 @@
+
+
+
+
+
+
+
+
 import React, { useEffect, useRef, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import {
@@ -72,6 +80,7 @@ function App() {
   const [mentorVerificationStatus, setMentorVerificationStatus] = useState('미제출');
   const [verificationFiles, setVerificationFiles] = useState({employment:null, graduation:null, transcript:null});
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [showDeleteAccountModal, setShowDeleteAccountModal] = useState(false);
   const [linkedLoginProviders, setLinkedLoginProviders] = useState({ kakao: false, google: false, naver: false, apple: false });
   const [notificationSettings, setNotificationSettings] = useState({
     jobAlerts: true, mentoringChat: true, community: true, marketing: false
@@ -282,6 +291,25 @@ function App() {
   });
 
 const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
+
+  // 현재 프로젝트는 데모 화면이며 실제 인증 서버와 연결되어 있지 않습니다.
+  // 아래 처리는 현재 화면의 데모 회원 정보를 초기화하고 로그인 화면으로 이동합니다.
+  const handleDemoAccountDeletion = () => {
+    setShowDeleteAccountModal(false);
+    setShowLogoutModal(false);
+    setForm(prev => ({
+      ...prev,
+      id: '', name: '', phone: '', birth: '', email: '', password: '', passwordConfirm: ''
+    }));
+    setUserType('');
+    setPlan('Free');
+    setMentorVerificationStatus('미제출');
+    setVerificationFiles({ employment: null, graduation: null, transcript: null });
+    setActiveTab('홈');
+    setScreen('login');
+    alert('데모 회원 탈퇴가 처리되었습니다. 로그인 화면으로 이동합니다.');
+  };
+
   const updateVerificationFile = (key, file) => setVerificationFiles(prev => ({...prev, [key]: file || null}));
   const prepareMentorDemoProfile = () => setForm(prev => ({
     ...prev,
@@ -1494,7 +1522,7 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
       <button className="feature-row" onClick={() => setScreen('support')}>고객센터<ChevronRight/></button>
       <div className="my-account-actions">
         <button onClick={() => setShowLogoutModal(true)}>로그아웃</button>
-        <button onClick={() => alert('회원 탈퇴 기능은 다음 단계에서 연결합니다.')}>회원탈퇴</button>
+        <button onClick={() => setShowDeleteAccountModal(true)}>회원탈퇴</button>
       </div>
       <div className="my-app-version"><span>앱 버전</span><b>v1.0.0</b></div>
       {showLogoutModal && <div className="logout-modal-backdrop" role="presentation" onClick={() => setShowLogoutModal(false)}>
@@ -1504,6 +1532,16 @@ const update = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
           <div className="logout-modal-actions">
             <button className="logout-cancel" onClick={() => setShowLogoutModal(false)}>취소</button>
             <button className="logout-confirm" onClick={() => { setShowLogoutModal(false); setScreen('login'); setActiveTab('홈'); }}>확인</button>
+          </div>
+        </div>
+      </div>}
+      {showDeleteAccountModal && <div className="logout-modal-backdrop" role="presentation" onClick={() => setShowDeleteAccountModal(false)}>
+        <div className="logout-modal" role="dialog" aria-modal="true" aria-labelledby="delete-account-title" onClick={e => e.stopPropagation()}>
+          <h2 id="delete-account-title">정말 회원 탈퇴하시겠습니까?</h2>
+          <p>탈퇴를 진행하면 현재 데모 회원 정보가 초기화되고 로그인 화면으로 이동합니다. 이 작업은 취소할 수 없습니다.</p>
+          <div className="logout-modal-actions">
+            <button className="logout-cancel" onClick={() => setShowDeleteAccountModal(false)}>취소</button>
+            <button className="logout-confirm" onClick={handleDemoAccountDeletion}>탈퇴하기</button>
           </div>
         </div>
       </div>}</>;
